@@ -63,6 +63,8 @@
   let guideCoachingOffered = false;
   let suppressDashboard = false;
   let dashboardHydrateToken = 0;
+  /** After first successful Nest shell paint; later auth/visibility hydrates keep your place. */
+  let dashboardSettled = false;
 
   let signupInFlight = false;
 
@@ -417,14 +419,24 @@
     );
   }
 
+  function activeDashTab() {
+    const pane = document.querySelector('#view-dashboard .tab-pane.active');
+    if (!pane || !pane.id || pane.id.indexOf('pane-') !== 0) return '';
+    return pane.id.slice(5);
+  }
+
+  function canvasCheckinBusy() {
+    return !!(canvasCheckinOpen && document.getElementById('pane-canvas')?.classList.contains('active'));
+  }
+
   async function hydrateDashboard() {
     if (!currentUser?.id) return;
 
     const uid = currentUser.id;
     const token = ++dashboardHydrateToken;
-    const keepExercise = journeyExerciseBusy();
+    const keepExercise = journeyExerciseBusy() || canvasCheckinBusy();
     setDashError('');
-    // Don't flash "Loading your Nest…" over an open exercise.
+    // Don't flash "Loading your Nest…" over an open exercise or check-in.
     if (!keepExercise) setDashLoading(true);
 
     try {
@@ -515,6 +527,12 @@
         }
       }
 
+      // Keep prior canvas scores until a fresh read lands, so an open check-in
+      // is not wiped mid-hydrate if the fetch fails.
+      const prevCanvasScores = canvasScores;
+      const prevCanvasHistory = canvasHistory;
+      const prevCanvasSynthesis = canvasSynthesis;
+      const prevCanvasTexts = canvasTexts;
       deepProfile = null;
       deepReadPaid = false;
       canvasScores = null;
@@ -549,6 +567,12 @@
           }
         }
       }
+      if (!canvasScores && prevCanvasScores) {
+        canvasScores = prevCanvasScores;
+        canvasHistory = prevCanvasHistory || [];
+        canvasSynthesis = prevCanvasSynthesis || '';
+        canvasTexts = prevCanvasTexts || null;
+      }
 
       document.getElementById('nav-user-name').textContent =
         courseProfile?.full_name || currentUser.user_metadata?.full_name || currentUser.email;
@@ -579,17 +603,29 @@
       void handlePurchaseReturn();
       const arrival = new URLSearchParams(window.location.search);
       const journeyBusy = journeyExerciseBusy();
-      // Tab focus + token refresh re-hydrate the Nest. Do not bounce Home mid-exercise —
-      // drafts only live in memory until "Save to My Journey".
+      const currentTab = activeDashTab();
+      // First Nest paint may land on Home. Later hydrates (tab focus, token refresh,
+      // SIGNED_IN recover) must keep Journey / Canvas / Guide / Live where they were.
       if (journeyBusy) {
         setTab('journey');
         syncGuideAccess();
-      } else if (!arrival.get('tab') && !arrival.get('tool')) {
+      } else if (canvasCheckinBusy()) {
+        setTab('canvas');
+        syncGuideAccess();
+      } else if (!dashboardSettled && !arrival.get('tab') && !arrival.get('tool')) {
         goHome();
+      } else if (arrival.get('tab') || arrival.get('tool')) {
+        syncGuideAccess();
+      } else if (currentTab) {
+        setTab(currentTab);
+        syncGuideAccess();
       } else {
         syncGuideAccess();
       }
-      syncNestAreaFromTab(arrival.get('tab') || (journeyBusy ? 'journey' : null));
+      dashboardSettled = true;
+      syncNestAreaFromTab(
+        arrival.get('tab') || (journeyBusy ? 'journey' : canvasCheckinBusy() ? 'canvas' : currentTab || null)
+      );
       document.dispatchEvent(new CustomEvent('lilbird-nest-ready', { detail: { user: currentUser } }));
     } catch (err) {
       console.error('Nest hydrateDashboard:', err);
@@ -3514,7 +3550,7 @@
       }
       if (e.target.closest('[data-lc-checkin]')) {
         canvasCheckinOpen = true;
-        canvasDraft = canvasScores ? null : defaultCanvasScores();
+        canvasDraft = Object.assign({}, canvasScores || defaultCanvasScores());
         canvasStatus = '';
         renderLifeCanvas();
         return;
@@ -3534,7 +3570,9 @@
       const label = paneCanvasEl.querySelector('[data-lc-val="' + input.dataset.lcSlider + '"]');
       if (label) label.textContent = input.value;
       paintCanvasSlider(input);
-      canvasDraft = canvasDraft || {};
+      if (!canvasDraft) {
+        canvasDraft = Object.assign({}, canvasScores || defaultCanvasScores());
+      }
       canvasDraft[input.dataset.lcSlider] = Number(input.value);
     });
   }
@@ -3715,14 +3753,23 @@
     if (dashView) dashView.classList.add('active');
     resetLoginButton();
     const preferTab = new URLSearchParams(window.location.search).get('tab');
-    // Never yank someone out of a Journey exercise on token refresh / re-entry.
+    const currentTab = activeDashTab();
+    // Never yank someone out of Journey / Canvas work on token refresh / re-entry.
     if (journeyExerciseBusy()) setTab('journey');
-    else {
-      setTab(
-        preferTab === 'profile' || preferTab === 'ask' || preferTab === 'canvas' || preferTab === 'journey'
-          ? preferTab
-          : 'products'
-      );
+    else if (canvasCheckinBusy()) setTab('canvas');
+    else if (
+      preferTab === 'profile' ||
+      preferTab === 'ask' ||
+      preferTab === 'canvas' ||
+      preferTab === 'journey' ||
+      preferTab === 'live' ||
+      preferTab === 'products'
+    ) {
+      setTab(preferTab);
+    } else if (dashboardSettled && currentTab) {
+      setTab(currentTab);
+    } else if (!dashboardSettled) {
+      setTab('products');
     }
     await hydrateDashboard();
   }
@@ -3730,6 +3777,7 @@
   function showAuth() {
     currentUser = null;
     dashboardHydrateToken++;
+    dashboardSettled = false;
     signupInFlight = false;
     resetDashboardUi();
     showAuthViewNow();
@@ -3785,13 +3833,17 @@
       session?.user &&
       (event === 'SIGNED_IN' || event === 'INITIAL_SESSION' || event === 'TOKEN_REFRESHED')
     ) {
-      // Token refresh should not rebuild the shell — that was yanking Journey mid-exercise.
+      // Same-user recover / refresh must not rebuild the shell. Visibility often
+      // emits SIGNED_IN (not only TOKEN_REFRESHED) and that was bouncing every tab Home.
+      const dashActive = document.getElementById('view-dashboard')?.classList.contains('active');
+      const sameUser = !!(currentUser?.id && session.user.id === currentUser.id);
       if (
-        event === 'TOKEN_REFRESHED' &&
-        currentUser?.id &&
-        session.user.id === currentUser.id &&
-        document.getElementById('view-dashboard')?.classList.contains('active')
+        dashboardSettled &&
+        sameUser &&
+        dashActive &&
+        (event === 'TOKEN_REFRESHED' || event === 'SIGNED_IN')
       ) {
+        void hydrateDashboard();
         return;
       }
       void showDashboard(session.user);

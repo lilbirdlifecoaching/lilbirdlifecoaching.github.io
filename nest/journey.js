@@ -857,6 +857,7 @@ function beginStages() {
 }
 
 function closeExercise() {
+  if (!confirmLeaveExercise('Close this exercise without saving?')) return;
   session.invalidate();
   state.mode = 'home';
   state.stage = 0;
@@ -874,6 +875,22 @@ function isExerciseInProgress() {
   return (
     !!state.toolId &&
     (state.mode === 'intro' || state.mode === 'exercise' || state.mode === 'done')
+  );
+}
+
+function draftHasContent() {
+  const tool = currentTool();
+  if (!tool) return false;
+  return tool.stages.some((stage) => String(state.draft[stage.key] || '').trim());
+}
+
+/** Ask before wiping an in-progress exercise (shared by all Journey tools). */
+function confirmLeaveExercise(message) {
+  if (!isExerciseInProgress()) return true;
+  readStage();
+  if (!draftHasContent() && state.mode === 'intro') return true;
+  return window.confirm(
+    message || 'You have an exercise in progress. Leave without saving?'
   );
 }
 
@@ -1093,6 +1110,12 @@ async function focusReflection(preferredId, options) {
     return { status: 'none' };
   }
 
+  if (!confirmLeaveExercise()) {
+    host()?.setTab('journey');
+    render();
+    return { status: 'kept' };
+  }
+
   host()?.setTab('journey');
   state.mode = 'home';
   state.toolId = '';
@@ -1187,8 +1210,20 @@ function onClick(event) {
     return;
   }
   if (!pane()?.contains(target)) return;
-  if ('startTool' in target.dataset) startTool(target.dataset.startTool);
-  else if (target.dataset.viewToolReflection) viewToolReflection(target.dataset.viewToolReflection);
+  if ('startTool' in target.dataset) {
+    if (!confirmLeaveExercise()) {
+      render();
+      return;
+    }
+    startTool(target.dataset.startTool);
+  }
+  else if (target.dataset.viewToolReflection) {
+    if (!confirmLeaveExercise()) {
+      render();
+      return;
+    }
+    viewToolReflection(target.dataset.viewToolReflection);
+  }
   else if (target.dataset.redoTool) void redoTool(target.dataset.redoTool, target.dataset.redoReflection || '');
   else if ('beginStages' in target.dataset) beginStages();
   else if ('closeExercise' in target.dataset) closeExercise();
@@ -1347,6 +1382,10 @@ window.LilbirdJourney = {
       isExerciseInProgress() &&
       state.toolId === toolId
     ) {
+      render();
+      return;
+    }
+    if (!options.forceNew && !confirmLeaveExercise()) {
       render();
       return;
     }
