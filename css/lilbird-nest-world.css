@@ -183,13 +183,17 @@ html[data-theme="dark"] .nest-world .nest-greeting-sub {
   }
   .nest-world .nest-brand-rail .nest-brand-name {
     font-family: var(--font-serif);
+    font-style: italic;
+    font-weight: 400;
     font-size: 1.05rem;
     line-height: 1.1;
+    letter-spacing: 0.02em;
   }
   .nest-world .nest-brand-rail .nest-brand-sub {
-    font-family: var(--font-sans);
-    font-size: 0.72rem;
-    letter-spacing: 0.04em;
+    font-family: var(--font-mono);
+    font-size: 0.68rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
     color: var(--parchment-muted);
   }
 }

@@ -31,12 +31,50 @@ a { color: var(--gold); }
   border-bottom: 1px solid var(--dark-border);
 }
 
-.wordmark {
-  font-family: "Playfair Display", serif;
-  font-style: italic;
-  color: var(--gold);
+.wordmark,
+.brand-mark {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
   text-decoration: none;
+  color: var(--gold);
+  min-width: 0;
+}
+.brand-mark-bird {
+  width: 38px;
+  height: 38px;
+  border-radius: 10px;
+  object-fit: cover;
+  display: block;
+  flex-shrink: 0;
+}
+html[data-theme="light"] .brand-mark-bird {
+  border-radius: 50%;
+  border: 2px solid var(--ink, #1a1a1a);
+}
+.brand-mark-text {
+  display: flex;
+  flex-direction: column;
+  gap: 0.1rem;
+  line-height: 1.15;
+  min-width: 0;
+}
+.brand-mark-name {
+  font-family: "Playfair Display", Georgia, serif;
+  font-style: italic;
+  font-weight: 400;
   font-size: 1.1rem;
+  letter-spacing: 0.02em;
+  color: var(--gold);
+  white-space: nowrap;
+}
+.brand-mark-tag {
+  font-family: "DM Mono", ui-monospace, monospace;
+  font-size: 0.62rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--text-muted, #9a9184);
+  white-space: nowrap;
 }
 
 .top-bar a.back {
