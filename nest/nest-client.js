@@ -409,13 +409,23 @@
     document.getElementById('dash-loading').classList.toggle('hidden', !isLoading);
   }
 
+  function journeyExerciseBusy() {
+    return !!(
+      window.LilbirdJourney &&
+      typeof window.LilbirdJourney.isExerciseInProgress === 'function' &&
+      window.LilbirdJourney.isExerciseInProgress()
+    );
+  }
+
   async function hydrateDashboard() {
     if (!currentUser?.id) return;
 
     const uid = currentUser.id;
     const token = ++dashboardHydrateToken;
+    const keepExercise = journeyExerciseBusy();
     setDashError('');
-    setDashLoading(true);
+    // Don't flash "Loading your Nest…" over an open exercise.
+    if (!keepExercise) setDashLoading(true);
 
     try {
       const [entRes, courseRes, progressRes, linkRes, readsRes, intensiveRes, lciRes] = await Promise.all([
@@ -568,9 +578,18 @@
       }
       void handlePurchaseReturn();
       const arrival = new URLSearchParams(window.location.search);
-      if (!arrival.get('tab') && !arrival.get('tool')) goHome();
-      else syncGuideAccess();
-      syncNestAreaFromTab(arrival.get('tab'));
+      const journeyBusy = journeyExerciseBusy();
+      // Tab focus + token refresh re-hydrate the Nest. Do not bounce Home mid-exercise —
+      // drafts only live in memory until "Save to My Journey".
+      if (journeyBusy) {
+        setTab('journey');
+        syncGuideAccess();
+      } else if (!arrival.get('tab') && !arrival.get('tool')) {
+        goHome();
+      } else {
+        syncGuideAccess();
+      }
+      syncNestAreaFromTab(arrival.get('tab') || (journeyBusy ? 'journey' : null));
       document.dispatchEvent(new CustomEvent('lilbird-nest-ready', { detail: { user: currentUser } }));
     } catch (err) {
       console.error('Nest hydrateDashboard:', err);
@@ -3696,7 +3715,15 @@
     if (dashView) dashView.classList.add('active');
     resetLoginButton();
     const preferTab = new URLSearchParams(window.location.search).get('tab');
-    setTab(preferTab === 'profile' || preferTab === 'ask' || preferTab === 'canvas' || preferTab === 'journey' ? preferTab : 'products');
+    // Never yank someone out of a Journey exercise on token refresh / re-entry.
+    if (journeyExerciseBusy()) setTab('journey');
+    else {
+      setTab(
+        preferTab === 'profile' || preferTab === 'ask' || preferTab === 'canvas' || preferTab === 'journey'
+          ? preferTab
+          : 'products'
+      );
+    }
     await hydrateDashboard();
   }
 
@@ -3758,6 +3785,15 @@
       session?.user &&
       (event === 'SIGNED_IN' || event === 'INITIAL_SESSION' || event === 'TOKEN_REFRESHED')
     ) {
+      // Token refresh should not rebuild the shell — that was yanking Journey mid-exercise.
+      if (
+        event === 'TOKEN_REFRESHED' &&
+        currentUser?.id &&
+        session.user.id === currentUser.id &&
+        document.getElementById('view-dashboard')?.classList.contains('active')
+      ) {
+        return;
+      }
       void showDashboard(session.user);
     }
   });
@@ -3900,6 +3936,7 @@
       currentUser &&
       document.getElementById('view-dashboard')?.classList.contains('active')
     ) {
+      // Soft refresh on return — hydrateDashboard itself keeps Journey exercises open.
       void hydrateDashboard();
     }
   });

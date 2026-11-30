@@ -869,6 +869,14 @@ function closeExercise() {
   render();
 }
 
+/** True while a tool is open and answers are still only in memory (not yet saved). */
+function isExerciseInProgress() {
+  return (
+    !!state.toolId &&
+    (state.mode === 'intro' || state.mode === 'exercise' || state.mode === 'done')
+  );
+}
+
 function nextStage() {
   const tool = currentTool();
   if (!tool) return;
@@ -1260,6 +1268,10 @@ function onInput(event) {
     const box = document.getElementById('journey-recommend-results');
     if (box) box.innerHTML = recommendResultsHtml();
   }
+  if (input.id === 'journey-stage-input') {
+    readStage();
+    return;
+  }
   if (input.id === 'journey-checkin-note' && state.checkinUi) {
     state.checkinUi.note = input.value.slice(0, NOTE_MAX);
   }
@@ -1325,8 +1337,19 @@ window.LilbirdJourney = {
   show() {
     if (state.mode === 'home') render();
   },
+  isExerciseInProgress() {
+    return isExerciseInProgress();
+  },
   openTool(toolId, options = {}) {
     host()?.setTab('journey');
+    if (
+      !options.forceNew &&
+      isExerciseInProgress() &&
+      state.toolId === toolId
+    ) {
+      render();
+      return;
+    }
     const saved = latestReflectionForTool(toolId);
     if (saved && !options.forceNew) {
       viewToolReflection(saved.id);
