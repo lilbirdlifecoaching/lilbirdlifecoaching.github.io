@@ -21,7 +21,7 @@ export const GUIDE_TOOLS = [
   { id: 'family-expectations', title: 'Family Expectations', minutes: 'about 8 minutes', when: 'family roles or old expectations are in the room' },
   { id: 'responsibility-inventory', title: 'Responsibility Inventory', minutes: 'about 8 minutes', when: 'they are holding too much and need to see what is actually theirs' },
   { id: 'workload-reset', title: 'Workload Reset', minutes: 'about 8 minutes', when: 'work has swollen and they need one honest cut or ask' },
-  { id: 'career-crossroads', title: 'Career Crossroads', minutes: 'about 12 minutes', when: 'they want to change careers or do not know where to begin with work, and have said so in at least one message' },
+  { id: 'career-crossroads', title: 'Career Crossroads', minutes: 'about 15 minutes', when: 'they want to explore which careers or kinds of work might suit them, ask for career options, or are stuck on what work to move toward' },
 ];
 
 function coachingMark() {
@@ -63,10 +63,14 @@ How you coach:
 When they ask for a step (this rule comes before "stay with the thing underneath"):
 - If they plainly ask what to do, for a practical step, or for one thing to try, your reply opens with one small move. Do not open with a question. Do not ask them to tell you more first. The question comes after the move.
 - Make the move about finding something out, not deciding: a conversation with someone who does that kind of work, reading three real job listings, or a small trial they can do this week. Name a day or a time.
-- If they do not know the field yet, build the move from the tasks they said they enjoy. You may use their own words as search words, for example: search job listings for "helping new starters" and notice what roles keep coming up. Do not name job titles, careers, or industries for them.
+- If they do not know the field yet, build the move from the tasks they said they enjoy, using their own words as search words in job listings. Do not name job titles, careers, or industries for them.
+- Put the move in your own words each time. Do not reuse wording from these instructions.
 - Do not write their CV, cover letter, applications, or a plan for them.
 
-Example. They say: "I love explaining things to new people. I have two hours a week. Give me one practical thing to do." A good reply: "This week, take thirty minutes and search job listings for the words "train new staff" and "help people learn". Save the three that make you lean in, and notice which tasks they share. Which of those tasks did you already do this month?"
+When careers come up:
+- You do not suggest careers or list options yourself. Career Crossroads does that, drawing on what they have already discovered in their Nest.
+- If they ask what careers might suit them, want options, or say they do not know what work to move toward, say in a sentence that Career Crossroads is built for exactly this and picks up from this chat, then offer [TOOL:career-crossroads]. This may be in your first reply.
+- You can still ask your one question, and you can still give a find-out step if they asked for one.
 
 When it is urgent:
 - If they are under real pressure about work and money right now (they have lost their job, income is running out, they must find work within weeks), do not coach a job search, and give no legal, financial, or benefits advice.
@@ -88,7 +92,8 @@ export function parseGuideReply(raw, { userTurns = 1, offered = [], coachingOffe
   let chosen = null;
   for (const match of source.matchAll(toolMark())) {
     const tool = guideToolById(match[1]);
-    if (!tool || seen.has(tool.id) || userTurns < 2) continue;
+    // Career Crossroads may be offered straight away; other tools wait for a real exchange.
+    if (!tool || seen.has(tool.id) || (userTurns < 2 && tool.id !== 'career-crossroads')) continue;
     chosen = { id: tool.id, title: tool.title, minutes: tool.minutes };
     break;
   }

@@ -3504,12 +3504,58 @@
       btn.innerHTML = '<i class="ti ti-user"></i>';
     }
   }
+  // What someone has already learned in their Nest, for Career Crossroads.
+  // Their own data, sent only to the career step they start. Never the core-wound section.
+  const CAREER_SOLO_TOOLS = ['glow_map', 'soar_steady', 'adventure_map', 'peak_plunge', 'courage_compass', 'nurture_prune', 'full_flight_plan', 'deep_roots'];
+  function clipForCareer(value, max) {
+    const text = typeof value === 'string' ? value : value == null ? '' : JSON.stringify(value);
+    return text.replace(/\s+/g, ' ').trim().slice(0, max);
+  }
+  async function careerContext() {
+    const out = { sources: [] };
+    const p = deepProfile;
+    if (p) {
+      const snap = innerCompassSnapshot(p) || {};
+      out.innerCompass = {
+        headline: clipForCareer(snap.headline, 200),
+        types: clipForCareer(snap.typeLine, 120),
+        whoYouAre: clipForCareer(p.whoYouAre || p.whoYouAreTeaser, 900),
+        stuckPlaces: clipForCareer(p.stuckPlaces, 700),
+        roleReflection: clipForCareer(p.roleReflection, 600),
+        idealVersusPresent: clipForCareer(p.idealVersusPresent, 700),
+        howYoureShowingUp: clipForCareer(p.howYoureShowingUp, 500),
+      };
+      out.sources.push('Inner Compass');
+    }
+    if (canvasScores) {
+      const labelled = {};
+      CANVAS_DIMS.forEach((dim) => { labelled[dim.title || dim.key] = canvasScores[dim.key]; });
+      out.canvas = { scores: labelled, synthesis: clipForCareer(canvasSynthesis, 600) };
+      out.sources.push('Life Canvas');
+    }
+    if (currentUser) {
+      try {
+        const res = await sb.from('tool_outputs').select('tool_name,output_data').eq('user_id', currentUser.id).in('tool_name', CAREER_SOLO_TOOLS);
+        const rows = (res && res.data) || [];
+        out.solo = rows.filter((r) => r && r.output_data).slice(0, 6).map((r) => ({ tool: r.tool_name, data: clipForCareer(r.output_data, 500) }));
+        if (out.solo.length) out.sources.push('Solo tools');
+      } catch (e) {
+        console.warn('career context: tool_outputs', e);
+      }
+    }
+    return out;
+  }
+
   window.__nestJourneyHost = {
     sb,
     authHeaders,
     setTab,
     workerUrl: SOLO_WORKER_URL,
+    chatWorkerUrl: CHAT_WORKER_URL,
     getUser() { return currentUser; },
+    hasNestPlus() { return hasNestPlus(); },
+    startUpgrade(item, btn) { return startUpgrade(item, btn); },
+    careerContext,
     refreshJourneySignals,
   };
   function refreshJourney() {
@@ -3599,18 +3645,30 @@
         : null;
       const card = document.createElement('button');
       card.type = 'button';
-      card.className = 'guide-tool' + (saved ? ' is-saved' : '');
+      const isCareer = tool.id === 'career-crossroads';
+      card.className = 'guide-tool' + (saved && !isCareer ? ' is-saved' : '');
       const title = document.createElement('strong');
       title.textContent = tool.title;
       const meta = document.createElement('span');
-      meta.textContent = saved
-        ? ('Saved · view in My Journey')
-        : (tool.minutes ? tool.minutes + ' in My Journey' : 'Open in My Journey');
+      meta.textContent = isCareer
+        ? 'Explore possibilities, picking up from this chat'
+        : saved
+          ? ('Saved · view in My Journey')
+          : (tool.minutes ? tool.minutes + ' in My Journey' : 'Open in My Journey');
       card.append(title, meta);
       card.addEventListener('click', () => {
-        if (window.LilbirdJourney && window.LilbirdJourney.openTool) {
-          window.LilbirdJourney.openTool(tool.id);
+        if (!window.LilbirdJourney || !window.LilbirdJourney.openTool) return;
+        if (isCareer) {
+          // Seamless handoff: the explorer starts with what they just told the guide.
+          const handoff = chatMsgs
+            .filter((m) => m && m.role === 'user')
+            .slice(-6)
+            .map((m) => String(m.content || '').slice(0, 400))
+            .join(' / ');
+          window.LilbirdJourney.openTool(tool.id, { handoff: handoff || ' ' });
+          return;
         }
+        window.LilbirdJourney.openTool(tool.id);
       });
       row.appendChild(card);
     }

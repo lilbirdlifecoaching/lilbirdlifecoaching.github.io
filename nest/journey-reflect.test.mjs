@@ -304,7 +304,7 @@ test('another member cannot read, insert, or delete these reflections', async ()
 test('the page drops stale requests and shows the reviewed wording', () => {
   const page = readFileSync(new URL('./journey.js', import.meta.url), 'utf8');
   const tools = readFileSync(new URL('./journey-tools.js', import.meta.url), 'utf8');
-  assert.match(page, /function startTool\(toolId\) \{\n  session\.invalidate\(\)/);
+  assert.match(page, /function startTool\(toolId(, options = \{\})?\) \{\n  session\.invalidate\(\)/);
   assert.match(page, /function closeExercise\(\) \{\n  session\.invalidate\(\)/);
   assert.match(page, /reset\(\) \{\n    session\.invalidate\(\)/);
   assert.match(page, /if \(!currentMemberId\(\)\) \{\n      session\.invalidate\(\)/);

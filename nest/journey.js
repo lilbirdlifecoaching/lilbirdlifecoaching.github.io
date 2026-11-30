@@ -30,7 +30,7 @@ import {
   resolveToolLink,
   searchTools,
   toolById,
-} from './journey-tools.js?v=2';
+} from './journey-tools.js?v=3';
 
 const session = createJourneySession();
 let linkHandled = false;
@@ -64,6 +64,7 @@ const state = {
   query: '',
   category: '',
   recommendText: '',
+  career: null,
 };
 
 const AREAS = [
@@ -245,7 +246,7 @@ function toolCardHtml(item) {
     return (
       '<article class="journey-tool-card">' +
         '<p class="journey-kicker">' + escapeHtml(categoryLabel(item.category)) + ' · ' + escapeHtml(item.minutes) + '</p>' +
-        '<h3>' + escapeHtml(item.title) + '</h3>' +
+        '<h3>' + escapeHtml(item.title) + (item.plus ? ' <span class="journey-plus-tag">Nest Plus</span>' : '') + '</h3>' +
         '<p>' + escapeHtml(item.description) + '</p>' +
         '<button type="button" class="btn btn-gold" data-start-tool="' + escapeHtml(item.id) + '">Begin</button>' +
       '</article>'
@@ -351,8 +352,8 @@ function toolsSectionHtml() {
       '<p class="journey-lead">Short exercises for when something feels stuck. Saving is optional.</p>' +
       '<div class="journey-featured">' +
         '<p class="journey-kicker">Thinking about a career change?</p>' +
-        '<h4>Career Crossroads</h4>' +
-        '<p>For when you want to change careers and don’t know where to start. Leave with two things to look into and one small way to find out more. About 12 minutes.</p>' +
+        '<h4>Career Crossroads <span class="journey-plus-tag">Nest Plus</span></h4>' +
+        '<p>See five possibilities shaped by what you have learned about yourself, react to each, and leave with one small experiment. About 15 minutes.</p>' +
         '<button type="button" class="btn btn-gold" data-start-tool="career-crossroads">Start Career Crossroads</button>' +
       '</div>' +
       '<label class="journey-kicker" for="journey-search">Search</label>' +
@@ -677,7 +678,468 @@ function checkinPanelHtml(row, isActiveFocus) {
   );
 }
 
+/* ── Career Crossroads (Nest Plus explorer) ─────────────────────────── */
+
+const CAREER_ROUNDS = 3;
+const CAREER_REACTIONS = [
+  { id: 'lean', label: 'Leaning in' },
+  { id: 'curious', label: 'Curious' },
+  { id: 'no', label: 'Not for me' },
+];
+
+function freshCareer(handoff) {
+  return {
+    context: null,
+    contextLoading: false,
+    handoff: handoff || '',
+    map: null,
+    reactions: {},
+    feedback: '',
+    rounds: 0,
+    previous: [],
+    reflection: '',
+    plan: null,
+    expWhat: '',
+    expDate: '',
+    error: '',
+  };
+}
+
+function careerState() {
+  if (!state.career) state.career = freshCareer('');
+  return state.career;
+}
+
+function isExplorer(tool) {
+  return !!(tool && tool.explorer);
+}
+
+function hasPlus() {
+  const api = host();
+  return !!(api && typeof api.hasNestPlus === 'function' && api.hasNestPlus());
+}
+
+function inDays(n) {
+  const d = new Date();
+  d.setDate(d.getDate() + n);
+  return d.toISOString().slice(0, 10);
+}
+
+async function loadCareerContext() {
+  const c = careerState();
+  if (c.context || c.contextLoading) return;
+  const api = host();
+  if (!api || typeof api.careerContext !== 'function') return;
+  c.contextLoading = true;
+  try {
+    const ctx = await api.careerContext();
+    const journey = state.rows
+      .filter((row) => row && row.tool_id !== 'career-crossroads')
+      .slice(0, 5)
+      .map((row) => {
+        const view = reflectionView(row);
+        const summary = view.fields.slice(0, 3).map((f) => f.label + ': ' + f.value).join(' / ');
+        return { title: view.title, summary: (summary + (view.nextStep ? ' / Next step: ' + view.nextStep : '')).slice(0, 300) };
+      });
+    ctx.journey = journey;
+    if (journey.length) ctx.sources.push('your saved reflections');
+    if (c.handoff) {
+      ctx.guide = c.handoff;
+      ctx.sources.push('your chat in My Guide');
+    }
+    if (state.career === c) c.context = ctx;
+  } catch (e) {
+    if (state.career === c) c.context = { sources: c.handoff ? ['your chat in My Guide'] : [], guide: c.handoff || '' };
+  } finally {
+    c.contextLoading = false;
+    if (state.career === c && state.mode === 'intro') render();
+  }
+}
+
+function careerSourcesHtml() {
+  const c = careerState();
+  if (c.contextLoading && !c.context) return '<p class="career-sources">Gathering what you have learned in your Nest...</p>';
+  const sources = (c.context && c.context.sources) || [];
+  if (!sources.length) {
+    return '<p class="career-sources">It will work from your answers today. As you add an Inner Compass read, Life Canvas, or Solo tools, the possibilities get sharper.</p>';
+  }
+  return '<p class="career-sources"><span>It will also draw on</span> ' + escapeHtml(sources.join(', ')) + '. Only for this exercise.</p>';
+}
+
+function careerUpsellHtml(tool) {
+  return (
+    '<div class="journey-exercise career">' +
+      '<button type="button" class="btn btn-outline journey-back" data-close-exercise>Back to the tools</button>' +
+      '<p class="journey-kicker">Work &amp; Purpose · Nest Plus</p>' +
+      '<h2>' + escapeHtml(tool.title) + '</h2>' +
+      '<p class="journey-lead">See five possibilities to test, shaped by your answers and by what you have learned about yourself in your Nest: your Inner Compass, Life Canvas, and Solo tools. React to each, then leave with ways to move and one small experiment with a date.</p>' +
+      '<p class="journey-lead">Career Crossroads is part of Nest Plus, along with My Guide and Life Canvas.</p>' +
+      '<div class="journey-actions">' +
+        '<button type="button" class="btn btn-gold" data-career-upgrade>Add Nest Plus · $7.99/month</button>' +
+        '<button type="button" class="btn btn-outline" data-start-tool="transition-map">Try Transition Map (free)</button>' +
+      '</div>' +
+    '</div>'
+  );
+}
+
+function careerIntroHtml(tool) {
+  const c = careerState();
+  const handoff = c.handoff
+    ? '<p class="career-handoff">Picking up from your chat in My Guide.</p>'
+    : '';
+  return (
+    '<div class="journey-exercise career">' +
+      '<button type="button" class="btn btn-outline journey-back" data-close-exercise>Close without saving</button>' +
+      '<p class="journey-kicker">Work &amp; Purpose · Nest Plus</p>' +
+      '<h2>' + escapeHtml(tool.title) + '</h2>' +
+      handoff +
+      '<p class="journey-lead">' + escapeHtml(tool.intro) + '</p>' +
+      careerSourcesHtml() +
+      '<div class="journey-actions">' +
+        '<button type="button" class="btn btn-gold" data-begin-stages>Begin</button>' +
+        '<button type="button" class="btn btn-outline" data-close-exercise>Close without saving</button>' +
+      '</div>' +
+    '</div>'
+  );
+}
+
+function careerLoadingHtml(title, line) {
+  return (
+    '<div class="journey-exercise career">' +
+      '<p class="journey-kicker">Career Crossroads</p>' +
+      '<h2>' + escapeHtml(title) + '</h2>' +
+      '<div class="career-loading" role="status"><span></span><span></span><span></span></div>' +
+      '<p class="journey-lead">' + escapeHtml(line) + '</p>' +
+    '</div>'
+  );
+}
+
+function careerUrgentHtml(flag) {
+  if (!flag) return '';
+  return (
+    '<div class="career-urgent">' +
+      '<p>This sounds like a lot of pressure right now. Possibilities can wait a little. Working with Luke one to one may help most.</p>' +
+      '<a class="btn btn-outline" href="/book.html#coaching">See coaching times</a>' +
+    '</div>'
+  );
+}
+
+function careerErrorHtml() {
+  const c = careerState();
+  return c.error ? '<p class="journey-status" role="status">' + escapeHtml(c.error) + '</p>' : '';
+}
+
+function careerMapHtml() {
+  const c = careerState();
+  const map = c.map;
+  if (!map) return careerLoadingHtml('Finding possibilities', 'Looking at what you wrote and what you have learned in your Nest. This takes about half a minute.');
+  const cards = map.possibilities.map((p) => {
+    const chosen = c.reactions[p.id] || '';
+    const buttons = CAREER_REACTIONS.map((r) =>
+      '<button type="button" class="career-react-btn' + (chosen === r.id ? ' is-on' : '') + '" data-career-react="' + r.id + '" data-pid="' + escapeHtml(p.id) + '" aria-pressed="' + (chosen === r.id) + '">' + r.label + '</button>'
+    ).join('');
+    return (
+      '<article class="career-card' + (chosen ? ' is-' + chosen : '') + '">' +
+        '<p class="career-kind">' + escapeHtml(p.kindLabel || '') + '</p>' +
+        '<h3>' + escapeHtml(p.title) + '</h3>' +
+        '<p class="career-why">' + escapeHtml(p.why) + '</p>' +
+        '<dl class="career-facts">' +
+          (p.whatItTakes ? '<dt>What it takes</dt><dd>' + escapeHtml(p.whatItTakes) + '</dd>' : '') +
+          (p.realityCheck ? '<dt>Reality check</dt><dd>' + escapeHtml(p.realityCheck) + '</dd>' : '') +
+          (p.test ? '<dt>Try this week</dt><dd>' + escapeHtml(p.test) + '</dd>' : '') +
+        '</dl>' +
+        '<div class="career-react" role="group" aria-label="Your reaction to ' + escapeHtml(p.title) + '">' + buttons + '</div>' +
+      '</article>'
+    );
+  }).join('');
+  const reacted = map.possibilities.filter((p) => c.reactions[p.id] === 'lean' || c.reactions[p.id] === 'curious').length;
+  const retryLeft = CAREER_ROUNDS - c.rounds;
+  return (
+    '<div class="journey-exercise career">' +
+      '<button type="button" class="btn btn-outline journey-back" data-close-exercise>Close without saving</button>' +
+      '<p class="journey-kicker">Career Crossroads · Possibilities</p>' +
+      '<h2>Five possibilities to test</h2>' +
+      (map.intro ? '<p class="journey-lead">' + escapeHtml(map.intro) + '</p>' : '') +
+      '<p class="career-note">Guesses, not answers. React to each one. Notice what pulls you in.</p>' +
+      careerUrgentHtml(map.urgent) +
+      '<div class="career-cards">' + cards + '</div>' +
+      '<div class="career-retry">' +
+        '<label for="career-feedback">None of these fit? Say what is off and you will get a different five.</label>' +
+        '<textarea id="career-feedback" rows="2" maxlength="600" placeholder="Too close to what I do now... I want something more hands-on...">' + escapeHtml(c.feedback) + '</textarea>' +
+        '<button type="button" class="btn btn-outline" data-career-retry ' + (state.busy || retryLeft <= 0 ? 'disabled' : '') + '>' +
+          (retryLeft > 0 ? 'Show me different possibilities' : 'That is all the new sets for today') +
+        '</button>' +
+      '</div>' +
+      '<div class="career-question">' +
+        '<label for="career-reflection">' + escapeHtml(map.question) + '</label>' +
+        '<textarea id="career-reflection" rows="3" maxlength="1200" placeholder="What I noticed...">' + escapeHtml(c.reflection) + '</textarea>' +
+      '</div>' +
+      careerErrorHtml() +
+      '<div class="journey-actions">' +
+        '<button type="button" class="btn btn-gold" data-career-plan ' + (state.busy || !reacted ? 'disabled' : '') + '>Build my next steps</button>' +
+        '<button type="button" class="btn btn-outline" data-career-edit>Change my answers</button>' +
+      '</div>' +
+      (!reacted ? '<p class="career-note">Mark at least one as Leaning in or Curious to build next steps.</p>' : '') +
+    '</div>'
+  );
+}
+
+function careerPlanHtml() {
+  const c = careerState();
+  const plan = c.plan;
+  if (!plan) return careerLoadingHtml('Building your next steps', 'Working out ways to move toward what pulled you in, and one small experiment.');
+  const paths = plan.paths.map((path) =>
+    '<section class="career-path">' +
+      '<h3>' + escapeHtml(path.title) + '</h3>' +
+      path.strategies.map((st) =>
+        '<div class="career-strategy">' +
+          '<p class="career-kind">' + escapeHtml(st.name) + '</p>' +
+          (st.how ? '<p>' + escapeHtml(st.how) + '</p>' : '') +
+          (st.firstMove ? '<p class="career-first"><span>First move</span> ' + escapeHtml(st.firstMove) + '</p>' : '') +
+        '</div>'
+      ).join('') +
+    '</section>'
+  ).join('');
+  return (
+    '<div class="journey-exercise career">' +
+      '<button type="button" class="btn btn-outline journey-back" data-close-exercise>Close without saving</button>' +
+      '<p class="journey-kicker">Career Crossroads · Next steps</p>' +
+      '<h2>Ways to move, and one small experiment</h2>' +
+      (plan.reflection ? '<p class="journey-lead">' + escapeHtml(plan.reflection) + '</p>' : '') +
+      careerUrgentHtml(plan.urgent) +
+      paths +
+      '<div class="career-experiment">' +
+        '<p class="career-kind">Your experiment</p>' +
+        '<label for="career-exp-what">What you will try</label>' +
+        '<textarea id="career-exp-what" rows="2" maxlength="300">' + escapeHtml(c.expWhat) + '</textarea>' +
+        '<label for="career-exp-date">By when</label>' +
+        '<input type="date" id="career-exp-date" value="' + escapeHtml(c.expDate) + '" />' +
+        (plan.experiment.learn ? '<p class="career-learn"><span>What it will tell you</span> ' + escapeHtml(plan.experiment.learn) + '</p>' : '') +
+      '</div>' +
+      (plan.question ? '<p class="career-closing">' + escapeHtml(plan.question) + '</p>' : '') +
+      careerErrorHtml() +
+      (state.status ? '<p class="journey-status" role="status">' + escapeHtml(state.status) + '</p>' : '') +
+      '<div class="journey-actions">' +
+        '<button type="button" class="btn btn-gold" data-career-save ' + (state.busy ? 'disabled' : '') + '>Save to My Journey</button>' +
+        '<button type="button" class="btn btn-outline" data-career-back-map ' + (state.busy ? 'disabled' : '') + '>Back to the possibilities</button>' +
+        '<button type="button" class="btn btn-outline" data-close-exercise>Close without saving</button>' +
+      '</div>' +
+    '</div>'
+  );
+}
+
+function readCareerInputs() {
+  const c = careerState();
+  const fb = document.getElementById('career-feedback');
+  const rf = document.getElementById('career-reflection');
+  const ew = document.getElementById('career-exp-what');
+  const ed = document.getElementById('career-exp-date');
+  if (fb) c.feedback = fb.value.slice(0, 600);
+  if (rf) c.reflection = rf.value.slice(0, 1200);
+  if (ew) c.expWhat = ew.value.slice(0, 300);
+  if (ed) c.expDate = ed.value.slice(0, 10);
+}
+
+function careerAnswers() {
+  const tool = currentTool();
+  return cleanAnswers(state.draft, tool);
+}
+
+async function careerCall(body) {
+  const api = host();
+  if (!api || !api.chatWorkerUrl) throw new Error('no_host');
+  const headers = await api.authHeaders();
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), 75000);
+  try {
+    const response = await fetch(api.chatWorkerUrl.replace(/\/$/, '') + '/career/explore', {
+      method: 'POST',
+      headers: Object.assign({ 'Content-Type': 'application/json' }, headers),
+      body: JSON.stringify(body),
+      signal: controller.signal,
+    });
+    const data = await response.json().catch(() => null);
+    if (!response.ok) {
+      const err = new Error((data && data.error) || 'career_unavailable');
+      err.code = (data && data.error) || String(response.status);
+      throw err;
+    }
+    return data;
+  } finally {
+    clearTimeout(timer);
+  }
+}
+
+function careerErrorText(e) {
+  const code = e && e.code;
+  if (code === 'nest_plus_required') return 'Career Crossroads is part of Nest Plus.';
+  if (code === 'rate_limited') return 'That is a lot of possibilities for one sitting. Take a breath and try again in a little while.';
+  return 'lil\' bird could not reach the possibilities just now. Your answers are still here. Try again in a moment.';
+}
+
+async function requestCareerMap(retry) {
+  const c = careerState();
+  const memberId = currentMemberId();
+  if (state.busy) return;
+  readCareerInputs();
+  if (retry) {
+    if (c.rounds >= CAREER_ROUNDS) return;
+    if (c.map) c.previous = c.previous.concat(c.map.possibilities.map((p) => p.title)).slice(-15);
+  }
+  await loadCareerContext();
+  const previousMap = c.map;
+  state.busy = true;
+  c.error = '';
+  if (!retry) c.map = null;
+  state.mode = 'career-map';
+  render();
+  try {
+    const data = await careerCall({
+      action: 'map',
+      answers: careerAnswers(),
+      context: c.context || {},
+      previous: retry ? c.previous : [],
+      feedback: retry ? c.feedback : '',
+    });
+    if (state.career !== c || currentMemberId() !== memberId) return;
+    c.map = data;
+    c.reactions = {};
+    if (retry) {
+      c.rounds += 1;
+      c.feedback = '';
+    }
+    c.plan = null;
+  } catch (e) {
+    if (state.career !== c) return;
+    c.error = careerErrorText(e);
+    c.map = previousMap;
+    if (!c.map) {
+      state.mode = 'exercise';
+      state.stage = currentTool().stages.length - 1;
+      state.status = c.error;
+    }
+  } finally {
+    if (state.career === c) {
+      state.busy = false;
+      render();
+    }
+  }
+}
+
+async function requestCareerPlan() {
+  const c = careerState();
+  const memberId = currentMemberId();
+  if (state.busy || !c.map) return;
+  readCareerInputs();
+  const picks = c.map.possibilities
+    .filter((p) => c.reactions[p.id])
+    .map((p) => ({ title: p.title, why: p.why, reaction: { lean: 'leaning in', curious: 'curious', no: 'not for me' }[c.reactions[p.id]] }));
+  if (!picks.some((p) => p.reaction !== 'not for me')) return;
+  state.busy = true;
+  c.error = '';
+  c.plan = null;
+  state.mode = 'career-plan';
+  render();
+  try {
+    const data = await careerCall({
+      action: 'plan',
+      answers: careerAnswers(),
+      context: c.context || {},
+      picks,
+      reflection: c.reflection,
+    });
+    if (state.career !== c || currentMemberId() !== memberId) return;
+    c.plan = data;
+    c.expWhat = data.experiment.what;
+    c.expDate = inDays(/two weeks/i.test(data.experiment.when || '') ? 14 : 7);
+  } catch (e) {
+    if (state.career !== c) return;
+    c.error = careerErrorText(e);
+    state.mode = 'career-map';
+  } finally {
+    if (state.career === c) {
+      state.busy = false;
+      render();
+    }
+  }
+}
+
+async function saveCareer() {
+  const api = host();
+  const tool = currentTool();
+  const c = careerState();
+  const memberId = currentMemberId();
+  if (!api || !tool || !memberId || !c.plan || state.busy) return;
+  readCareerInputs();
+  const what = (c.expWhat || c.plan.experiment.what || '').trim();
+  if (!what) {
+    state.status = 'Add the experiment you will try.';
+    render();
+    return;
+  }
+  const lock = session.tryBeginSave(memberId);
+  if (!lock) return;
+  state.busy = true;
+  state.status = 'Saving...';
+  render();
+  const nextStep = (what + (c.expDate ? ' · by ' + c.expDate : '')).slice(0, 500);
+  const answers = Object.assign({}, careerAnswers(), {
+    nextStep,
+    career: {
+      possibilities: c.map.possibilities.map((p) => ({ title: p.title, kind: p.kind, reaction: c.reactions[p.id] || '' })),
+      reflection: (c.reflection || '').slice(0, 1200),
+      plan: {
+        paths: c.plan.paths,
+        experiment: { what, when: c.plan.experiment.when, date: c.expDate, learn: c.plan.experiment.learn },
+      },
+      sources: (c.context && c.context.sources) || [],
+    },
+  });
+  const insight = [c.plan.reflection, c.plan.question].filter(Boolean).join(' ').slice(0, 2000);
+  try {
+    let savedId = '';
+    let failed = false;
+    try {
+      const result = await api.sb.from('journey_reflections').insert({
+        user_id: memberId,
+        tool_id: tool.id,
+        tool_version: tool.version,
+        answers,
+        insight: insight || null,
+        next_step: nextStep,
+      }).select('id');
+      savedId = result && result.data && result.data[0] && result.data[0].id;
+      if (!result || result.error || !savedId) failed = true;
+    } catch (e) {
+      failed = true;
+    }
+    const outcome = saveOutcome(session.saveApplies(lock, currentMemberId()), failed);
+    if (!outcome.updateScreen) return;
+    if (outcome.keepAnswers) {
+      state.busy = false;
+      state.status = outcome.message;
+      render();
+      return;
+    }
+    state.savedId = savedId;
+    state.savedTitle = tool.title;
+    state.highlightId = savedId;
+    state.draft = {};
+    state.career = null;
+    state.toolId = '';
+    state.mode = 'saved';
+    state.busy = false;
+    state.status = '';
+    await loadRows();
+    render();
+    if (api.refreshJourneySignals) void api.refreshJourneySignals();
+  } finally {
+    session.finishSave(lock);
+  }
+}
+
 function introHtml(tool) {
+  if (isExplorer(tool)) return hasPlus() ? careerIntroHtml(tool) : careerUpsellHtml(tool);
   return (
     '<div class="journey-exercise">' +
       '<button type="button" class="btn btn-outline journey-back" data-close-exercise>Close without saving</button>' +
@@ -709,7 +1171,7 @@ function exerciseHtml(tool) {
       '<div class="journey-actions">' +
         (state.stage > 0 ? '<button type="button" class="btn btn-outline" data-stage-back>Back</button>' : '') +
         '<button type="button" class="btn btn-gold" data-stage-next>' +
-        (state.stage === tool.stages.length - 1 ? 'See what I wrote' : 'Next') +
+        (state.stage === tool.stages.length - 1 ? (isExplorer(tool) ? 'Show me possibilities' : 'See what I wrote') : 'Next') +
         '</button>' +
       '</div>' +
     '</div>'
@@ -773,6 +1235,10 @@ function render() {
   const tool = currentTool();
   if (state.mode === 'saved') {
     el.innerHTML = savedHtml();
+  } else if (state.mode === 'career-map' && tool) {
+    el.innerHTML = careerMapHtml();
+  } else if (state.mode === 'career-plan' && tool) {
+    el.innerHTML = careerPlanHtml();
   } else if ((state.mode === 'intro' || state.mode === 'exercise' || state.mode === 'done') && tool) {
     if (state.mode === 'intro') el.innerHTML = introHtml(tool);
     else if (state.mode === 'exercise') el.innerHTML = exerciseHtml(tool);
@@ -824,9 +1290,10 @@ function readStage() {
   state.draft[stage.key] = input.value.slice(0, 2000);
 }
 
-function startTool(toolId) {
+function startTool(toolId, options = {}) {
   session.invalidate();
   const tool = toolById(toolId);
+  state.career = tool && tool.explorer ? freshCareer(options.handoff || '') : null;
   state.insight = '';
   state.insightFromModel = false;
   state.highlightId = '';
@@ -846,10 +1313,12 @@ function startTool(toolId) {
   state.status = '';
   state.recommendText = '';
   render();
+  if (isExplorer(tool) && hasPlus()) void loadCareerContext();
 }
 
 function beginStages() {
   if (!currentTool()) return;
+  if (isExplorer(currentTool()) && !hasPlus()) return;
   state.mode = 'exercise';
   state.stage = 0;
   state.status = '';
@@ -867,6 +1336,7 @@ function closeExercise() {
   state.insightFromModel = false;
   state.busy = false;
   state.status = '';
+  state.career = null;
   render();
 }
 
@@ -874,7 +1344,7 @@ function closeExercise() {
 function isExerciseInProgress() {
   return (
     !!state.toolId &&
-    (state.mode === 'intro' || state.mode === 'exercise' || state.mode === 'done')
+    (state.mode === 'intro' || state.mode === 'exercise' || state.mode === 'done' || state.mode === 'career-map' || state.mode === 'career-plan')
   );
 }
 
@@ -910,6 +1380,10 @@ function nextStage() {
   if (state.stage < tool.stages.length - 1) {
     state.stage += 1;
     render();
+    return;
+  }
+  if (isExplorer(tool)) {
+    void requestCareerMap(false);
     return;
   }
   state.mode = 'done';
@@ -1226,6 +1700,34 @@ function onClick(event) {
   }
   else if (target.dataset.redoTool) void redoTool(target.dataset.redoTool, target.dataset.redoReflection || '');
   else if ('beginStages' in target.dataset) beginStages();
+  else if (target.dataset.careerReact) {
+    readCareerInputs();
+    const c = careerState();
+    const pid = target.dataset.pid;
+    c.reactions[pid] = c.reactions[pid] === target.dataset.careerReact ? '' : target.dataset.careerReact;
+    const y = window.scrollY;
+    render();
+    window.scrollTo(0, y);
+  }
+  else if ('careerRetry' in target.dataset) void requestCareerMap(true);
+  else if ('careerPlan' in target.dataset) void requestCareerPlan();
+  else if ('careerSave' in target.dataset) void saveCareer();
+  else if ('careerBackMap' in target.dataset) {
+    readCareerInputs();
+    state.mode = 'career-map';
+    render();
+  }
+  else if ('careerEdit' in target.dataset) {
+    readCareerInputs();
+    state.mode = 'exercise';
+    state.stage = 0;
+    state.status = '';
+    render();
+  }
+  else if ('careerUpgrade' in target.dataset) {
+    const api = host();
+    if (api && api.startUpgrade) void api.startUpgrade('nest_plus', target);
+  }
   else if ('closeExercise' in target.dataset) closeExercise();
   else if ('stageNext' in target.dataset) nextStage();
   else if ('stageBack' in target.dataset) {
@@ -1305,6 +1807,10 @@ function onInput(event) {
   }
   if (input.id === 'journey-stage-input') {
     readStage();
+    return;
+  }
+  if (input.id === 'career-feedback' || input.id === 'career-reflection' || input.id === 'career-exp-what' || input.id === 'career-exp-date') {
+    readCareerInputs();
     return;
   }
   if (input.id === 'journey-checkin-note' && state.checkinUi) {
@@ -1390,11 +1896,11 @@ window.LilbirdJourney = {
       return;
     }
     const saved = latestReflectionForTool(toolId);
-    if (saved && !options.forceNew) {
+    if (saved && !options.forceNew && !options.handoff) {
       viewToolReflection(saved.id);
       return;
     }
-    startTool(toolId);
+    startTool(toolId, { handoff: options.handoff || '' });
   },
   latestReflectionForTool(toolId) {
     return latestReflectionForTool(toolId);

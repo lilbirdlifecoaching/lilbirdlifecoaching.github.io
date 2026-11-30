@@ -372,24 +372,27 @@ export const TOOLS = [
   }),
   tool({
     id: 'career-crossroads',
-    version: 1,
+    version: 2,
     title: 'Career Crossroads',
     category: 'work',
-    minutes: 'about 12 minutes',
-    description: 'For when you want to change careers and do not know where to start. Leave with two things to look into and one small way to find out more.',
-    intro: 'You do not need to know your next career today. This is about getting from stuck to curious: what you have to work around, what gives you energy, and one small way to learn more this week. The possibilities are yours, and they are guesses to test, not answers.',
-    completionTitle: 'Two things to look into, and one way to find out.',
-    completionLead: 'You did not have to pick a career. You picked something to learn. Here is what you wrote.',
-    detailKey: 'possibilities',
-    fallbackQuestion: 'What would you most like to find out from that step?',
-    reflectAim: 'They named their constraints, the tasks that give them energy, two possibilities to investigate, and one small information-finding step with a date.',
-    phrases: ['career', 'career change', 'change careers', 'new career', 'dont know what job', 'what should i do with my life', 'stuck in my job', 'stuck in my career', 'hate my job', 'job', 'work change', 'redundancy', 'laid off', 'return to work', 'back to work', 'purpose', 'what work', 'switch careers', 'career path'],
+    minutes: 'about 15 minutes',
+    plus: true,
+    explorer: true,
+    description: 'For when you want to change careers and do not know where to start. See five possibilities shaped by what you have learned about yourself, then leave with one small experiment.',
+    intro: 'A few questions first. Then lil\' bird offers five possibilities to test, shaped by your answers and by what you have already discovered in your Nest. You react to each one, and that reaction is the useful part. You finish with ways to move and one small experiment with a date. Nothing here is a verdict.',
+    completionTitle: 'Possibilities to test, and one small experiment.',
+    completionLead: 'You did not have to pick a career. You picked something to find out.',
+    detailKey: 'energy',
+    fallbackQuestion: 'What would you most like to find out first?',
+    reflectAim: 'They named their constraints, the tasks that give them energy, what people come to them for, and what matters in work.',
+    phrases: ['career', 'career change', 'change careers', 'new career', 'dont know what job', 'what should i do with my life', 'stuck in my job', 'stuck in my career', 'hate my job', 'job', 'work change', 'redundancy', 'laid off', 'return to work', 'back to work', 'purpose', 'what work', 'switch careers', 'career path', 'career options', 'what careers suit me'],
     stages: [
-      stage('constraints', 'What you work around', 'What do you have to work around right now?', 'Money, hours, family, location, health. Name the real limits so the next step fits your life, not an ideal one.', 'I need to keep... I can give about... hours a week'),
+      stage('constraints', 'What you work around', 'What do you have to work around right now?', 'Money, hours, family, location, health. Name the real limits so the possibilities fit your life, not an ideal one.', 'I need to keep... I can give about... hours a week'),
       stage('energy', 'What gives you energy', 'Which tasks give you energy, even in a job you want to leave?', 'Tasks, not titles. Explaining things, fixing a process, calming a customer, making something tidy.', 'I come alive when I am...'),
-      stage('possibilities', 'Two to look into', 'What are two kinds of work you are curious about?', 'Guesses are fine. Use the tasks above as a clue. You are not choosing, just naming two things worth looking into.', 'I am curious about... and...'),
-      stage('unknown', 'What you do not know yet', 'What would you need to find out before either felt real?', 'Optional. Pay, a typical day, what it takes to start, whether people like you do it.', 'I do not know yet...', true),
-      stage('nextStep', 'Next step', 'What is one small way to find out more, and when?', 'A conversation with someone who does the work, reading three real job descriptions, or a small trial. Add a day.', 'By [day] I will...'),
+      stage('strengths', 'What people come to you for', 'What do people come to you for?', 'At work or anywhere. The thing you get asked to help with, explain, fix, or organise.', 'People ask me to...'),
+      stage('matters', 'What matters most', 'What has to be true about your next work?', 'Values more than perks. Seeing people grow, making things, freedom, steadiness, being outside.', 'My next work has to...'),
+      stage('dream', 'If money were not the issue', 'If money were not the issue, what would you try?', 'Optional. Let yourself be a little impractical. This shows direction, not a plan.', 'I would try...', true),
+      stage('avoid', 'What you never want again', 'What do you never want to do again?', 'Optional. A task, a setting, a pace, a kind of boss.', 'Never again...', true),
     ],
   }),
 ];
@@ -499,11 +502,27 @@ export function reflectionView(row) {
     const value = String(answers[item.key] || '').trim();
     if (value) fields.push({ label: item.label, value });
   });
+  const LEGACY_LABELS = { possibilities: 'Two to look into', unknown: 'What you did not know yet', nextStep: '' };
   Object.keys(answers).forEach((key) => {
-    if (seen.has(key)) return;
-    const value = String(answers[key] || '').trim();
-    if (value) fields.push({ label: key, value });
+    if (seen.has(key) || key === 'nextStep' || key === 'career') return;
+    if (typeof answers[key] !== 'string') return;
+    const value = answers[key].trim();
+    if (value) fields.push({ label: LEGACY_LABELS[key] || key, value });
   });
+  const career = answers.career && typeof answers.career === 'object' ? answers.career : null;
+  if (career && Array.isArray(career.possibilities)) {
+    const named = (reaction) => career.possibilities
+      .filter((p) => p && p.reaction === reaction && p.title)
+      .map((p) => String(p.title))
+      .join(', ');
+    const lean = named('lean');
+    const curious = named('curious');
+    if (lean) fields.push({ label: 'Leaning in', value: lean });
+    if (curious) fields.push({ label: 'Curious about', value: curious });
+    if (career.reflection) fields.push({ label: 'What pulled you in', value: String(career.reflection) });
+    const exp = career.plan && career.plan.experiment;
+    if (exp && exp.learn) fields.push({ label: 'What it will tell you', value: String(exp.learn) });
+  }
   const nextStep = String(answers.nextStep || source.next_step || '').trim();
   return {
     title: found ? found.title : 'Saved exercise',

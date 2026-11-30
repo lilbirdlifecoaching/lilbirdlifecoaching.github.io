@@ -44,9 +44,16 @@ test('the library has the sixteen tools, each with its own shape', () => {
   assert.deepEqual(TOOLS.map((tool) => tool.id), IDS);
   const categories = new Set(CATEGORIES.map((item) => item.id));
   TOOLS.forEach((tool) => {
-    assert.equal(tool.version, 1);
     assert.equal(categories.has(tool.category), true);
     assert.ok(tool.stages.length >= 4 && tool.stages.length <= 6, tool.id);
+    if (tool.explorer) {
+      // Career Crossroads: the experiment at the end is the next step, so no nextStep stage.
+      assert.equal(tool.version, 2);
+      assert.equal(tool.plus, true);
+      assert.equal(answersReady(filled(tool), tool), true);
+      return;
+    }
+    assert.equal(tool.version, 1);
     assert.equal(tool.stages[tool.stages.length - 1].key, 'nextStep');
     assert.equal(tool.stages[tool.stages.length - 1].optional, false);
     assert.equal(answersReady(filled(tool), tool), true);
@@ -149,4 +156,29 @@ test('the page keeps recommendation text out of storage and out of the reflectio
   const fetchStart = page.indexOf('const res = await fetch');
   const fetchBlock = page.slice(fetchStart, page.indexOf('signal: ticket.signal', fetchStart));
   assert.equal(fetchBlock.includes('recommend'), false);
+});
+
+test('a saved Career Crossroads shows what they leaned into, not raw objects', () => {
+  const view = reflectionView({
+    tool_id: 'career-crossroads',
+    answers: {
+      constraints: 'Two hours a week',
+      energy: 'Explaining things',
+      strengths: 'People ask me to train them',
+      matters: 'Seeing people grow',
+      nextStep: 'Shadow onboarding · by 2026-12-04',
+      career: {
+        possibilities: [{ title: 'Store trainer', reaction: 'lean' }, { title: 'Tutor', reaction: 'curious' }, { title: 'Guide', reaction: 'no' }],
+        reflection: 'I like seeing the moment it clicks',
+        plan: { experiment: { what: 'Shadow onboarding', learn: 'If I enjoy it over a whole shift' } },
+      },
+    },
+    next_step: 'Shadow onboarding · by 2026-12-04',
+  });
+  const labels = view.fields.map((f) => f.label);
+  assert.ok(labels.includes('Leaning in'));
+  assert.ok(labels.includes('Curious about'));
+  assert.equal(view.fields.find((f) => f.label === 'Leaning in').value, 'Store trainer');
+  assert.equal(view.fields.some((f) => String(f.value).includes('[object')), false);
+  assert.equal(view.nextStep, 'Shadow onboarding · by 2026-12-04');
 });
