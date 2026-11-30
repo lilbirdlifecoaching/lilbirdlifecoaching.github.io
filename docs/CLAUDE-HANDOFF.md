@@ -2,7 +2,7 @@
 
 **Repo path:** `docs/CLAUDE-HANDOFF.md` (with `docs/LILBIRD-MASTER.md` and `docs/LILBIRD-UPDATE-LOG.md`). Cloud agents and scheduled checks read the GitHub repo, not iCloud. When the iCloud originals change, copy those three files into `docs/` again before relying on them here.
 
-**Last updated:** 2026-11-16 (site check: prices + worker versions)  
+**Last updated:** 2026-11-30 (group Intensive $2,499 main offer; copy polish)  
 **Purpose:** Lock Claude to the latest repo truth, deploy rules, product decisions, and what was just shipped. Treat this file as authoritative over older chat memory.
 
 ---
@@ -53,7 +53,7 @@ These came from a 10-panel critique + Luke’s explicit choices. Claude should t
 | **Primary CTA (cold traffic)** | **Free discovery call** (`cal.com/luke-haythorpe/30min`) — not First Flight, not pathfinder |
 | **First Flight booking** | **Stripe on `/first-flight/book.html`**, then **Cal.com** `luke-haythorpe/first-flight-intro-session` (no Cal payment). Price id `price_1TsqwuGAu36WZ7DdhQCViEPa`. Promo **IMREADY** → $149. Do not restore Calendly payment for First Flight. |
 | **Faith / ministry** | **Texture, not feature** on homepage — listening skill without ministry branding; fuller story on `about-luke.html` |
-| **Intensive pricing on site** | **Not on homepage** — scope and investment discussed on discovery call (sticker-shock avoidance) |
+| **Intensive** | **Group Intensive** is the main offer: in person, 6–8 people, $2,499, enquire via `/intensive/immersion/`. One-to-one eight-session Intensive ($4,999 / 3×$1,799) is the sideline via `/intensive/enrol.html`. Keep Luke’s line “a life you never want to leave.” |
 | **Inner Compass paywall** | **No Stripe by default** — single **email gate** → free full read + saved link (`v7.0.9+`). `?paywall=1` restores PWYW + Stripe for tests only |
 | **ICP** | Stated 25–35 in transition; testimonials reordered to match; VPs/Forbes kept as secondary proof |
 | **Jargon on marketing** | Keep **Inner Compass** + **First Flight**; demote Glow Map, Life Canvas, etc. to session/format copy or in-product only |
@@ -163,7 +163,7 @@ Flow: `unlockFullRead()` → `store-profile` → `lead-unlock` → `send-profile
 | Discovery call | Free |
 | First Flight | $299 list; often **$149** with code **IMREADY** (quiz, chat, Nest) |
 | Solo course | **$197** |
-| Life Change Intensive | **On discovery call** (not on homepage) |
+| Life Change Intensive | Group $2,499 (main) · one-to-one $4,999 / 3×$1,799 (sideline) · `/intensive/` |
 | Inner Compass | **Free with email** (no card) |
 
 Chat worker: First Flight **IMREADY → $149** only in `lilbird-chat-cloudflare-worker.js`.
