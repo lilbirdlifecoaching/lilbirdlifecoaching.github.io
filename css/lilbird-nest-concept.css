@@ -441,12 +441,13 @@ html[data-theme="dark"] .nest-world .nest-secondary-watercolor {
     top: auto;
     left: auto;
     right: 4vw;
-    bottom: 15vh;
+    bottom: 0;
     width: clamp(360px, 33vw, 640px);
     z-index: 1;
   }
   .nest-world .nest-companions-stage img {
     width: 100%;
     max-height: 62vh;
+    object-position: bottom right;
   }
 }

@@ -184,10 +184,10 @@ html[data-theme] body.nest-world .sidebar-card :is(summary, details) {
   .nest-world .nest-greeting { margin: 0 0 16px !important; padding-top: 0 !important; }
   .nest-world .nest-home-stage { min-height: 0 !important; margin: 0 !important; }
   .nest-world .nest-secondary { margin: var(--g) 0 0 !important; gap: var(--g) !important; }
-  /* Kids sit beside the chapter card, resting on the card row */
+  /* Kids stay with the painted ground (tree base / meadow), not mid-air */
   .nest-world .nest-companions-stage {
-    top: 92px !important;
-    bottom: auto !important;
+    top: auto !important;
+    bottom: 0 !important;
     right: 3vw !important;
     width: clamp(340px, 33vw, 500px) !important;
   }
