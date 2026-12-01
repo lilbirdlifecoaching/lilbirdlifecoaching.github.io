@@ -676,9 +676,9 @@
     }
     if (hasNestPlus()) {
       const src = nestPlusSource();
-      return { name: 'Nest Plus', note: src === 'Nest Plus' ? 'lil\' bird guide, the full read, Life Canvas, Relationship Dynamic, and the Roots & Wings workbook. $7.99 a month.' : src + '.' };
+      return { name: 'Nest Plus', note: src === 'Nest Plus' ? 'lil\' bird guide, Life Canvas, Relationship Dynamic, and the Roots & Wings workbook. $7.99 a month.' : src + '.' };
     }
-    return { name: 'Nest', note: 'My Journey, the Glow Map, quizzes, coaching notes, and the First Flight workbook. Nest Plus adds the guide, the full read, Life Canvas, Relationship Dynamic, and Roots & Wings.' };
+    return { name: 'Nest', note: 'My Journey, the Glow Map, quizzes, coaching notes, and the First Flight workbook. Nest Plus adds the guide, Life Canvas, Relationship Dynamic, and Roots & Wings.' };
   }
 
   function nestAccessSummary() {
@@ -1492,13 +1492,13 @@
     if (hasNestPlus()) {
       return {
         title: "What's in your Nest",
-        body: 'Nest Plus: the guide, Life Canvas, the full Inner Compass read, and related tools.',
+        body: 'Nest Plus: the guide, Life Canvas, and related tools.',
         action: 'products'
       };
     }
     return {
       title: "What's in your Nest",
-      body: 'My Journey, coaching notes and the First Flight workbook are yours. Nest Plus adds your guide, Life Canvas and the full read.',
+      body: 'My Journey, coaching notes and the First Flight workbook are yours. Nest Plus adds your guide and Life Canvas.',
       action: 'products'
     };
   }
@@ -1794,7 +1794,7 @@
         <h3 class="ic-snap-headline">${escapeHtml(snap.headline)}</h3>
         ${blurbHtml}
         ${typesHtml}
-        <span class="ic-snap-cta">${deepReadPaid ? 'Open your full read →' : 'Open your read · unlock the full read for $2 →'}</span>
+        <span class="ic-snap-cta">Open your full read →</span>
       </a>`;
   }
 
@@ -1903,7 +1903,7 @@
           <p class="eyebrow">assessment</p>
           <h3>Inner Compass read</h3>
           <span class="status-badge pending">free · about 15 minutes</span>
-          <p>Understand your wiring. The foundation everything else builds on. Your two types are free; the full read is $2.</p>
+          <p>Understand your wiring. The foundation everything else builds on. Your full read is free.</p>
           ${connectBlock}
           <div class="btn-row"><a class="btn btn-ember" href="/inner-compass/?from=nest">Take the Inner Compass →</a></div>
         </article>`;
@@ -1918,7 +1918,7 @@
             <p class="eyebrow">nest plus</p>
             <h3>lil' bird guide</h3>
             <span class="status-badge">${escapeHtml(src)}</span>
-            <p>The next best thing to being in the room with Luke. Life Canvas, the full Inner Compass read, Relationship Dynamic, and Roots &amp; Wings are here too.</p>
+            <p>The next best thing to being in the room with Luke. Life Canvas, Relationship Dynamic, and Roots &amp; Wings are here too.</p>
             <div class="btn-row">
               <button type="button" class="btn btn-gold" data-open-canvas>Life Canvas →</button>
               <a class="btn btn-outline" href="${workbookHref('life-change')}">Roots &amp; Wings</a>
@@ -1932,7 +1932,7 @@
           <span class="lock-pill"><i class="ti ti-lock"></i> $7.99/month</span>
           <p class="eyebrow">nest plus</p>
           <h3>lil' bird guide</h3>
-          <p>The next best thing to being in the room with Luke. Life Canvas, the full Inner Compass read, Relationship Dynamic, and Roots &amp; Wings come with it. Cancel anytime. Included with coaching or the Intensive.</p>
+          <p>The next best thing to being in the room with Luke. Life Canvas, Relationship Dynamic, and Roots &amp; Wings come with it. Cancel anytime. Included with coaching or the Intensive.</p>
           <div class="btn-row"><button type="button" class="btn btn-ember" data-upgrade="nest_plus">Add Nest Plus · $7.99/month →</button></div>
         </article>`;
     }
@@ -2059,7 +2059,7 @@
           <span class="lock-pill"><i class="ti ti-lock"></i> not yet unlocked</span>
           <p class="eyebrow">self-guided course</p>
           <h3>Life Change Sessions: Solo</h3>
-          <p>Eight sessions at your own pace, with an AI coaching guide. Included with Nest Premium. Or buy it once for $197.</p>
+          <p>Eight sessions at your own pace, with an AI coaching guide. Buy it once for $197.</p>
           <div class="btn-row"><a class="btn btn-ember" href="/solo/">Buy Solo · $197 →</a></div>
         </article>`;
     }
@@ -2936,7 +2936,7 @@
       el.innerHTML = `
         <p class="sidebar-eyebrow">Nest Plus · $7.99/month</p>
         <h4>lil' bird guide</h4>
-        <p>The next best thing to being in the room with Luke. Life Canvas, the full Inner Compass read, Relationship Dynamic, and Roots &amp; Wings. Cancel anytime.</p>
+        <p>The next best thing to being in the room with Luke. Life Canvas, Relationship Dynamic, and Roots &amp; Wings. Cancel anytime.</p>
         <button type="button" class="btn btn-ember full" id="btn-sidebar-plus">Add Nest Plus · $7.99/month →</button>`;
       el.querySelector('#btn-sidebar-plus')?.addEventListener('click', (e) => void startUpgrade('nest_plus', e.currentTarget));
       return;
@@ -3256,7 +3256,7 @@
     }).join('');
     const synthesis = canvasSynthesis
       ? '<p class="lc-note">' + escapeHtml(canvasSynthesis) + '</p>'
-      : (deepReadPaid ? '' : '<p class="lc-note">The written Life Canvas read is part of the full Inner Compass.</p>');
+      : '';
     const status = canvasStatus
       ? '<p class="lc-status' + (canvasStatus.indexOf('Could not') === 0 ? ' is-error' : '') + '">' + escapeHtml(canvasStatus) + '</p>'
       : '';

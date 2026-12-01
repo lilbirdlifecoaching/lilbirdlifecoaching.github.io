@@ -2412,7 +2412,7 @@
     .email-row input { min-width: 0; }
   }
 
-  /* v8 — slider assessment, free read + $2 unlock */
+  /* v8 — slider assessment, free full read */
   .quiz-intro { color: var(--text-muted); margin: 0.5rem 0 1.5rem; line-height: 1.6; }
   .quiz-item .canvas-dim-question { font-size: 1rem; }
   .know-fields-toggle { margin: 1.25rem 0 0.5rem; }
@@ -2555,7 +2555,7 @@
     <div class="btn-row">
       <button class="btn btn-gold" onclick="startQuiz()">Begin → 🐦</button>
     </div>
-    <p class="intro-note" id="intro-timing-note">Free · about 15 minutes. Your two types and a first look are free; the full read is $2. Take your time.</p>
+    <p class="intro-note" id="intro-timing-note">Free · about 15 minutes. Your full read is free. Take your time.</p>
   </div>
 </div>
 
@@ -2868,9 +2868,8 @@
       <p class="gate-locked-label">Free with your email</p>
       <ul class="gate-locked-list" id="gate-locked-list">
         <li>Your two types: natural wiring and how you're showing up now</li>
-        <li>A first look at who you are</li>
+        <li>Your full read, every section</li>
         <li>A private link to come back anytime</li>
-        <li>The full read and your Nest unlock for $2 whenever you want</li>
       </ul>
     </div>
 
@@ -2955,9 +2954,9 @@
       <div class="dashboard-main">
 
         <div class="ic-unlock" id="ic-unlock" style="display:none;">
-          <p class="ic-unlock-kicker" id="ic-unlock-kicker">your full read is ready</p>
-          <h3 id="ic-unlock-title">Unlock your full read and Nest · $2</h3>
-          <p class="ic-unlock-lead" id="ic-unlock-lead">This is the short version. The full read goes much deeper, and your Nest keeps it, your Life Canvas and Ask lil' bird in one place.</p>
+          <p class="ic-unlock-kicker" id="ic-unlock-kicker">add to your Nest</p>
+          <h3 id="ic-unlock-title">Add to your Nest</h3>
+          <p class="ic-unlock-lead" id="ic-unlock-lead">Your full read is free. Nest Plus is $7.99 a month. The workbook is a one-time $27.</p>
           <ul class="ic-unlock-locked" id="ic-unlock-locked"></ul>
           <label class="ic-unlock-addon" id="ic-addon-nest-plus-row">
             <input type="checkbox" id="ic-addon-nest-plus" onchange="updateIcTotal()">
@@ -2969,7 +2968,7 @@
           </label>
           <div class="ic-account" id="ic-account" style="display:none;">
             <p class="ic-account-title">Create your Nest</p>
-            <p class="ic-account-lead">Your Nest is where your full read, Life Canvas and Ask lil' bird live. Choose a password now and you'll be logged in when you come back from checkout.</p>
+            <p class="ic-account-lead">Your Nest is where your read, Life Canvas and Ask lil' bird live. Choose a password now and you'll be logged in when you come back from checkout.</p>
             <label for="ic-account-email">Email</label>
             <input type="email" id="ic-account-email" autocomplete="email" placeholder="you@example.com">
             <label for="ic-account-password">Choose a Nest password</label>
@@ -2978,8 +2977,8 @@
             <button type="button" class="ic-account-skip" id="ic-account-skip" style="display:none;" onclick="startIcCheckout({ skipAccount: true })">Continue to checkout and set my password later →</button>
           </div>
           <p class="ic-account-signed" id="ic-account-signed" style="display:none;"></p>
-          <button type="button" class="btn btn-gold ic-unlock-btn" id="ic-unlock-btn" onclick="startIcCheckout()">Unlock my full read · $2 →</button>
-          <p class="ic-unlock-fine">Secure checkout with Stripe. The full read is a one-time $2.</p>
+          <button type="button" class="btn btn-gold ic-unlock-btn" id="ic-unlock-btn" onclick="startIcCheckout()">Add to my Nest →</button>
+          <p class="ic-unlock-fine" id="ic-unlock-fine">Secure checkout with Stripe. Nest Plus is $7.99 a month. Cancel anytime from your Nest.</p>
           <p class="ic-unlock-error" id="ic-unlock-error" style="display:none;"></p>
         </div>
 
@@ -3354,7 +3353,8 @@ const BEEHIIV_PUB_ID = 'pub_53a4cafc-9b30-41d5-bd5e-4dc0026b4308';
 // ═══════════════════════════════════════
 let nestId         = null;
 let hasRetake      = false;
-let hasPaid        = false;
+let hasPaid        = false;   // true for everyone: the full read is free
+let hasPurchased   = false;   // true only if this read was bought before the read went free
 let hasNestPlus    = false;
 let hasWorkbook    = false;
 let readOwnerEmail = '';
@@ -3694,7 +3694,7 @@ async function runAnalysis(){
 
   const responses=collectResponses();
   nestId=generateNestId();
-  hasPaid = false; hasNestPlus = false; hasWorkbook = false; readOwnerEmail = '';
+  hasPaid = false; hasPurchased = false; hasNestPlus = false; hasWorkbook = false; readOwnerEmail = '';
   document.getElementById('nest-id').textContent=nestId;
   document.getElementById('loadingOverlay').classList.add('active');
   const clarifications = _collectClarificationsPayload();
@@ -3730,6 +3730,7 @@ async function runAnalysis(){
         try { sessionStorage.setItem('lilbird_canvas_' + nestId, out.canvasToken); } catch (_) {}
       }
       hasPaid = out.paid === true;
+      hasPurchased = out.purchased === true;
       hasNestPlus = out.nestPlus === true;
       if(!profileData) throw new Error('empty');
     }catch(parseErr){
@@ -3757,8 +3758,8 @@ async function runAnalysis(){
 
   if(profileData) populateGateHook(profileData);
   updateGateCopy();
-  if(hasPaid){
-    // Paid retake: the read already belongs to the buyer's email.
+  if(hasPurchased){
+    // Retake of a read bought earlier: the read already belongs to the buyer's email.
     await loadAccessFromServer();
     _linkToNestIfLoggedIn(nestId, readOwnerEmail).catch(err => console.warn('Nest link unhandled:', err));
     renderResults(profileData);
@@ -4569,11 +4570,9 @@ function renderIcUnlock(profile, locked){
   if(np && !needNestPlus) np.checked = false;
   if(wb && !needWorkbook) wb.checked = false;
 
-  document.getElementById('ic-unlock-kicker').textContent = locked ? 'your full read is ready' : 'add to your Nest';
-  document.getElementById('ic-unlock-title').textContent = locked ? 'Unlock your full read and Nest · $2' : 'Add to your Nest';
-  document.getElementById('ic-unlock-lead').textContent = locked
-    ? 'This is the short version. The full read goes much deeper, and your Nest keeps it, your Life Canvas and Ask lil\' bird in one place.'
-    : 'Your full read is unlocked. Nest Plus is $7.99 a month. The workbook is a one-time $27.';
+  document.getElementById('ic-unlock-kicker').textContent = 'add to your Nest';
+  document.getElementById('ic-unlock-title').textContent = 'Add to your Nest';
+  document.getElementById('ic-unlock-lead').textContent = 'Your full read is free. Nest Plus is $7.99 a month. The workbook is a one-time $27.';
   card.dataset.locked = locked ? '1' : '0';
   card.style.display = 'block';
   const btn = document.getElementById('ic-unlock-btn');
@@ -4603,7 +4602,7 @@ async function checkIcReadOwner(){
   card.style.display = 'block';
 }
 
-/** The $2 unlock also creates the buyer's Nest login, so they come back from Stripe already signed in. */
+/** Creates the buyer's Nest login for a purchase, so they come back from Stripe already signed in. */
 async function syncIcAccount(locked){
   const box = document.getElementById('ic-account');
   const signed = document.getElementById('ic-account-signed');
@@ -4681,21 +4680,19 @@ function updateIcTotal(){
   const btn = document.getElementById('ic-unlock-btn');
   const fine = document.getElementById('ic-unlock-fine');
   if(!card || !btn) return;
-  const locked = card.dataset.locked === '1';
   const np = document.getElementById('ic-addon-nest-plus')?.checked;
   const wb = document.getElementById('ic-addon-workbook')?.checked;
-  const once = (locked ? 2 : 0) + (wb ? 27 : 0);
+  const once = wb ? 27 : 0;
   const parts = [];
   if(once) parts.push('$' + once);
   if(np) parts.push('$7.99/month');
   const label = parts.join(' + ');
-  if(locked) btn.textContent = 'Unlock my full read · ' + (label || '$2') + ' →';
-  else btn.textContent = label ? 'Add to my Nest · ' + label + ' →' : 'Tick an extra above';
-  btn.disabled = !locked && !once && !np;
+  btn.textContent = label ? 'Add to my Nest · ' + label + ' →' : 'Tick an extra above';
+  btn.disabled = !once && !np;
   if(fine){
     fine.textContent = np
-      ? 'Secure checkout with Stripe. Nest Plus is $7.99 a month. Cancel anytime from your Nest. The read and the workbook are one-time.'
-      : 'Secure checkout with Stripe. The full read is a one-time $2.';
+      ? 'Secure checkout with Stripe. Nest Plus is $7.99 a month. Cancel anytime from your Nest. The workbook is one-time.'
+      : 'Secure checkout with Stripe. The workbook is a one-time $27.';
   }
 }
 
@@ -4759,6 +4756,7 @@ async function loadAccessFromServer(){
     const data = await r.json();
     if(data.profile) profileData = data.profile;
     hasPaid = data.paid === true;
+    hasPurchased = data.purchased === true;
     hasNestPlus = data.nestPlus === true;
     hasWorkbook = data.workbook === true;
     if(data.email) userEmail = data.email;
@@ -5001,7 +4999,7 @@ function copyNestLink(){
 
 async function restartAssessment(){
   // A paid read's owner keeps their unlock on a few retakes (the worker checks and limits this).
-  retakeOfNest = hasPaid && nestId ? nestId : null;
+  retakeOfNest = hasPurchased && nestId ? nestId : null;
   clearAndRestart();
 }
 
@@ -5023,7 +5021,7 @@ function clearAndRestart(){
   if(messagesEl) messagesEl.innerHTML = '';
   if(activeRecognitionId) stopMic();
   profileData = null;
-  hasPaid = false; hasNestPlus = false; hasWorkbook = false; readOwnerEmail = '';
+  hasPaid = false; hasPurchased = false; hasNestPlus = false; hasWorkbook = false; readOwnerEmail = '';
   quizStarted = false; quizStep = 0; sliderValues = {}; quizTexts = {};
   nestId = generateNestId();
   try{
@@ -6992,6 +6990,7 @@ window.addEventListener('DOMContentLoaded', function() {
         if(data.canvasScores) canvasScores = data.canvasScores;
         seedCanvasHistoryBaseline({ persist: true });
         hasPaid = data.paid === true;
+        hasPurchased = data.purchased === true;
         document.getElementById('nest-id').textContent = nestId;
         renderResults(profileData);
         goTo('screen-results');

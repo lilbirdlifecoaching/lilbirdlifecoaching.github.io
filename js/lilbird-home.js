@@ -207,9 +207,9 @@
     var visuals = layout.querySelectorAll('.pathfinder-visual');
     var caption = document.getElementById('pathfinder-visual-caption');
     var captions = [
-      'Stage one · First Flight',
-      'Stage two · Coaching',
-      'Stage three · Life Change Intensive'
+      'First Flight',
+      'Solo',
+      'Life Change Intensive'
     ];
     var activeIdx = '0';
     var observer = null;
@@ -264,6 +264,24 @@
       );
       tiers.forEach(function (tier) { observer.observe(tier); });
     }
+
+    // "Where to start" buttons: scroll to the matching Ways in card and activate it.
+    document.querySelectorAll('[data-start-tier]').forEach(function (btn) {
+      btn.addEventListener('click', function (e) {
+        var target = document.querySelector(btn.getAttribute('href'));
+        if (!target) return;
+        e.preventDefault();
+        var idx = btn.getAttribute('data-start-tier');
+        var reduce = global.matchMedia && global.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        target.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
+        setVisual(idx);
+        // Re-assert once the scroll settles, in case the observer picked a neighbour mid-scroll.
+        setTimeout(function () { setVisual(idx); }, reduce ? 0 : 900);
+        if (global.history && global.history.replaceState) {
+          global.history.replaceState(null, '', btn.getAttribute('href'));
+        }
+      });
+    });
 
     setup();
     global.addEventListener('resize', function () {

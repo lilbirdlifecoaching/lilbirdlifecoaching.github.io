@@ -86,8 +86,9 @@
 
         <div class="auth-plans" id="auth-plans">
           <div class="auth-plan"><strong>Free Nest</strong><b>Free</b><span>My Journey, the Glow Map, quizzes, coaching notes, and the First Flight workbook.</span></div>
-          <div class="auth-plan"><strong>Nest Plus</strong><b>$7.99/mo</b><span>My Guide, the full Inner Compass read, Life Canvas, Relationship Dynamic, and the Roots &amp; Wings workbook. Cancel anytime. The workbook is also $27 on its own.</span></div>
-          <div class="auth-plan is-soon"><strong>Nest Premium</strong><b>Coming soon</b><span>Everything in Plus, the Solo course, and live group coaching with Luke. Solo is also $197 on its own. $47 a month when booking opens.</span></div>
+          <div class="auth-plan"><strong>Nest Plus</strong><b>$7.99/mo</b><span>My Guide, Life Canvas, Relationship Dynamic, and the Roots &amp; Wings workbook. Cancel anytime. The workbook is also $27 on its own.</span></div>
+          <!-- Nest Premium is not public yet. Remove "hidden" and the inline display to bring it back. -->
+          <div class="auth-plan is-soon" hidden style="display:none"><strong>Nest Premium</strong><b>Coming soon</b><span>Everything in Plus, the Solo course, and live group coaching with Luke. Solo is also $197 on its own. $47 a month when booking opens.</span></div>
         </div>
 
         <form id="form-set-password" class="auth-form hidden">
@@ -184,7 +185,8 @@
         <a class="rail-link rail-solo" id="rail-solo" href="/solo/" hidden>
           <i class="ti ti-book" aria-hidden="true"></i><span>Solo Course</span>
         </a>
-        <button type="button" class="rail-link dash-tab rail-quiet" id="tab-live" data-nest-area="guide">
+        <!-- Live group coaching (Nest Premium) is hidden until it opens. Remove "hidden" to bring it back. -->
+        <button type="button" class="rail-link dash-tab rail-quiet" id="tab-live" data-nest-area="guide" hidden style="display:none">
           <i class="ti ti-users"></i><span>Live</span> <i id="live-tab-lock" class="ti ti-lock live-tab-lock" aria-hidden="true"></i>
         </button>
       </aside>
@@ -339,7 +341,7 @@
       <button type="button" data-tab="products" id="mobile-more-learn" hidden>Learn &amp; grow</button>
       <button type="button" data-tab="canvas">Life Canvas</button>
       <button type="button" data-tab="profile">Inner Compass</button>
-      <button type="button" data-tab="live">Live sessions</button>
+      <button type="button" data-tab="live" hidden style="display:none">Live sessions</button>
       <button type="button" data-account-action="settings">Picture and email</button>
       <button type="button" data-account-action="tour">Take a tour</button>
       <button type="button" data-account-action="logout">Log out</button>
@@ -351,9 +353,9 @@
   <script src="/js/lilbird-theme.js"></script>
   <script src="/js/lilbird-theme-nav.js"></script>
   <script src="/js/lilbird-solo-access.js?v=1"></script>
-  <script src="./nest-tour.js?v=17"></script>
+  <script src="./nest-tour.js?v=18"></script>
   <script type="module" src="./journey-focus.js?v=3"></script>
-  <script src="./nest-client.js?v=82"></script>
+  <script src="./nest-client.js?v=83"></script>
   <script type="module" src="./nest-letters-ui.js?v=3"></script>
   <script type="module" src="./journey.js?v=20"></script>
 </body>
