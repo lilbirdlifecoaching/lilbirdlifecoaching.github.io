@@ -45,12 +45,14 @@ The goal is clarity for a first-time visitor: who lil' bird is for, what changes
 
 ## 2. Hero
 
-Use the same copy for day and night: set both `data-day` and `data-night` on `#hero-headline` and `#hero-sub` to the new text, so night mode no longer shows "Are you ready for Sunday night to feel good again?".
+Day and night differ only in the headline.
 
 - Small label above the headline (add a `.section-label`-style eyebrow in the hero): "Life change coaching"
-- `#hero-headline`: "Who were you before life got heavy?" then on its own line, in the `<em>` style: "They're still in there."
-- `#hero-sub`: "lil' bird helps you get back in touch with how you're wired and what lights you up, then take real steps in your work, your relationships, and the season you're in."
-- Remove `#hero-areas` ("Relationships · Career · Passion & purpose").
+- `#hero-headline`:
+  - `data-day` (and the default HTML): "Who were you before life got heavy?" then on its own line, in the `<em>` style: "They're still in there."
+  - `data-night`: **keep as it is today**: "Are you ready for Sunday night" / `<em>`"to feel good again?"
+- `#hero-sub` (same text in `data-day` and `data-night`): "lil' bird helps you get back in touch with how you're wired and what lights you up, then take real steps toward what's next."
+- Keep `#hero-areas`, reordered so career comes first: "Career · Relationships · Passion & purpose"
 - `.hero-actions`:
   - Primary button (`.btn-primary`): "Book a free chemistry call →" → `/book.html#discovery`
   - `.hero-cta-note`: "30 minutes · no pitch · most people start here"
@@ -165,10 +167,12 @@ No change. The links stay: About Luke · Articles · Your personal dashboard · 
 
 ## Head tags
 
-- `<title>`: "Life Change Coaching · Bay Area & Melbourne | lil' bird"
-- `meta description`, `og:description`, `twitter:description`: "Stuck in your work, your relationships, or the season you're in? Life change coaching with Luke Haythorpe, Bay Area & Melbourne, in person and online. Start with a free chemistry call."
+Remove Melbourne from the homepage for now.
+
+- `<title>`: "Life Change Coaching · Bay Area | lil' bird"
+- `meta description`, `og:description`, `twitter:description`: "Stuck in your career, your relationships, or the season you're in? Life change coaching with Luke Haythorpe, in the Bay Area and online. Start with a free chemistry call."
 - `og:title` and `twitter:title`: "lil' bird | Life change coaching with Luke Haythorpe"
-- Update any JSON-LD on the page that says "life and transition coaching" to "life change coaching".
+- JSON-LD: `areaServed` becomes `["San Francisco Bay Area", "Worldwide"]` (drop "Melbourne"). Change any "life and transition coaching" to "life change coaching".
 
 ## Ship together: Inner Compass full read is free
 
@@ -186,6 +190,7 @@ Booking page, formats page, Solo pages, Intensive pages, the Nest app itself (ot
 ## Check before calling it done
 
 - Desktop 1440 and phone 390, day and night: no clipped text, no horizontal scroll, the ticker loops, the pathfinder tiers switch, and the Where to start buttons scroll to and activate the right tier.
-- No visible "discovery call", "transition coaching", "$299", "IMREADY", "90-minute", "45 min", "Nest Premium" or "when open" anywhere on the homepage.
+- No visible "discovery call", "transition coaching", "$299", "IMREADY", "90-minute", "45 min", "Nest Premium", "when open" or "Melbourne" anywhere on the homepage (including head tags and JSON-LD).
+- Night mode shows "Are you ready for Sunday night to feel good again?"; day mode shows "Who were you before life got heavy?".
 - Every button goes where listed above.
 - Run the existing tests. Add a commit entry to `docs/LILBIRD-UPDATE-LOG.md`.
