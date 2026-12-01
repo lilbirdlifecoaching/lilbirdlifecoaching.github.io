@@ -976,6 +976,28 @@ async function careerCall(body) {
   }
 }
 
+/* House voice safety net: drop "That is not just X" style contrast sentences
+   the model sometimes slips in, keeping everything else as written. */
+const CONTRAST = /\b(not just|more than just|isn['’]t just|that is not|this is not|that['’]s not|this isn['’]t)\b/i;
+function dropContrast(text) {
+  const value = String(text || '');
+  const sentences = value.match(/[^.!?]+[.!?]*\s*/g) || [value];
+  const kept = sentences.filter((sentence) => !CONTRAST.test(sentence));
+  const out = kept.join('').trim();
+  return out || value;
+}
+function cleanCareerData(data) {
+  if (!data || typeof data !== 'object') return data;
+  ['intro', 'reflection', 'question'].forEach((key) => { if (data[key]) data[key] = dropContrast(data[key]); });
+  (data.possibilities || []).forEach((p) => {
+    ['why', 'whatItTakes', 'realityCheck', 'test'].forEach((key) => { if (p[key]) p[key] = dropContrast(p[key]); });
+  });
+  (data.paths || []).forEach((path) => {
+    (path.strategies || []).forEach((st) => { ['how', 'firstMove'].forEach((key) => { if (st[key]) st[key] = dropContrast(st[key]); }); });
+  });
+  return data;
+}
+
 function careerErrorText(e) {
   const code = e && e.code;
   if (code === 'nest_plus_required') return 'Career Crossroads is part of Nest Plus.';
@@ -1008,7 +1030,7 @@ async function requestCareerMap(retry) {
       feedback: retry ? c.feedback : '',
     });
     if (state.career !== c || currentMemberId() !== memberId) return;
-    c.map = data;
+    c.map = cleanCareerData(data);
     c.reactions = {};
     if (retry) {
       c.rounds += 1;
@@ -1055,7 +1077,7 @@ async function requestCareerPlan() {
       reflection: c.reflection,
     });
     if (state.career !== c || currentMemberId() !== memberId) return;
-    c.plan = data;
+    c.plan = cleanCareerData(data);
     c.expWhat = data.experiment.what;
     c.expDate = inDays(/two weeks/i.test(data.experiment.when || '') ? 14 : 7);
   } catch (e) {
