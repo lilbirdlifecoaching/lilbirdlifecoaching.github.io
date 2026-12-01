@@ -82,6 +82,9 @@ test('prompts keep the coaching posture and the guardrails', () => {
   assert.match(m, /"urgent": true/);
   assert.match(m, /quote at least one of their own phrases/);
   assert.match(m, /exactly five possibilities/i);
+  assert.match(m, /Do not assume a country/);
+  assert.match(m, /No contrast lines/);
+  assert.match(m, /quiet, honest, genuinely/);
   const p = planSystem('Aisha');
   assert.match(p, /without deciding for them/);
   assert.match(p, /under two hours/);
@@ -94,7 +97,9 @@ test('what they learned in the Nest is labelled, capped, and private bits stay o
     solo: [{ tool: 'glow_map', data: { top: 'teaching' } }],
     journey: [{ title: 'Energy Inventory', summary: 'Protect football night' }],
     guide: 'I want out of retail.',
+    region: { timeZone: 'America/Los_Angeles', language: 'en-US' },
   });
+  assert.match(text, /Where they are .*America\/Los_Angeles, en-US/);
   assert.match(text, /Inner Compass headline: The Steady Guide/);
   assert.match(text, /a lens, not a rule/);
   assert.match(text, /Solo tool glow_map/);

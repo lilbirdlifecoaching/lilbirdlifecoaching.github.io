@@ -98,6 +98,10 @@ export function contextText(context) {
     });
   }
   add('What they said in My Guide just before this', c.guide, 1500);
+  if (c.region && typeof c.region === 'object') {
+    const where = [clip(c.region.timeZone, 60), clip(c.region.language, 20)].filter(Boolean).join(', ');
+    if (where) parts.push('Where they are (from their device time zone and language, a hint only): ' + where);
+  }
   return parts.join('\n').slice(0, CONTEXT_MAX);
 }
 
@@ -112,12 +116,16 @@ function answersText(a) {
   ].filter(Boolean).join('\n');
 }
 
-const VOICE = `Plain, warm words. Short sentences. No em dashes. No lists inside strings. Never use: synergy, leverage, tapestry, journey, navigate, resonate, delve, passion. Do not write "it's not X, it's Y".`;
+const VOICE = `Plain, warm words. Short sentences. No em dashes. No lists inside strings.
+Never use these words: synergy, leverage, tapestry, journey, navigate, resonate, delve, passion, quiet, honest, genuinely, deeply, truly.
+No contrast lines. Do not write "That is not X, that is Y", "This is not about X", "not A, not B, but C", or "more than just". Say the positive thing directly.
+Keep each field short: "why" under 45 words, "whatItTakes" under 40, "realityCheck" under 25, "test" under 35.`;
 
 const GUARDRAILS = `Guardrails:
 - These are possibilities to test, never verdicts. Never say "you should be" or "you are meant to".
 - No salary or pay figures, no invented statistics. If money matters, say to check typical pay where they live.
 - No CVs, cover letters, applications, or interview scripts. No legal, financial, immigration, or benefits advice.
+- Do not assume a country. If "Where they are" is given, fit credentials, training routes, and job titles to that place. If it is not given, name the kind of credential (for example "a short trainer and assessor certificate") rather than a specific national qualification.
 - Personality types are a lens, not a rule. Mention a type at most once, lightly. Never "as an ENFJ you must".
 - Do not suggest becoming a life coach, therapist, or counsellor unless they named it.
 - Avoid the stock answers. Do not reach for "learning and development" or "project manager" just because someone likes helping or organising; only when their words point there, and then name what is specific about it.
@@ -166,7 +174,7 @@ Give:
   - "name": one of "Talk to people", "Try a small version", "Learn first", "Bridge role", "Reshape where you are", "Side project"
   - "how": one or two sentences, fitted to what they work around (hours, money, family)
   - "firstMove": one concrete thing they could do in under two hours
-- "experiment": the single best next step across everything. "what" (concrete, small, reversible), "when" ("this week" or "within two weeks"), "learn" (what it will tell them)
+- "experiment": the single best next step across everything. "what" (concrete, small, reversible), "when" ("this week" or "within two weeks"), "learn" (a short phrase starting with "Whether", e.g. "Whether teaching holds your energy for a full hour")
 - "question": one closing coaching question about the experiment
 
 ${GUARDRAILS}
@@ -349,7 +357,7 @@ export async function handleCareerExplore(request, env, ctx) {
       },
       body: JSON.stringify({
         model: CAREER_MODEL,
-        max_tokens: isMap ? 2200 : 1800,
+        max_tokens: isMap ? 1600 : 1400,
         system,
         messages: [{ role: 'user', content }],
       }),

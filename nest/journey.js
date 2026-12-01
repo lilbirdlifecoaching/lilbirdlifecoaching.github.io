@@ -742,6 +742,12 @@ async function loadCareerContext() {
         return { title: view.title, summary: (summary + (view.nextStep ? ' / Next step: ' + view.nextStep : '')).slice(0, 300) };
       });
     ctx.journey = journey;
+    try {
+      ctx.region = {
+        timeZone: Intl.DateTimeFormat().resolvedOptions().timeZone || '',
+        language: navigator.language || '',
+      };
+    } catch (e) { /* no region hint */ }
     if (journey.length) ctx.sources.push('your saved reflections');
     if (c.handoff) {
       ctx.guide = c.handoff;
@@ -832,7 +838,7 @@ function careerErrorHtml() {
 function careerMapHtml() {
   const c = careerState();
   const map = c.map;
-  if (!map) return careerLoadingHtml('Finding possibilities', 'Looking at what you wrote and what you have learned in your Nest. This takes about half a minute.');
+  if (!map) return careerLoadingHtml('Finding possibilities', 'Looking at what you wrote and what you have learned in your Nest. This can take up to a minute.');
   const cards = map.possibilities.map((p) => {
     const chosen = c.reactions[p.id] || '';
     const buttons = CAREER_REACTIONS.map((r) =>

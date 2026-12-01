@@ -36,3 +36,13 @@ In My Guide, send "What careers might suit me? I'm stuck." Expect a short reply 
 ## Still open from 6 Nov
 
 Section 3b of `docs/CURSOR-DEPLOY-2026-11-06-career-path.md` (the tightened Solo paragraph in `worker-solo`). If it is already done, nothing to do.
+
+## 5. Follow-up (30 Nov, after the first live run)
+
+The first live run was good, with three fixes now in `nest/career-explore.js` only:
+
+- It assumed Australia (named the Cert IV TAE and TAFE). The page now sends the device time zone and language as a hint, and the prompt says never to assume a country.
+- It slipped into contrast lines ("That is not just a soft skill...") and used "quiet". Tighter voice rules and the full banned-word list.
+- The possibilities step took over 45 seconds. Shorter fields and lower output caps (1,600 / 1,400 tokens).
+
+Copy the updated `nest/career-explore.js` into `lilbird-chat-deploy` and redeploy `lilbird-chat`. No route changes.
