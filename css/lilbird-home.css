@@ -572,7 +572,7 @@ body.js-reveal-ready .reveal.visible { opacity: 1; transform: translateY(0); }
   margin: 0 0 2.25rem;
   max-width: 36rem;
 }
-.hero-actions { display: flex; flex-wrap: wrap; gap: 1rem; align-items: center; }
+.hero-actions { display: flex; flex-wrap: wrap; gap: 0.85rem 1.25rem; align-items: flex-start; }
 .btn-primary, .btn-secondary {
   display: inline-flex;
   align-items: center;
@@ -2288,22 +2288,24 @@ html:not([data-theme]) .nest-shot-day { display: block; }
 
 /* ─── Clarity pass (1 Dec 2026): hero eyebrow, secondary line, Where to start, Ways in line ─── */
 .hero-eyebrow { margin-bottom: 0.9rem; }
-.hero-secondary-line {
-  flex-basis: 100%;
-  margin: 0;
+.hero-secondary {
   display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  gap: 0.35rem 0.75rem;
-  font-size: 0.95rem;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.4rem;
+}
+.hero-secondary-note {
+  margin: 0;
+  font-size: 0.82rem;
+  line-height: 1.4;
   color: var(--text-muted);
+  white-space: nowrap;
 }
-.hero-secondary-line a {
-  color: var(--text-accent-dim);
-  text-decoration: underline;
-  text-underline-offset: 3px;
+@media (max-width: 480px) {
+  .hero-secondary-note { white-space: normal; }
+  .hero-note-sep { display: none; }
+  .hero-note-time { display: block; }
 }
-.hero-secondary-line a:hover { color: var(--text-accent, var(--gold, #F5C842)); }
 
 .where-start { padding-top: 3rem; padding-bottom: 2.5rem; }
 .where-start-rows { display: flex; flex-direction: column; margin-top: 1.75rem; }
