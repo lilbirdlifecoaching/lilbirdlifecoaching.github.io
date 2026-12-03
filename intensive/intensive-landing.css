@@ -365,6 +365,16 @@ a:focus-visible {
   color: #E3EEEC;
 }
 
+.lci-fit-card .lci-fit-alt {
+  align-self: flex-start;
+  color: #E3EEEC;
+  font-size: 14px;
+  line-height: 1.4;
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+.lci-fit-card .lci-fit-alt:hover { color: #fff; }
+
 .lci-fit-list {
   flex: 1.4 1 420px;
   display: flex;

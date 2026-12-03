@@ -20,6 +20,16 @@ If a change touches pricing, booking, worker logic, or public copy, log it here.
 
 ---
 
+## 2026-12-03 (Cursor)
+
+- `deployed` Intensive pre-launch copy, live on `/intensive/` and `/intensive/immersion/` only. Prices, layout, booking, and enrol pages are unchanged: group $2,499, one-to-one $4,999 or 3 × $1,799.
+- Header tag on both pages is "Life Change Coaching" (CSS still shows it in caps).
+- On `/intensive/`, the two FAQs that said "discovery call" now say "chemistry call", and the FAQPage JSON-LD matches. The "prefer alone" JSON-LD answer had been "Most people start with a free discovery call" and now matches the visible FAQ. Links stay `/book.html#discovery`.
+- Timing is no longer "48 hours" or "forty-eight". Hero and the investment line say Friday evening to Sunday noon. The how-it-works heading and the immersion H1 say "Two days". The included tile says "2 days". The immersion include line and meta description say "two-day".
+- New FAQ on `/intensive/`, just before "What if I'm not sure I'm ready?": "What happens after the Intensive?" Next Chapter is two sessions a month with Luke, month to month, for graduates at a special rate. No price and no session length, in the accordion and in the JSON-LD.
+- Meet Luke on `/intensive/`: "Bay Area and online". Melbourne is gone from that page.
+- The "Is this you?" card (after two taps) leads with "Book a chemistry call" → `/book.html#discovery`, and a small text link under it, "or enquire about group dates" → `/intensive/immersion/#enquire`. Heading and sentence unchanged. `intensive-landing.css?v=20261201a` only adds the `.lci-fit-alt` style. Other buttons ("Enquire about dates", "Talk it through first") are unchanged.
+
 ## 2026-12-01 (Cursor)
 
 - `built in repo` **Homepage clarity pass** from `docs/CURSOR-HOMEPAGE-CLARITY-2026-12-01.md` (copy used word for word). `index.html`, `js/lilbird-home.js`, `css/lilbird-home.css`. New order: hero, Where to start (new), quote ticker (moved up, six new quotes), Meet Luke (two paragraphs), Trust, Rocks, Ways in (First Flight, Solo, Life Change Intensive; focused coaching line; `#ways-in`, with `#pathfinder` kept as an alias for old links), the Nest showcase (two tiers, Nest Premium card removed), Letter, final CTA. Nav: "Ways in" dropdown, header CTA "Book a chemistry call" (short: "Chemistry call"), tag "life change coaching". Head tags and JSON-LD updated, Melbourne removed. Hero day headline "Who were you before life got heavy?"; night headline unchanged. Where to start buttons scroll to and activate the matching tier. Phone nav tightened so "Chemistry call" fits on one row at 390px. Cache params: `lilbird-home.css?v=20261201clarity3`, `lilbird-home.js?v=20261201clarity`.
@@ -27,6 +37,7 @@ If a change touches pricing, booking, worker logic, or public copy, log it here.
 - `built in repo` `inner-compass/index.html`: intro line "Free · about 15 minutes. Your full read is free."; $2 copy and the unlock card text removed (the card now only offers Nest Plus and the workbook); email gate kept for signed-out readers. Nest copy: "full Inner Compass" removed from Nest Plus descriptions (`nest/index.html`, `nest/nest-client.js?v=83`, `nest/nest-tour.js?v=18`, `relationship-dynamic.html`, `llms.txt`). Nest Premium kept in the code but hidden: sign-up plan card and the Live tab are `hidden` (remove the attribute to bring them back).
 - Tests: `node --test nest/*.test.mjs js/*.test.mjs`: same four failures as before this change (stale pinned versions: `nest-client.js?v=71`, worker `v8.7.0-release-b3`, and two ownership-recovery page checks). No new failures.
 - `deployed` Hero follow-up: removed "Your personal dashboard" and "30 minutes · no pitch · most people start here" from the hero. "Let's discover you" is now an outline button to `/inner-compass/`, with "A free read of how you're wired · about 15 minutes" underneath. `lilbird-home.css?v=20261201clarity5`.
+- Intensive pre-launch copy was built this day and deployed 3 Dec. See the 2026-12-03 entry. Do not describe the group Intensive as 48 hours.
 
 ## 2026-11-30 (Claude)
 
