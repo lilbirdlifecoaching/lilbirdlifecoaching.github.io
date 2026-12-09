@@ -2208,18 +2208,6 @@
       console.warn('tool_outputs childhood_photo mirror:', e);
     }
 
-    if (hasSoloCourseAccess()) {
-      try {
-        await fetch(SOLO_WORKER_URL + '/notify-illustrator', {
-          method: 'POST',
-          headers: await workerAuthHeaders(),
-          body: JSON.stringify({ photo_url: photoUrl })
-        });
-      } catch (e) {
-        console.warn('notify-illustrator:', e);
-      }
-    }
-
     courseProfile = { ...(courseProfile || {}), childhood_photo_url: photoUrl };
     return photoUrl;
   }

@@ -20,6 +20,14 @@ If a change touches pricing, booking, worker logic, or public copy, log it here.
 
 ---
 
+## 2026-12-09 (Cursor) · scripts pack, articles, share card, Younger You retired
+
+- `shipped` Four journal articles for the Bark themes that had none: stress, habits, relationships, faith. Linked from the homepage "Or maybe yours looks more like…" list, articles index, sitemap, llms.txt.
+- `shipped` `docs/VIDEO-SCRIPTS.md`: one index of every video left to film, with founder script, Nest welcome + walkthrough script, and a graphic brief for the Nest welcome still. Group script already in `docs/group-coaching-onboarding.md`. Solo scripts stay in iCloud `SESSION-VIDEO-SCRIPTS.md` (Session 0 renamed Orientation; longer videos are fine).
+- `shipped` Inner Compass "Save as image" share card (1200×630) on the results page. Headline and types only; private detail stays off the image.
+- `shipped` Solo video poster no longer hard-codes 3–5 min; it reads the real length once the file loads. Copy says Luke walks you through each session.
+- `decision (explicit, Luke)` Younger You hand-drawn portraits retired. Worker-solo `v1.45-no-illustrator`: `/notify-illustrator` no-ops, upload routes return 410. Nest no longer emails the illustrator. Members keep their own childhood photo; any existing illustration in a Full Flight Plan still shows.
+
 ## 2026-12-09 (Cursor) · sweep for old offers across site, workers, emails and Stripe
 
 - `deployed` **lilbird-chat** (version `8876c5eb`, from `~/Projects/lilbird-chat-deploy/worker.js`, which is the live source; the iCloud `lilbird-chat-cloudflare-worker.js` is older). The bot now knows First Flight $149 (no codes), group $199, one-to-one $499, single session $349, Intensive group $2,499 / one-to-one $4,999, and Nest Plus $19 with Solo and the workbook. Live test answered correctly. Backup: `/tmp/lilbird-chat-worker.before-20261208.js`.

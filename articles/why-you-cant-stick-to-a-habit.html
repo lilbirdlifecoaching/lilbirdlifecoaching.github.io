@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <script>
+    (function(){
+      var k='lilbird-theme', s=null;
+      try{s=localStorage.getItem(k);}catch(e){}
+      var t=(s==='light'||s==='dark')?s:'light';
+      document.documentElement.setAttribute('data-theme', t);
+      document.documentElement.style.colorScheme=t;
+    })();
+  </script>
+  <meta name="theme-color" content="#1e2028" />
+  <link rel="stylesheet" href="/css/lilbird-tokens.css" />
+  <link rel="stylesheet" href="/css/lilbird-theme-chrome.css" />
+  <meta name="description" content="You know what you want to change, and you've started more than once. Why habits keep slipping, and why follow-through is easier with someone in your corner." />
+  <link rel="canonical" href="https://lilbird.life/articles/why-you-cant-stick-to-a-habit.html" />
+  <meta property="og:title" content="Why You Can't Stick to a Habit (and What Actually Helps) | lil' bird" />
+  <meta property="og:description" content="You know what you want to change, and you've started more than once. Why habits keep slipping, and why follow-through is easier with someone in your corner." />
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://lilbird.life/articles/why-you-cant-stick-to-a-habit.html" />
+  <meta property="og:image" content="https://lilbird.life/bird-logo.png" />
+  <meta property="og:site_name" content="lil' bird coaching" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="Why You Can't Stick to a Habit (and What Actually Helps) | lil' bird" />
+  <meta name="twitter:description" content="You know what you want to change, and you've started more than once. Why habits keep slipping, and why follow-through is easier with someone in your corner." />
+  <meta name="robots" content="index, follow" />
+  <title>Why You Can't Stick to a Habit (and What Actually Helps) | lil' bird</title>
+  <link rel="icon" type="image/png" href="/bird-logo.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,700;1,400;1,700&family=DM+Sans:wght@300;400;500&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "Why you can't stick to a habit",
+    "description": "You know what you want to change, and you've started more than once. Why habits keep slipping, and why follow-through is easier with someone in your corner.",
+    "author": { "@type": "Person", "name": "Luke Haythorpe" },
+    "publisher": { "@type": "Organization", "name": "lil' bird coaching", "logo": { "@type": "ImageObject", "url": "https://lilbird.life/bird-logo.png" } },
+    "mainEntityOfPage": "https://lilbird.life/articles/why-you-cant-stick-to-a-habit.html"
+  }
+  </script>
+  <style>
+    :root {
+      --gold: #F5C842;
+      --gold-dim: #c9a130;
+      --gold-faint: rgba(245,200,66,0.07);
+      --gold-line: rgba(245,200,66,0.18);
+      --dark: #1a1c23;
+      --dark-mid: #22242e;
+      --dark-card: #272a35;
+      --text-main: #f0ead8;
+      --text-muted: #9a9282;
+      --maxw: 720px;
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      background: var(--dark); color: var(--text-main);
+      font-family: 'DM Sans', sans-serif; font-weight: 300;
+      line-height: 1.8; min-height: 100vh; -webkit-font-smoothing: antialiased;
+    }
+    nav {
+      position: sticky; top: 0; z-index: 20;
+      padding: 1.1rem 2rem;
+      display: flex; align-items: center; justify-content: space-between;
+      background: rgba(26,28,35,0.96);
+      border-bottom: 1px solid var(--gold-line);
+      backdrop-filter: blur(12px);
+    }
+    .nav-logo { display: flex; align-items: center; gap: 0.6rem; text-decoration: none; color: var(--gold); font-family: 'Playfair Display', serif; font-style: italic; font-size: 1.05rem; }
+    .nav-logo img { width: 32px; height: 32px; border-radius: 8px; }
+    .nav-cta { font-family: 'DM Mono', monospace; font-size: 0.64rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--dark); background: var(--gold); padding: 0.6rem 1.1rem; border-radius: 3px; text-decoration: none; transition: background 0.2s; }
+    .nav-cta:hover { background: #fff; }
+
+    article { max-width: var(--maxw); margin: 0 auto; padding: 3.5rem 2rem 2rem; }
+    .article-eyebrow { font-family: 'DM Mono', monospace; font-size: 0.64rem; letter-spacing: 0.22em; text-transform: uppercase; color: var(--gold-dim); margin-bottom: 1.5rem; display: flex; align-items: center; gap: 0.75rem; }
+    .article-eyebrow::before { content: ''; width: 24px; height: 1px; background: var(--gold-dim); display: inline-block; }
+    h1 { font-family: 'Playfair Display', serif; font-size: clamp(2.1rem, 5vw, 3rem); font-weight: 400; line-height: 1.1; letter-spacing: -0.01em; margin-bottom: 1.25rem; }
+    h1 em { font-style: italic; color: var(--gold); }
+    .article-meta { font-family: 'DM Mono', monospace; font-size: 0.7rem; letter-spacing: 0.1em; color: var(--text-muted); margin-bottom: 2.5rem; padding-bottom: 2rem; border-bottom: 1px solid var(--gold-line); }
+    article h2 { font-family: 'Playfair Display', serif; font-size: clamp(1.4rem, 3vw, 1.8rem); font-weight: 400; line-height: 1.25; margin: 2.75rem 0 1rem; color: var(--text-main); }
+    article h2 em { font-style: italic; color: var(--gold); }
+    article h3 { font-family: 'DM Sans', sans-serif; font-size: 1.1rem; font-weight: 500; color: var(--text-main); margin: 2rem 0 0.75rem; }
+    article p { font-size: 1.05rem; color: var(--text-muted); margin-bottom: 1.35rem; }
+    article p strong { color: var(--text-main); font-weight: 500; }
+    article a.inline { color: var(--gold-dim); text-decoration: none; border-bottom: 1px solid rgba(245,200,66,0.3); transition: color 0.2s; }
+    article a.inline:hover { color: var(--gold); }
+    article ul, article ol { margin: 0 0 1.5rem 1.25rem; color: var(--text-muted); }
+    article li { font-size: 1.05rem; margin-bottom: 0.6rem; padding-left: 0.35rem; }
+    article li::marker { color: var(--gold-dim); }
+    blockquote { border-left: 3px solid var(--gold-dim); background: var(--gold-faint); padding: 1.4rem 1.75rem; margin: 2rem 0; border-radius: 0 6px 6px 0; }
+    blockquote p { font-family: 'Playfair Display', serif; font-style: italic; font-size: 1.2rem; color: var(--text-main); margin: 0; line-height: 1.6; }
+    .lead { font-size: 1.2rem !important; color: var(--text-main) !important; line-height: 1.7; margin-bottom: 1.75rem !important; }
+    hr.sec { border: none; border-top: 1px solid rgba(245,200,66,0.1); margin: 2.5rem 0; }
+
+    /* Pull stat box */
+    .stat-box { background: var(--dark-card); border: 1px solid var(--gold-line); border-radius: 8px; padding: 1.5rem 1.75rem; margin: 2rem 0; }
+    .stat-box .stat-num { font-family: 'Playfair Display', serif; font-size: 2rem; color: var(--gold); line-height: 1; margin-bottom: 0.4rem; }
+    .stat-box .stat-txt { font-size: 0.95rem; color: var(--text-muted); }
+
+    /* CTA block */
+    .article-cta { background: linear-gradient(135deg, var(--dark-mid) 0%, #1e2232 100%); border: 1px solid var(--gold-line); border-radius: 10px; padding: 2.5rem; margin: 3rem 0 1rem; position: relative; overflow: hidden; }
+    .article-cta::before { content: ''; position: absolute; top: -80px; right: -80px; width: 260px; height: 260px; border-radius: 50%; background: radial-gradient(circle, rgba(245,200,66,0.06) 0%, transparent 70%); pointer-events: none; }
+    .article-cta .cta-eyebrow { font-family: 'DM Mono', monospace; font-size: 0.62rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--gold-dim); margin-bottom: 0.85rem; display: block; }
+    .article-cta h2 { font-family: 'Playfair Display', serif; font-size: 1.6rem; font-weight: 400; margin: 0 0 0.6rem; }
+    .article-cta h2 em { font-style: italic; color: var(--gold); }
+    .article-cta p { font-size: 0.98rem; margin-bottom: 1.5rem; max-width: 440px; }
+    .cta-row { display: flex; flex-wrap: wrap; gap: 0.85rem; position: relative; z-index: 1; }
+    .btn { font-family: 'DM Mono', monospace; font-size: 0.7rem; letter-spacing: 0.12em; text-transform: uppercase; padding: 0.9rem 1.6rem; border-radius: 3px; text-decoration: none; display: inline-flex; align-items: center; gap: 0.5rem; transition: all 0.2s; }
+    .btn-primary { color: var(--dark); background: var(--gold); }
+    .btn-primary:hover { background: #fff; }
+    .btn-secondary { color: var(--gold); border: 1px solid var(--gold-line); background: transparent; }
+    .btn-secondary:hover { border-color: var(--gold); background: var(--gold-faint); }
+
+    /* Related */
+    .related-wrap { max-width: var(--maxw); margin: 0 auto; padding: 1rem 2rem 4rem; }
+    .related-label { font-family: 'DM Mono', monospace; font-size: 0.62rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--gold-dim); margin-bottom: 1rem; }
+    .related-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; }
+    .rel-card { background: var(--dark-card); border: 1px solid rgba(245,200,66,0.08); border-radius: 6px; padding: 1.1rem 1.25rem; text-decoration: none; transition: border-color 0.2s, background 0.2s; display: flex; flex-direction: column; gap: 0.4rem; }
+    .rel-card:hover { border-color: rgba(245,200,66,0.18); background: #2e3140; }
+    .rel-eyebrow { font-family: 'DM Mono', monospace; font-size: 0.56rem; letter-spacing: 0.16em; text-transform: uppercase; color: var(--gold-dim); }
+    .rel-title { font-family: 'Playfair Display', serif; font-size: 1rem; color: var(--text-main); line-height: 1.3; }
+
+    footer { border-top: 1px solid rgba(245,200,66,0.1); padding: 1.75rem; text-align: center; font-family: 'DM Mono', monospace; font-size: 0.62rem; letter-spacing: 0.08em; color: #6b6760; }
+    footer a { color: var(--gold-dim); text-decoration: none; }
+    footer a:hover { color: var(--gold); }
+
+    @media (max-width: 680px) {
+      nav { padding: 1rem 1.25rem; }
+      article { padding: 2.5rem 1.25rem 1.5rem; }
+      .related-wrap { padding: 1rem 1.25rem 3rem; }
+      .related-grid { grid-template-columns: 1fr; }
+      .article-cta { padding: 1.75rem; }
+    }
+  </style>
+  <link rel="stylesheet" href="/css/lilbird-articles-theme.css" />
+</head>
+<body>
+  <nav>
+    <a href="/" class="nav-logo"><img src="/bird-logo.png" alt="" /> lil' bird</a>
+    <a href="https://cal.com/luke-haythorpe/30min" class="nav-cta">Free discovery call</a>
+  </nav>
+
+  <article>
+    <p class="article-eyebrow">lil' bird · journal</p>
+    <h1>Why you can't stick <em>to a habit.</em></h1>
+    <p class="article-meta">By Luke Haythorpe · 7 min read</p>
+
+    <p class="lead">You've started again on a Monday more times than you can count. The early mornings, the gym, drinking less, putting the phone down at night. Week one goes well. Week two gets busy. By week three you've stopped, and you're quietly annoyed with yourself for stopping.</p>
+
+    <p>If that's familiar, you probably don't lack willpower. You've been trying to change a habit on your own, in a life that's set up to keep things the same. That's hard for anyone.</p>
+
+    <p>Here's what's usually going on, and what makes follow-through easier.</p>
+
+    <h2>Why habits <em>keep slipping</em></h2>
+
+    <p>Most habit advice focuses on the habit itself: start small, stack it, track it. That's useful, and if it worked on its own you'd have done it by now. Usually something else is going on underneath.</p>
+
+    <p><strong>The goal was never really yours.</strong> Some habits are ones you've been told you should want. If you're trying to run because everyone at work runs, or to get up at 5am because a podcast said successful people do, part of you was never on board. That part wins most of the time.</p>
+
+    <p><strong>The habit is fighting your week.</strong> You planned an evening routine, then remembered you get home at 7.30 most nights. A habit that needs a perfect day won't survive a normal one.</p>
+
+    <p><strong>One missed day turns into a verdict.</strong> You skip once and the voice starts: here we go again. It's rarely the missed day that ends it. It's what you tell yourself about it.</p>
+
+    <p><strong>Nobody's asking.</strong> This is the one people underrate. When no one knows what you said you'd do, it's easy to let it slide. Not because you don't care, but because tomorrow always looks like a better day to start.</p>
+
+    <blockquote><p>Most people don't need a better plan. They need someone who'll ask, kindly, how the last one went.</p></blockquote>
+
+    <h2>What <em>actually helps</em></h2>
+
+    <p><strong>Get clear on why you want it.</strong> Before the how, the why. What would be different in your life if this habit stuck? If the answer is vague, or sounds like someone else talking, sit with that first. A reason that's really yours carries you through the dull weeks.</p>
+
+    <p><strong>Make it fit the life you have.</strong> Design for your actual Tuesday, not your ideal one. Go smaller than feels impressive. Ten minutes you'll do beats an hour you won't.</p>
+
+    <p><strong>Plan for the miss.</strong> You will miss a day. Decide now what you'll do when that happens. "Never twice in a row" is kinder, and more useful, than "never miss."</p>
+
+    <p><strong>Let someone in on it.</strong> Tell one person what you're doing and when you'll check in. A friend can work, as long as they'll actually ask. What matters is that someone outside your head is paying attention.</p>
+
+    <h2>Why it's easier with <em>someone in your corner</em></h2>
+
+    <p>You might notice you're more reliable for other people than for yourself. You'd never skip a meeting with a colleague, but you'll cancel on yourself without a second thought. That's normal. Most of us keep the promises we've made out loud.</p>
+
+    <p>That's a big part of what coaching gives you. Each session we look at what you said you'd try, what happened, and what got in the way. No lecture. If something didn't work, that's useful, and we adjust. Over a few weeks the habit gets less fragile, and so does the way you talk to yourself about it.</p>
+
+    <p>It also tends to surface what the habit is really about. Say you keep failing to go to bed earlier. It might turn out you're guarding the only hour of the day that feels like yours. Once you can see that, you can solve the right problem.</p>
+
+    <p>Some people do this one-to-one. Others do it in a small group, with two group calls a month and a few other people working on their own changes alongside them. Some would rather go at their own pace with the Solo course that comes with Nest Plus. What matters most is that someone's keeping you on track, session after session.</p>
+
+    <hr class="sec" />
+
+    <p>If you've started over more times than you'd like to admit, that isn't proof you can't change. It's proof you keep wanting to. Make the habit smaller, make the reason yours, and stop trying to do it alone.</p>
+
+    <div class="article-cta">
+      <span class="cta-eyebrow">no pressure. really.</span>
+      <h2>Want to talk it <em>through?</em></h2>
+      <p>A free 30-minute discovery call. No pitch. We talk about what you want to change and what keeps getting in the way, and work out whether one-to-one, a small group or going solo fits you best.</p>
+      <div class="cta-row">
+        <a href="https://cal.com/luke-haythorpe/30min" class="btn btn-primary">Book a free discovery call →</a>
+      </div>
+    </div>
+  </article>
+
+  <div class="related-wrap">
+    <p class="related-label">Keep reading</p>
+    <div class="related-grid">
+        <a class="rel-card" href="/articles/always-stressed-and-never-switching-off.html">
+          <span class="rel-eyebrow">Related</span>
+          <span class="rel-title">Always Stressed and Never Switching Off?</span>
+        </a>
+        <a class="rel-card" href="/articles/feeling-stuck-in-your-late-twenties.html">
+          <span class="rel-eyebrow">Related</span>
+          <span class="rel-title">Feeling Stuck in Your Late Twenties?</span>
+        </a>
+    </div>
+  </div>
+
+  <footer>
+    <a href="/">lilbird.life</a> &nbsp;·&nbsp; <a href="/about-luke.html">About Luke</a> &nbsp;·&nbsp; <a href="mailto:hello@lilbird.life">hello@lilbird.life</a> &nbsp;·&nbsp; <a href="/privacy.html">Privacy</a>
+  </footer>
+<script src="/js/lilbird-theme.js"></script>
+<script src="/js/lilbird-theme-nav.js"></script>
+</body>
+</html>

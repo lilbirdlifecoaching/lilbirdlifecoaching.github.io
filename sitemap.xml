@@ -116,6 +116,26 @@
     <priority>0.75</priority>
   </url>
   <url>
+    <loc>https://lilbird.life/articles/always-stressed-and-never-switching-off.html</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.75</priority>
+  </url>
+  <url>
+    <loc>https://lilbird.life/articles/why-you-cant-stick-to-a-habit.html</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.75</priority>
+  </url>
+  <url>
+    <loc>https://lilbird.life/articles/when-your-relationships-feel-stuck.html</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.75</priority>
+  </url>
+  <url>
+    <loc>https://lilbird.life/articles/faith-and-finding-your-purpose.html</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.75</priority>
+  </url>
+  <url>
     <loc>https://lilbird.life/tools/glow-map.html</loc>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>

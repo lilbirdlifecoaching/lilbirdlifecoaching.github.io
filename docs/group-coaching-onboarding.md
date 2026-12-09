@@ -1,5 +1,7 @@
 # Group coaching onboarding
 
+See also `docs/VIDEO-SCRIPTS.md` for the Nest welcome, founder, and Solo filming list.
+
 Draft for Luke, 2026-12-08. Three pieces: the welcome email, the one-pager (`/coaching/welcome.html`, which prints to PDF), and a short welcome video script.
 
 Open before these go live:

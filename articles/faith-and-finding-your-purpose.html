@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <script>
+    (function(){
+      var k='lilbird-theme', s=null;
+      try{s=localStorage.getItem(k);}catch(e){}
+      var t=(s==='light'||s==='dark')?s:'light';
+      document.documentElement.setAttribute('data-theme', t);
+      document.documentElement.style.colorScheme=t;
+    })();
+  </script>
+  <meta name="theme-color" content="#1e2028" />
+  <link rel="stylesheet" href="/css/lilbird-tokens.css" />
+  <link rel="stylesheet" href="/css/lilbird-theme-chrome.css" />
+  <meta name="description" content="Meaning, calling, doubt, or a sense there's more you're meant for. How to work with the big questions honestly, whether faith is part of your story or not." />
+  <link rel="canonical" href="https://lilbird.life/articles/faith-and-finding-your-purpose.html" />
+  <meta property="og:title" content="Faith and Finding Your Purpose: When the Big Questions Won't Go Quiet | lil' bird" />
+  <meta property="og:description" content="Meaning, calling, doubt, or a sense there's more you're meant for. How to work with the big questions honestly, whether faith is part of your story or not." />
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://lilbird.life/articles/faith-and-finding-your-purpose.html" />
+  <meta property="og:image" content="https://lilbird.life/bird-logo.png" />
+  <meta property="og:site_name" content="lil' bird coaching" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="Faith and Finding Your Purpose: When the Big Questions Won't Go Quiet | lil' bird" />
+  <meta name="twitter:description" content="Meaning, calling, doubt, or a sense there's more you're meant for. How to work with the big questions honestly, whether faith is part of your story or not." />
+  <meta name="robots" content="index, follow" />
+  <title>Faith and Finding Your Purpose: When the Big Questions Won't Go Quiet | lil' bird</title>
+  <link rel="icon" type="image/png" href="/bird-logo.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,700;1,400;1,700&family=DM+Sans:wght@300;400;500&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "Faith and finding your purpose",
+    "description": "Meaning, calling, doubt, or a sense there's more you're meant for. How to work with the big questions honestly, whether faith is part of your story or not.",
+    "author": { "@type": "Person", "name": "Luke Haythorpe" },
+    "publisher": { "@type": "Organization", "name": "lil' bird coaching", "logo": { "@type": "ImageObject", "url": "https://lilbird.life/bird-logo.png" } },
+    "mainEntityOfPage": "https://lilbird.life/articles/faith-and-finding-your-purpose.html"
+  }
+  </script>
+  <style>
+    :root {
+      --gold: #F5C842;
+      --gold-dim: #c9a130;
+      --gold-faint: rgba(245,200,66,0.07);
+      --gold-line: rgba(245,200,66,0.18);
+      --dark: #1a1c23;
+      --dark-mid: #22242e;
+      --dark-card: #272a35;
+      --text-main: #f0ead8;
+      --text-muted: #9a9282;
+      --maxw: 720px;
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      background: var(--dark); color: var(--text-main);
+      font-family: 'DM Sans', sans-serif; font-weight: 300;
+      line-height: 1.8; min-height: 100vh; -webkit-font-smoothing: antialiased;
+    }
+    nav {
+      position: sticky; top: 0; z-index: 20;
+      padding: 1.1rem 2rem;
+      display: flex; align-items: center; justify-content: space-between;
+      background: rgba(26,28,35,0.96);
+      border-bottom: 1px solid var(--gold-line);
+      backdrop-filter: blur(12px);
+    }
+    .nav-logo { display: flex; align-items: center; gap: 0.6rem; text-decoration: none; color: var(--gold); font-family: 'Playfair Display', serif; font-style: italic; font-size: 1.05rem; }
+    .nav-logo img { width: 32px; height: 32px; border-radius: 8px; }
+    .nav-cta { font-family: 'DM Mono', monospace; font-size: 0.64rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--dark); background: var(--gold); padding: 0.6rem 1.1rem; border-radius: 3px; text-decoration: none; transition: background 0.2s; }
+    .nav-cta:hover { background: #fff; }
+
+    article { max-width: var(--maxw); margin: 0 auto; padding: 3.5rem 2rem 2rem; }
+    .article-eyebrow { font-family: 'DM Mono', monospace; font-size: 0.64rem; letter-spacing: 0.22em; text-transform: uppercase; color: var(--gold-dim); margin-bottom: 1.5rem; display: flex; align-items: center; gap: 0.75rem; }
+    .article-eyebrow::before { content: ''; width: 24px; height: 1px; background: var(--gold-dim); display: inline-block; }
+    h1 { font-family: 'Playfair Display', serif; font-size: clamp(2.1rem, 5vw, 3rem); font-weight: 400; line-height: 1.1; letter-spacing: -0.01em; margin-bottom: 1.25rem; }
+    h1 em { font-style: italic; color: var(--gold); }
+    .article-meta { font-family: 'DM Mono', monospace; font-size: 0.7rem; letter-spacing: 0.1em; color: var(--text-muted); margin-bottom: 2.5rem; padding-bottom: 2rem; border-bottom: 1px solid var(--gold-line); }
+    article h2 { font-family: 'Playfair Display', serif; font-size: clamp(1.4rem, 3vw, 1.8rem); font-weight: 400; line-height: 1.25; margin: 2.75rem 0 1rem; color: var(--text-main); }
+    article h2 em { font-style: italic; color: var(--gold); }
+    article h3 { font-family: 'DM Sans', sans-serif; font-size: 1.1rem; font-weight: 500; color: var(--text-main); margin: 2rem 0 0.75rem; }
+    article p { font-size: 1.05rem; color: var(--text-muted); margin-bottom: 1.35rem; }
+    article p strong { color: var(--text-main); font-weight: 500; }
+    article a.inline { color: var(--gold-dim); text-decoration: none; border-bottom: 1px solid rgba(245,200,66,0.3); transition: color 0.2s; }
+    article a.inline:hover { color: var(--gold); }
+    article ul, article ol { margin: 0 0 1.5rem 1.25rem; color: var(--text-muted); }
+    article li { font-size: 1.05rem; margin-bottom: 0.6rem; padding-left: 0.35rem; }
+    article li::marker { color: var(--gold-dim); }
+    blockquote { border-left: 3px solid var(--gold-dim); background: var(--gold-faint); padding: 1.4rem 1.75rem; margin: 2rem 0; border-radius: 0 6px 6px 0; }
+    blockquote p { font-family: 'Playfair Display', serif; font-style: italic; font-size: 1.2rem; color: var(--text-main); margin: 0; line-height: 1.6; }
+    .lead { font-size: 1.2rem !important; color: var(--text-main) !important; line-height: 1.7; margin-bottom: 1.75rem !important; }
+    hr.sec { border: none; border-top: 1px solid rgba(245,200,66,0.1); margin: 2.5rem 0; }
+
+    /* Pull stat box */
+    .stat-box { background: var(--dark-card); border: 1px solid var(--gold-line); border-radius: 8px; padding: 1.5rem 1.75rem; margin: 2rem 0; }
+    .stat-box .stat-num { font-family: 'Playfair Display', serif; font-size: 2rem; color: var(--gold); line-height: 1; margin-bottom: 0.4rem; }
+    .stat-box .stat-txt { font-size: 0.95rem; color: var(--text-muted); }
+
+    /* CTA block */
+    .article-cta { background: linear-gradient(135deg, var(--dark-mid) 0%, #1e2232 100%); border: 1px solid var(--gold-line); border-radius: 10px; padding: 2.5rem; margin: 3rem 0 1rem; position: relative; overflow: hidden; }
+    .article-cta::before { content: ''; position: absolute; top: -80px; right: -80px; width: 260px; height: 260px; border-radius: 50%; background: radial-gradient(circle, rgba(245,200,66,0.06) 0%, transparent 70%); pointer-events: none; }
+    .article-cta .cta-eyebrow { font-family: 'DM Mono', monospace; font-size: 0.62rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--gold-dim); margin-bottom: 0.85rem; display: block; }
+    .article-cta h2 { font-family: 'Playfair Display', serif; font-size: 1.6rem; font-weight: 400; margin: 0 0 0.6rem; }
+    .article-cta h2 em { font-style: italic; color: var(--gold); }
+    .article-cta p { font-size: 0.98rem; margin-bottom: 1.5rem; max-width: 440px; }
+    .cta-row { display: flex; flex-wrap: wrap; gap: 0.85rem; position: relative; z-index: 1; }
+    .btn { font-family: 'DM Mono', monospace; font-size: 0.7rem; letter-spacing: 0.12em; text-transform: uppercase; padding: 0.9rem 1.6rem; border-radius: 3px; text-decoration: none; display: inline-flex; align-items: center; gap: 0.5rem; transition: all 0.2s; }
+    .btn-primary { color: var(--dark); background: var(--gold); }
+    .btn-primary:hover { background: #fff; }
+    .btn-secondary { color: var(--gold); border: 1px solid var(--gold-line); background: transparent; }
+    .btn-secondary:hover { border-color: var(--gold); background: var(--gold-faint); }
+
+    /* Related */
+    .related-wrap { max-width: var(--maxw); margin: 0 auto; padding: 1rem 2rem 4rem; }
+    .related-label { font-family: 'DM Mono', monospace; font-size: 0.62rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--gold-dim); margin-bottom: 1rem; }
+    .related-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; }
+    .rel-card { background: var(--dark-card); border: 1px solid rgba(245,200,66,0.08); border-radius: 6px; padding: 1.1rem 1.25rem; text-decoration: none; transition: border-color 0.2s, background 0.2s; display: flex; flex-direction: column; gap: 0.4rem; }
+    .rel-card:hover { border-color: rgba(245,200,66,0.18); background: #2e3140; }
+    .rel-eyebrow { font-family: 'DM Mono', monospace; font-size: 0.56rem; letter-spacing: 0.16em; text-transform: uppercase; color: var(--gold-dim); }
+    .rel-title { font-family: 'Playfair Display', serif; font-size: 1rem; color: var(--text-main); line-height: 1.3; }
+
+    footer { border-top: 1px solid rgba(245,200,66,0.1); padding: 1.75rem; text-align: center; font-family: 'DM Mono', monospace; font-size: 0.62rem; letter-spacing: 0.08em; color: #6b6760; }
+    footer a { color: var(--gold-dim); text-decoration: none; }
+    footer a:hover { color: var(--gold); }
+
+    @media (max-width: 680px) {
+      nav { padding: 1rem 1.25rem; }
+      article { padding: 2.5rem 1.25rem 1.5rem; }
+      .related-wrap { padding: 1rem 1.25rem 3rem; }
+      .related-grid { grid-template-columns: 1fr; }
+      .article-cta { padding: 1.75rem; }
+    }
+  </style>
+  <link rel="stylesheet" href="/css/lilbird-articles-theme.css" />
+</head>
+<body>
+  <nav>
+    <a href="/" class="nav-logo"><img src="/bird-logo.png" alt="" /> lil' bird</a>
+    <a href="https://cal.com/luke-haythorpe/30min" class="nav-cta">Free discovery call</a>
+  </nav>
+
+  <article>
+    <p class="article-eyebrow">lil' bird · journal</p>
+    <h1>Faith and finding <em>your purpose.</em></h1>
+    <p class="article-meta">By Luke Haythorpe · 7 min read</p>
+
+    <p class="lead">Maybe you grew up with faith and it doesn't fit the way it used to. Maybe you've never been religious, but lately you can't shake the sense that there's more you're meant for. Maybe your faith is strong and you're trying to work out what it's asking of you in this season. Whichever it is, the big questions have stopped staying quiet.</p>
+
+    <p>Questions about meaning, calling and purpose tend to turn up alongside everything else: a career that's stopped making sense, a loss, a birthday that ends in zero, a quiet Sunday afternoon when you realise you're not sure what your life is for.</p>
+
+    <p>They aren't side questions. For a lot of people, they're the question underneath all the others.</p>
+
+    <h2>Why the big questions <em>show up now</em></h2>
+
+    <p>Purpose questions rarely arrive on schedule. They tend to come when something that used to hold your life together stops working. The job doesn't feel meaningful anymore. The beliefs you inherited don't answer the questions you're actually asking. Or things are going well, and you're surprised to find that going well isn't enough.</p>
+
+    <p>None of that means something's wrong with you. Often it means you've outgrown the version of your answers that got you this far, and you're ready for ones that are more your own.</p>
+
+    <blockquote><p>Doubt isn't the opposite of a meaningful life. Often it's what moves you toward one.</p></blockquote>
+
+    <h2>What it can <em>look like</em></h2>
+
+    <p>It's usually quieter than a crisis. You might notice:</p>
+
+    <ul>
+      <li>You're good at your work, and it no longer feels like it matters.</li>
+      <li>You're not sure what you believe anymore, and you're nervous to say so.</li>
+      <li>You feel a pull toward something, maybe a calling, and can't tell if it's real or just restlessness.</li>
+      <li>Your faith and your everyday life feel like they belong to two different people.</li>
+      <li>"What's the point?" keeps coming back, not as an emergency, just as a question that won't leave.</li>
+    </ul>
+
+    <h2>What <em>helps</em></h2>
+
+    <p><strong>Let the question be a real question.</strong> It's tempting to grab any answer just to make the discomfort stop. Give yourself permission not to know for a while. The answers that last usually take time.</p>
+
+    <p><strong>Look at where you've felt most alive.</strong> Purpose is rarely invented from scratch. It's usually hiding in your own story: the moments you felt useful, the problems you can't stop caring about, the times you lost track of time because something mattered.</p>
+
+    <p><strong>Separate what you were handed from what you hold.</strong> Some of what you believe, about God, about success, about what a good life looks like, came from family or community before you were old enough to question it. Sorting through it isn't disloyal. It's how belief becomes yours, wherever you land.</p>
+
+    <p><strong>Talk to someone who won't push an answer.</strong> A lot of people around you have a stake in where you end up: family, a church, friends who'd rather you didn't change. It helps to have one place where you can think out loud without anyone steering.</p>
+
+    <h2>Faith is welcome, <em>never required</em></h2>
+
+    <p>I spent years in ministry before coaching, working with young people on identity, purpose and questions that don't have tidy answers. So these conversations don't scare me, and I'm happy to stay in the uncomfortable parts with you.</p>
+
+    <p>If faith is part of your story, it's welcome in the room. We can talk about calling, doubt, prayer, or what your faith is asking of you right now. If it isn't part of your story, that's completely fine too. Purpose questions don't belong to any one tradition, and I won't steer you toward a belief or away from one. My job is to help you hear what you already know, and trust it.</p>
+
+    <p>Sometimes these questions are tangled up with grief, or with something painful from a faith community in your past. If it's heavy enough that it's getting in the way of everyday life, I'll say so, and help you think about who might be a better first step.</p>
+
+    <hr class="sec" />
+
+    <p>Asking what your life is for doesn't mean you've lost your way. Often it means you're finally ready to choose it. Whether you come to that question with faith, with doubt, or with neither, it deserves a real conversation.</p>
+
+    <div class="article-cta">
+      <span class="cta-eyebrow">no pressure. really.</span>
+      <h2>Want to talk it <em>through?</em></h2>
+      <p>A free 30-minute discovery call. No pitch, and no agenda for what you should believe. We figure out together whether coaching fits the questions you're carrying right now, and if it doesn't, I'll say so.</p>
+      <div class="cta-row">
+        <a href="https://cal.com/luke-haythorpe/30min" class="btn btn-primary">Book a free discovery call →</a>
+      </div>
+    </div>
+  </article>
+
+  <div class="related-wrap">
+    <p class="related-label">Keep reading</p>
+    <div class="related-grid">
+        <a class="rel-card" href="/articles/what-is-an-identity-crisis-in-your-twenties.html">
+          <span class="rel-eyebrow">Related</span>
+          <span class="rel-title">What Is an Identity Crisis in Your Twenties?</span>
+        </a>
+        <a class="rel-card" href="/articles/on-paper-my-life-looks-fine.html">
+          <span class="rel-eyebrow">Related</span>
+          <span class="rel-title">"On Paper My Life Looks Fine, But It Doesn't Feel Like Mine"</span>
+        </a>
+    </div>
+  </div>
+
+  <footer>
+    <a href="/">lilbird.life</a> &nbsp;·&nbsp; <a href="/about-luke.html">About Luke</a> &nbsp;·&nbsp; <a href="mailto:hello@lilbird.life">hello@lilbird.life</a> &nbsp;·&nbsp; <a href="/privacy.html">Privacy</a>
+  </footer>
+<script src="/js/lilbird-theme.js"></script>
+<script src="/js/lilbird-theme-nav.js"></script>
+</body>
+</html>
