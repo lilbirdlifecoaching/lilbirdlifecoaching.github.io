@@ -486,7 +486,7 @@ const BEEHIIV_PUB_ID = 'pub_53a4cafc-9b30-41d5-bd5e-4dc0026b4308';
 const FREE_CALL_URL   = 'https://cal.com/luke-haythorpe/30min';
 const PAID_CALL_URL   = '/first-flight/book.html?code=IMREADY';
 const SOLO_COURSE_URL = 'https://lilbird.life/solo/';
-/** List price for First Flight (must match Stripe base / strikethrough). */
+/** Stripe base price for First Flight; IMREADY brings it to the public $149. */
 const FIRST_FLIGHT_LIST_USD = 299;
 /** Quiz-completion checkout price with IMREADY (−$150). */
 const FIRST_FLIGHT_QUIZ_PRICE_USD = 149;
@@ -730,12 +730,12 @@ function showResult() {
     headline     = name + ', you\'re ready for this.';
     tagline      = 'You know what you\'re carrying, you\'re willing to name it, and you\'re in a season where real movement is possible, which is when coaching helps most.';
     primaryCta   = PAID_CALL_URL;
-    primaryLabel = 'Book a First Flight · $149 (code IMREADY) →';
+    primaryLabel = 'Book a First Flight · $149 →';
     ghostLabel   = 'Retake quiz';
     sections = [
       { label: '🌱 What this means', text: 'There\'s a gap between where you are and where you want to be, and you can close it. You have enough self-awareness to do real work in coaching.' },
       { label: '⚡ What coaching could do for you', text: 'Coaching can help you see yourself again, name what\'s going on so you can move, and stop looping the same argument long enough to pick one next step.' },
-      { label: '◈ What happens next', html: 'A First Flight is a focused 90-minute coaching session. List price is $' + FIRST_FLIGHT_LIST_USD + '; as a thank-you for finishing this quiz, you can book for <strong>$' + FIRST_FLIGHT_QUIZ_PRICE_USD + '</strong> using the code when you tap Book. You get a full coaching session, with no sales pitch.' }
+      { label: '◈ What happens next', html: 'A First Flight is a focused 90-minute coaching session. It's <strong>$' + FIRST_FLIGHT_QUIZ_PRICE_USD + '</strong>. You get a full coaching session, with no sales pitch.' }
     ];
   } else if (pct >= 0.42) {
     badgeClass   = 'badge-maybe';
@@ -801,26 +801,21 @@ function showResult() {
   // CTAs — First Flight triggers discount modal, free call goes direct
   var ctasEl = document.getElementById('result-ctas');
   if (primaryCta === PAID_CALL_URL) {
-    var listP = FIRST_FLIGHT_LIST_USD;
     var saleP = FIRST_FLIGHT_QUIZ_PRICE_USD;
-    var saveP = listP - saleP;
-    var pctApprox = Math.round((saveP / listP) * 100);
     ctasEl.innerHTML =
       '<div class="quiz-offer-highlight" role="region" aria-label="Quiz First Flight offer">' +
-      '<div class="quiz-offer-tag">Quiz completion: First Flight</div>' +
+      '<div class="quiz-offer-tag">Your next step: First Flight</div>' +
       '<div class="quiz-offer-main">' +
-      '<span class="quiz-offer-price">$' + saleP + '</span>' +
-      '<span class="quiz-offer-was">$' + listP + '</span></div>' +
-      '<div class="quiz-offer-save">Save $' + saveP + ' · about ' + pctApprox + '% off list</div>' +
-      '<p class="quiz-offer-note">Code <strong>' + FIRST_FLIGHT_COUPON_CODE + '</strong> is applied on the secure payment page. Tap <strong>Book First Flight</strong> to continue.</p>' +
+      '<span class="quiz-offer-price">$' + saleP + '</span></div>' +
+      '<p class="quiz-offer-note">One 90-minute session with Luke. Tap <strong>Book First Flight</strong> to pick a time.</p>' +
       '</div>' +
-      '<button class="btn-cta" onclick="openModal()">Book First Flight · $' + saleP + ' with code →</button>' +
+      '<button class="btn-cta" onclick="openModal()">Book First Flight · $' + saleP + ' →</button>' +
       '<button class="btn-cta-ghost" onclick="retake()">Retake quiz</button>' +
       '<div class="result-cta-alt-wrap">' +
       '<div class="result-cta-alt-label">Want something lighter on budget or time?</div>' +
       '<div class="result-cta-alt-row">' +
       '<a href="' + FREE_CALL_URL + '" class="btn-cta-alt" target="_blank" rel="noopener">Free discovery call</a>' +
-      '<a href="' + SOLO_COURSE_URL + '" class="btn-cta-alt" target="_blank" rel="noopener">Solo course (self-paced)</a>' +
+      '<a href="' + SOLO_COURSE_URL + '" class="btn-cta-alt" target="_blank" rel="noopener">Solo course (self-paced, with Nest Plus)</a>' +
       '</div></div>';
   } else {
     ctasEl.innerHTML =

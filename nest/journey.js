@@ -781,7 +781,7 @@ function careerUpsellHtml(tool) {
       '<p class="journey-lead">See five possibilities to test, shaped by your answers and by what you have learned about yourself in your Nest: your Inner Compass, Life Canvas, and Solo tools. React to each, then leave with ways to move and one small experiment with a date.</p>' +
       '<p class="journey-lead">Career Crossroads is part of Nest Plus, along with My Guide and Life Canvas.</p>' +
       '<div class="journey-actions">' +
-        '<button type="button" class="btn btn-gold" data-career-upgrade>Add Nest Plus · $7.99/month</button>' +
+        '<button type="button" class="btn btn-gold" data-career-upgrade>Add Nest Plus · $19/month</button>' +
         '<button type="button" class="btn btn-outline" data-start-tool="transition-map">Try Transition Map (free)</button>' +
       '</div>' +
     '</div>'

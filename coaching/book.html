@@ -15,13 +15,13 @@
   <meta name="theme-color" content="#1e2028" />
   <link rel="stylesheet" href="/css/lilbird-tokens.css" />
   <link rel="stylesheet" href="/css/lilbird-theme-chrome.css" />
-  <title>Book Coaching · lil' bird</title>
+  <title>Coaching with Luke · lil' bird</title>
   <link rel="icon" type="image/png" href="/bird-logo.png" />
-  <meta name="description" content="Book an ad hoc coaching session with Luke for $349. Pick your time, then pay to confirm." />
+  <meta name="description" content="Coaching with Luke Haythorpe, online or in the Bay Area: group coaching at $199 a month, one-to-one coaching at $499 a month, or a single 45-minute session for $349." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;1,400&family=DM+Sans:wght@300;400;500&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="./coaching.css?v=4" />
+  <link rel="stylesheet" href="./coaching.css?v=6" />
   <link rel="stylesheet" href="/css/lilbird-booking-theme.css" />
   <script src="https://js.stripe.com/v3/"></script>
   <script src="/lilbird-gtm-id.js"></script>
@@ -37,11 +37,48 @@
   </header>
 
   <main class="wrap">
-    <p class="eyebrow">coaching · ad hoc · 1-to-1</p>
-    <h1>Pick your time, <em>then pay to confirm.</em></h1>
+    <p class="eyebrow">coaching with luke · online or in person</p>
+    <h1>Alongside others, <em>or one-to-one.</em></h1>
     <p class="lead">
-      One focused 45-minute session when something specific needs working through. Book as you need, with no package.
-      <strong>$349</strong> per session.
+      Both plans are month to month and stand on their own. No program needed first.
+    </p>
+
+    <section class="card" id="group">
+      <p class="eyebrow" style="margin-bottom:0.5rem;">group coaching · $199 a month</p>
+      <h2>Steady support, alongside others</h2>
+      <ul class="ongoing-options">
+        <li><strong>Two coaching calls a month</strong> Live with Luke and a small group. Each month follows one part of the Life Change journey, so the calls build on each other.</li>
+        <li><strong>A welcome call when you join</strong> Thirty minutes one-to-one to get clear on where you are and where to start.</li>
+        <li><strong>Nest Plus included</strong> The tools and your dashboard, for the work between calls.</li>
+        <li><strong>One-to-one sessions at $249</strong> The member rate, whenever you need more than the group.</li>
+      </ul>
+      <div class="btn-row">
+        <button type="button" class="btn btn-gold" data-join-plan="group">Join · $199 a month →</button>
+        <a class="btn btn-outline" href="https://cal.com/luke-haythorpe/30min">Talk to Luke first</a>
+      </div>
+      <p class="form-error" data-plan-error="group" role="alert"></p>
+    </section>
+
+    <section class="card" id="one-to-one">
+      <p class="eyebrow" style="margin-bottom:0.5rem;">one-to-one coaching · $499 a month</p>
+      <h2>Luke in your corner</h2>
+      <ul class="ongoing-options">
+        <li><strong>Two private sessions a month</strong> Your agenda, your pace, with Luke.</li>
+        <li><strong>The group calls too</strong> Join the two monthly group calls whenever you like.</li>
+        <li><strong>Nest Plus included</strong> Everything you work on stays in your Nest.</li>
+      </ul>
+      <div class="btn-row">
+        <button type="button" class="btn btn-gold" data-join-plan="one_to_one">Start · $499 a month →</button>
+        <a class="btn btn-outline" href="https://cal.com/luke-haythorpe/30min">Talk to Luke first</a>
+      </div>
+      <p class="form-error" data-plan-error="one_to_one" role="alert"></p>
+      <p class="fine-print">Both plans are month to month. Cancel any time before your next billing date. Not sure which fits? Book the free 30-minute call first.</p>
+    </section>
+
+    <p class="eyebrow" id="single" style="margin-top:2rem;">single session · $349 · 45 minutes</p>
+    <p class="lead">
+      Need one conversation, not a plan? Pick your time, then pay to confirm.
+      Group and one-to-one members pay $249: book with the email you joined with.
     </p>
 
     <div class="steps-strip" id="steps-strip">
@@ -87,7 +124,7 @@
           <button id="btn-continue" class="btn btn-gold" type="submit">Pay to confirm →</button>
           <a class="btn btn-outline" href="mailto:hello@lilbird.life">Questions first?</a>
         </div>
-        <p class="fine-print">Payment opens in a secure Stripe window ($349). Your session is confirmed as soon as it goes through, and Cal.com sends the calendar invite.</p>
+        <p class="fine-print">Payment opens in a secure Stripe window ($349, or $249 for members). Your session is confirmed as soon as it goes through, and Cal.com sends the calendar invite.</p>
       </form>
     </section>
   </main>
@@ -106,7 +143,33 @@
     </div>
   </div>
 
-  <script src="./coaching-book.js?v=7"></script>
+  <script src="./coaching-book.js?v=8"></script>
+  <script>
+    document.querySelectorAll('[data-join-plan]').forEach(function (btn) {
+      btn.addEventListener('click', async function () {
+        var plan = btn.dataset.joinPlan;
+        var err = document.querySelector('[data-plan-error="' + plan + '"]');
+        var label = btn.textContent;
+        if (err) err.textContent = '';
+        btn.disabled = true;
+        btn.textContent = 'Opening secure checkout…';
+        try {
+          var res = await fetch('https://worker-solo.cwwq46sn7m.workers.dev/create-plan-checkout', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ plan: plan })
+          });
+          var out = await res.json().catch(function () { return {}; });
+          if (out.url) { window.location.href = out.url; return; }
+          throw new Error(out.error || 'no checkout');
+        } catch (e) {
+          if (err) err.innerHTML = 'Checkout could not open just now. Try again in a moment, or email <a href="mailto:hello@lilbird.life">hello@lilbird.life</a>.';
+        }
+        btn.disabled = false;
+        btn.textContent = label;
+      });
+    });
+  </script>
 <script src="/js/lilbird-theme.js"></script>
 <script src="/js/lilbird-theme-nav.js"></script>
 </body>

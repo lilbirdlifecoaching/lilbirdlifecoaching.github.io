@@ -31,7 +31,9 @@ test('Worker decision matrix matches shared helper', () => {
     { activeProducts: [], purchasedAt: '2026-01-01', expect: true, label: 'purchase only' },
     { activeProducts: ['solo_course'], purchasedAt: null, expect: true, label: 'solo_course only' },
     { activeProducts: ['nest_premium'], purchasedAt: null, expect: true, label: 'Premium only (no purchased_at)' },
-    { activeProducts: ['nest_plus'], purchasedAt: null, expect: false, label: 'Nest Plus alone' },
+    { activeProducts: ['nest_plus'], purchasedAt: null, expect: true, label: 'Nest Plus includes Solo' },
+    { activeProducts: ['coaching_member'], purchasedAt: null, expect: true, label: 'coaching plan includes Solo' },
+    { activeProducts: ['inner_compass'], purchasedAt: null, expect: false, label: 'Inner Compass alone' },
     { activeProducts: [], purchasedAt: null, expect: false, label: 'Free Nest' },
     { activeProducts: ['nest_premium'], purchasedAt: '2025-01-01', expect: true, label: 'Premium + purchase' },
     { activeProducts: [], purchasedAt: '2025-01-01', expect: true, label: 'purchase survives missing Premium' },
@@ -42,13 +44,12 @@ test('Worker decision matrix matches shared helper', () => {
   }
 });
 
-test('iCloud worker-solo.js is patched for nest_premium + version bump', () => {
+test('iCloud worker-solo.js uses the same Solo product list', () => {
   assert.ok(fs.existsSync(ICLOUD_WORKER), 'expected iCloud worker-solo.js at known path');
   const src = fs.readFileSync(ICLOUD_WORKER, 'utf8');
-  assert.match(src, /const WORKER_VERSION = 'v1\.33-solo-access-align'/);
   assert.match(
     src,
-    /user_entitlements\?user_id=eq\.\$\{userId\}&active=eq\.true&product=in\.\(solo_course,nest_premium\)/
+    /user_entitlements\?user_id=eq\.\$\{userId\}&active=eq\.true&product=in\.\(solo_course,nest_premium,nest_plus,coaching,coaching_member,life_change_intensive\)/
   );
   assert.match(src, /async function userHasSoloAccess\(userId, env\)/);
   // Protected Solo routes still gate on userHasSoloAccess

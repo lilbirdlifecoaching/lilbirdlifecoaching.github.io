@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <script>
+    (function(){
+      var k='lilbird-theme', s=null;
+      try{s=localStorage.getItem(k);}catch(e){}
+      var t=(s==='light'||s==='dark')?s:'light';
+      document.documentElement.setAttribute('data-theme', t);
+      document.documentElement.style.colorScheme=t;
+    })();
+  </script>
+  <meta name="theme-color" content="#1e2028" />
+  <meta name="robots" content="noindex" />
+  <link rel="stylesheet" href="/css/lilbird-tokens.css" />
+  <link rel="stylesheet" href="/css/lilbird-theme-chrome.css" />
+  <title>Welcome to group coaching · lil' bird</title>
+  <link rel="icon" type="image/png" href="/bird-logo.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;1,400&family=DM+Sans:wght@300;400;500&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./coaching.css?v=6" />
+  <link rel="stylesheet" href="/css/lilbird-booking-theme.css" />
+  <style>
+    .welcome-months { list-style: none; padding: 0; margin: 0.75rem 0 0; counter-reset: month; }
+    .welcome-months li { counter-increment: month; display: flex; gap: 0.9rem; padding: 0.55rem 0; border-top: 1px solid var(--border, rgba(127,127,127,0.2)); }
+    .welcome-months li:first-child { border-top: 0; }
+    .welcome-months li::before { content: counter(month, decimal-leading-zero); font-family: 'DM Mono', monospace; font-size: 0.75rem; color: var(--gold); padding-top: 0.2rem; min-width: 1.5rem; }
+    .welcome-months strong { display: block; font-weight: 500; }
+    .welcome-print { margin-top: 1.5rem; }
+    @media print {
+      .top-bar, .welcome-print { display: none !important; }
+      html, body { background: #fff !important; color: #1e2028 !important; }
+      .card { box-shadow: none !important; border: 1px solid #ddd !important; break-inside: avoid; margin-bottom: 0.75rem !important; padding: 1rem 1.25rem !important; }
+      .wrap { padding-top: 0 !important; }
+      h1 { font-size: 1.9rem !important; }
+    }
+  </style>
+</head>
+<body>
+  <header class="top-bar">
+    <a class="wordmark" href="/">lil' bird</a>
+    <div class="top-bar-actions">
+      <a class="back" href="/nest/">your nest →</a>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <p class="eyebrow" id="welcome-eyebrow">welcome to group coaching</p>
+    <h1>You're in. <em>Here's how it works.</em></h1>
+    <p class="lead" id="welcome-lead">
+      A small group, two calls a month, and Luke keeping the thread. Keep this page somewhere handy.
+    </p>
+    <p class="fine-print" id="welcome-paid" hidden>Payment received. A welcome email from Luke is on its way.</p>
+
+    <section class="card">
+      <h2>Your rhythm</h2>
+      <ul class="ongoing-options">
+        <li><strong>Two group calls a month</strong> An hour each, online, with Luke and a small group. Dates arrive by email at the start of each month, with a calendar invite.</li>
+        <li><strong>A welcome call first</strong> Thirty minutes, just you and Luke, to get clear on where you are and what you want from the group. <a href="https://cal.com/luke-haythorpe/30min" style="color:var(--gold);">Book it here</a> if you haven't yet.</li>
+        <li><strong>Nest Plus, from today</strong> Your dashboard, the tools and My Guide, for the work between calls.</li>
+      </ul>
+    </section>
+
+    <section class="card">
+      <h2>The journey</h2>
+      <p class="fine-print" style="margin-top:0;">Each month follows one part of the Life Change journey. Join in any month. The circle comes back around.</p>
+      <ol class="welcome-months">
+        <li><span><strong>Your story, mapped</strong> The highs, the pivots, and what shaped you.</span></li>
+        <li><span><strong>What you've been living for</strong> The values underneath the choices.</span></li>
+        <li><span><strong>Identity beyond the title</strong> Who you are when the role is taken away.</span></li>
+        <li><span><strong>Energy, rhythms, relationships</strong> What fills you, what drains you, and who's beside you.</span></li>
+        <li><span><strong>A vision you can stand behind</strong> A picture of the next chapter that's yours.</span></li>
+        <li><span><strong>Your first moves</strong> Small, real steps, and someone to tell when you take them.</span></li>
+      </ol>
+    </section>
+
+    <section class="card">
+      <h2>How the room works</h2>
+      <ul class="ongoing-options">
+        <li><strong>What's said here stays here</strong> Share your own story outside the group, never anyone else's.</li>
+        <li><strong>Come as you are</strong> Tired, unsure, mid-change. That's the point. You can always pass.</li>
+        <li><strong>Camera on if you can</strong> It helps the group feel like a group.</li>
+        <li><strong>Bring one thing</strong> A question, a win, or a stuck spot. That's enough.</li>
+      </ul>
+    </section>
+
+    <section class="card">
+      <h2>When you need more</h2>
+      <ul class="ongoing-options">
+        <li><strong>One-to-one sessions at $249</strong> The member rate, any time you need Luke on your own. <a href="/coaching/book.html#single" style="color:var(--gold);">Book one</a> with the email you joined with, and the price drops at payment.</li>
+        <li><strong>Month to month</strong> Stay as long as it's helping. Cancel any time before your next billing date.</li>
+        <li><strong>Anything else</strong> <a href="mailto:hello@lilbird.life?subject=Group%20coaching" style="color:var(--gold);">hello@lilbird.life</a>. Luke reads every one.</li>
+      </ul>
+    </section>
+
+    <p class="welcome-print"><button class="btn btn-outline" type="button" onclick="window.print()">Save as PDF</button></p>
+  </main>
+  <script>
+    (function () {
+      var joined = new URLSearchParams(location.search).get('joined');
+      if (joined) document.getElementById('welcome-paid').hidden = false;
+      if (joined !== 'one_to_one') return;
+      document.title = "Welcome to one-to-one coaching · lil' bird";
+      document.getElementById('welcome-eyebrow').textContent = 'welcome to one-to-one coaching';
+      document.getElementById('welcome-lead').textContent = "Two private sessions a month with Luke, the group calls whenever you like, and Nest Plus. Keep this page somewhere handy.";
+    })();
+  </script>
+</body>
+</html>

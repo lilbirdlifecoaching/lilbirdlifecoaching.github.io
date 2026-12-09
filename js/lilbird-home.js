@@ -207,8 +207,8 @@
     var visuals = layout.querySelectorAll('.pathfinder-visual');
     var caption = document.getElementById('pathfinder-visual-caption');
     var captions = [
-      'First Flight',
-      'Solo',
+      'Group coaching',
+      'One-to-one coaching',
       'Life Change Intensive'
     ];
     var activeIdx = '0';

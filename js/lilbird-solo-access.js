@@ -4,9 +4,10 @@
  * Grants access when ANY of these is true for the signed-in member:
  *   - user_entitlements.product = solo_course AND active
  *   - user_entitlements.product = nest_premium AND active
+ *   - Nest Plus, or a product that includes it (coaching, coaching_member, life_change_intensive), AND active
  *   - course_users.purchased_at is set (legacy / Stripe purchase row)
  *
- * Does NOT grant for Free Nest, Nest Plus alone, Inner Compass, workbooks, etc.
+ * Does NOT grant for Free Nest, Inner Compass, workbooks, etc.
  * Revoked/expired entitlements must be omitted from `products` (query active=true only).
  *
  * Client checks are UX only. Chat, video, and summarise must use the same rule on the Worker.
@@ -14,8 +15,8 @@
 (function (root) {
   'use strict';
 
-  var VERSION = 1;
-  var GRANTING_PRODUCTS = Object.freeze(['solo_course', 'nest_premium']);
+  var VERSION = 2;
+  var GRANTING_PRODUCTS = Object.freeze(['solo_course', 'nest_premium', 'nest_plus', 'coaching', 'coaching_member', 'life_change_intensive']);
 
   function productSet(products) {
     if (!products) return null;

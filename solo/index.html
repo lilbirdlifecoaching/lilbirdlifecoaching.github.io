@@ -15,7 +15,7 @@
   </script>
   <meta name="theme-color" content="#1e2028" />
   <meta name="robots" content="index, follow" />
-  <meta name="description" content="Life Change Sessions: Solo. Eight self-paced sessions with an AI coaching guide, interactive tools, and a Full Flight Plan. $197 one-time. Lifetime access." />
+  <meta name="description" content="Life Change Sessions: Solo. Eight self-paced sessions with an AI coaching guide, interactive tools, and a Full Flight Plan. Included with Nest Plus, $19 a month." />
   <link rel="stylesheet" href="/css/lilbird-tokens.css" />
   <link rel="stylesheet" href="/css/lilbird-theme-chrome.css" />
   <title>Life Change Sessions: Solo · lil' bird</title>
@@ -1043,10 +1043,10 @@
           Eight self-guided sessions with an AI coaching guide that helps you see yourself again, plus tools that keep the work moving and a Full Flight Plan you walk away with.
         </p>
         <div class="solo-landing-cta-row">
-          <button type="button" class="btn-purchase" id="btn-landing-begin">Buy Solo · $197 →</button>
-          <span class="solo-landing-price-inline"><strong>$197</strong> · one-time · lifetime access</span>
+          <button type="button" class="btn-purchase" id="btn-landing-begin">Get Solo with Nest Plus →</button>
+          <span class="solo-landing-price-inline"><strong>$19</strong> a month · or $190 a year</span>
         </div>
-        <p class="solo-landing-price-inline" style="display:block;margin-top:0.5rem;">Pay now and set up access after.</p>
+        <p class="solo-landing-price-inline" style="display:block;margin-top:0.5rem;">Included with Nest Plus. Cancel anytime.</p>
         </div>
         <div class="solo-landing-kids" aria-hidden="true">
           <img class="kids-day" src="/nest/assets/lilbird-kit/v3/companions-day.webp" alt="" width="1213" height="1079" decoding="async" />
@@ -1097,31 +1097,14 @@
       </section>
 
       <section class="solo-landing-section" id="solo-buy" aria-labelledby="solo-buy-heading">
-        <h2 id="solo-buy-heading">Buy Solo</h2>
-        <p>Pay first. After checkout you'll set a password with this email to open your sessions. Promo codes work here or in Stripe.</p>
+        <h2 id="solo-buy-heading">Solo comes with Nest Plus</h2>
+        <p>All eight sessions, the guide, the tools, and the Roots &amp; Wings workbook, for as long as you're a member. Cancel anytime.</p>
         <div class="solo-buy-panel">
           <div class="price-row">
-            <div class="price-amount" id="landing-display-price">$197</div>
-            <span class="price-label">one-time · lifetime access</span>
+            <div class="price-amount">$19</div>
+            <span class="price-label">a month · or $190 a year</span>
           </div>
-          <div class="solo-buy-error" id="landing-buy-error" role="alert"></div>
-          <div class="form-group">
-            <label for="landing-buyer-name">Your name</label>
-            <input id="landing-buyer-name" type="text" autocomplete="name" placeholder="First name" />
-          </div>
-          <div class="form-group">
-            <label for="landing-buyer-email">Email</label>
-            <input id="landing-buyer-email" type="email" autocomplete="email" placeholder="you@example.com" />
-          </div>
-          <div class="form-group">
-            <label for="landing-promo-input">Promo code</label>
-            <div class="promo-row">
-              <input class="promo-input" id="landing-promo-input" type="text" placeholder="Have a promo code?" autocomplete="off" />
-              <button type="button" class="btn-apply-promo" id="btn-landing-apply-promo">Apply</button>
-            </div>
-            <div class="promo-message" id="landing-promo-message"></div>
-          </div>
-          <button type="button" class="btn-purchase" id="btn-landing-pay">Pay $197 →</button>
+          <a class="btn-purchase" href="/nest/?tab=products" style="display:inline-block;text-align:center;text-decoration:none;">Get Nest Plus →</a>
           <p class="solo-buy-hint">Already have access? <button type="button" class="auth-back" id="btn-landing-signin-inline" style="display:inline;margin:0;text-transform:none;letter-spacing:0.02em;font-size:inherit;font-family:inherit;color:var(--gold);">Sign in →</button></p>
         </div>
       </section>
@@ -1341,7 +1324,7 @@
   <script src="/lilbird-auth-bridge.js"></script>
   <script src="/lilbird-nest-nav.js?v=2"></script>
   <script src="/js/vendor/supabase-js-2.117.3.js"></script>
-  <script src="/js/lilbird-solo-access.js?v=1"></script>
+  <script src="/js/lilbird-solo-access.js?v=2"></script>
   <script src="/js/lilbird-solo-media.js"></script>
   <script src="https://js.stripe.com/v3/"></script>
   <script>
@@ -1440,7 +1423,7 @@
       if (api && typeof api.hasSoloCourseAccess === 'function') {
         return api.hasSoloCourseAccess({ products: soloEntitlements, purchasedAt: purchasedAt });
       }
-      return soloEntitlements.has('solo_course') || soloEntitlements.has('nest_premium') || !!purchasedAt;
+      return ['solo_course', 'nest_premium', 'nest_plus', 'coaching', 'coaching_member', 'life_change_intensive'].some((p) => soloEntitlements.has(p)) || !!purchasedAt;
     }
 
     async function loadSoloEntitlements() {
@@ -1596,8 +1579,6 @@
       requestAnimationFrame(() => {
         const el = document.getElementById('solo-buy');
         if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
-        const nameInput = document.getElementById('landing-buyer-name');
-        if (nameInput) setTimeout(() => nameInput.focus(), 400);
       });
     }
 
@@ -1615,52 +1596,6 @@
       const email = document.getElementById('post-purchase-email').value.trim();
       if (email) document.getElementById('signin-email').value = email;
       openAuth('signin');
-    });
-
-    document.getElementById('btn-landing-apply-promo').addEventListener('click', () => {
-      const code = document.getElementById('landing-promo-input').value.trim().toUpperCase();
-      const promo = PROMO_CODES[code];
-      const msgEl = document.getElementById('landing-promo-message');
-      const priceEl = document.getElementById('landing-display-price');
-      const payBtn = document.getElementById('btn-landing-pay');
-      if (promo) {
-        activePromo = { ...promo, code };
-        const amount = formatPrice(BASE_PRICE * (1 - promo.discount));
-        priceEl.textContent = amount;
-        payBtn.textContent = 'Pay ' + amount + ' →';
-        msgEl.textContent = typeof promo.label === 'function' ? promo.label() : promo.label;
-        msgEl.className = 'promo-message promo-success';
-      } else if (code) {
-        activePromo = { code, discount: 0, label: code + ' will be checked at checkout' };
-        priceEl.textContent = formatPrice(BASE_PRICE);
-        payBtn.textContent = 'Pay ' + formatPrice(BASE_PRICE) + ' →';
-        msgEl.textContent = code + ' will be applied at checkout if valid.';
-        msgEl.className = 'promo-message promo-success';
-      } else {
-        activePromo = null;
-        priceEl.textContent = formatPrice(BASE_PRICE);
-        payBtn.textContent = 'Pay ' + formatPrice(BASE_PRICE) + ' →';
-        msgEl.textContent = '';
-        msgEl.className = 'promo-message';
-      }
-    });
-
-    document.getElementById('btn-landing-pay').addEventListener('click', () => {
-      const errEl = document.getElementById('landing-buy-error');
-      errEl.classList.remove('visible');
-      const name = document.getElementById('landing-buyer-name').value.trim();
-      const email = document.getElementById('landing-buyer-email').value.trim().toLowerCase();
-      if (!name) {
-        errEl.textContent = 'Please enter your name.';
-        errEl.classList.add('visible');
-        return;
-      }
-      if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
-        errEl.textContent = 'Please enter a valid email.';
-        errEl.classList.add('visible');
-        return;
-      }
-      startCheckout({ email, buyer_name: name, guest: true });
     });
 
     document.getElementById('btn-send-password-link').addEventListener('click', async () => {
@@ -2215,35 +2150,10 @@
     }
 
     function renderPurchaseGate() {
-      return '<div class="purchase-gate"><span class="bird-glyph">🪶</span><h3>Ready to begin?</h3><p>You\'re signed in. Unlock Solo to start the eight sessions at your own pace, with lifetime access.</p><ul class="purchase-includes"><li>AI coaching guide through every session</li><li>Interactive tools + Full Flight Plan</li><li>Your Nest for progress and takeaways</li></ul><div class="purchase-price"><div class="price-amount" id="display-price">'+formatPrice(BASE_PRICE)+'</div><div class="price-label">one-time · lifetime access</div></div><div class="promo-input-wrap"><input class="promo-input" id="promo-input" type="text" placeholder="Have a promo code?" /><button class="btn-apply-promo" id="btn-apply-promo">Apply</button></div><div class="promo-message" id="promo-message"></div><button class="btn-purchase" id="btn-purchase">Begin Solo →</button></div>';
+      return '<div class="purchase-gate"><span class="bird-glyph">🪶</span><h3>Ready to begin?</h3><p>You\'re signed in. Solo comes with Nest Plus: all eight sessions at your own pace, for as long as you\'re a member.</p><ul class="purchase-includes"><li>AI coaching guide through every session</li><li>Interactive tools + Full Flight Plan</li><li>The Roots &amp; Wings workbook and the rest of Nest Plus</li></ul><div class="purchase-price"><div class="price-amount">$19</div><div class="price-label">a month · or $190 a year · cancel anytime</div></div><a class="btn-purchase" href="/nest/?tab=products" style="display:inline-block;text-align:center;text-decoration:none;">Get Nest Plus →</a></div>';
     }
 
-    function bindPurchaseGate() {
-      document.getElementById('btn-apply-promo').addEventListener('click', () => {
-        const code = document.getElementById('promo-input').value.trim().toUpperCase();
-        const promo = PROMO_CODES[code], msgEl = document.getElementById('promo-message'), priceEl = document.getElementById('display-price');
-        if (promo) {
-          activePromo = { ...promo, code };
-          priceEl.textContent = formatPrice(BASE_PRICE * (1 - promo.discount));
-          msgEl.textContent = typeof promo.label === 'function' ? promo.label() : promo.label;
-          msgEl.className = 'promo-message promo-success';
-        } else if (code) {
-          // Unknown to the frontend — still send to Stripe, which is the source
-          // of truth. If Stripe doesn't recognise it either, checkout opens at
-          // full price and the user can re-type inside the embedded form.
-          activePromo = { code, discount: 0, label: code + ' will be checked at checkout' };
-          priceEl.textContent = formatPrice(BASE_PRICE);
-          msgEl.textContent = code + ' will be applied at checkout if valid.';
-          msgEl.className = 'promo-message promo-success';
-        } else {
-          activePromo = null;
-          priceEl.textContent = formatPrice(BASE_PRICE);
-          msgEl.textContent = '';
-          msgEl.className = 'promo-message';
-        }
-      });
-      document.getElementById('btn-purchase').addEventListener('click', startCheckout);
-    }
+    function bindPurchaseGate() {}
 
     // ── Stripe Embedded Checkout ─────────────────────────────────────
     // Lifecycle:

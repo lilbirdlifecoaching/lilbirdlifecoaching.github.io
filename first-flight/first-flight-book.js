@@ -4,7 +4,7 @@
   const CAL_LINK = 'luke-haythorpe/first-flight-intro-session';
   const CAL_NS = 'firstFlight';
   const CHECKOUT_PATH = '/create-first-flight-checkout-session';
-  const DEFAULT_PROMO = 'IMREADY';
+  const RETIRED_CODES = ['IMREADY'];
   const PROMO_KEY = 'lilbird-ff-promo';
 
   const params = new URLSearchParams(window.location.search);
@@ -272,8 +272,8 @@
     if (promoInput) {
       let saved = '';
       try { saved = sessionStorage.getItem(PROMO_KEY) || ''; } catch (e) { /* ignore */ }
-      const code = params.get('code') || saved || DEFAULT_PROMO;
-      if (code) {
+      const code = params.get('code') || saved || '';
+      if (code && !RETIRED_CODES.includes(code.trim().toUpperCase())) {
         promoInput.value = code;
         applyPromoFromInput();
       }

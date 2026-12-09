@@ -132,6 +132,10 @@
       const payload = await res.json();
       if (!payload.client_secret) throw new Error('Stripe did not return a checkout session.');
 
+      if (payload.member_rate) {
+        const title = document.getElementById('checkout-title');
+        if (title) title.textContent = 'Complete payment · $249 member rate';
+      }
       const codeUsed = payload.promo_code || activePromoCode;
       if (checkoutPromoNote) {
         if (payload.promo_applied && codeUsed) {

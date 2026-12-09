@@ -2956,15 +2956,11 @@
         <div class="ic-unlock" id="ic-unlock" style="display:none;">
           <p class="ic-unlock-kicker" id="ic-unlock-kicker">add to your Nest</p>
           <h3 id="ic-unlock-title">Add to your Nest</h3>
-          <p class="ic-unlock-lead" id="ic-unlock-lead">Your full read is free. Nest Plus is $7.99 a month. The workbook is a one-time $27.</p>
+          <p class="ic-unlock-lead" id="ic-unlock-lead">Your full read is free. Nest Plus is $19 a month and includes the Solo course and the workbook.</p>
           <ul class="ic-unlock-locked" id="ic-unlock-locked"></ul>
           <label class="ic-unlock-addon" id="ic-addon-nest-plus-row">
             <input type="checkbox" id="ic-addon-nest-plus" onchange="updateIcTotal()">
-            <span><strong>Add Nest Plus · +$7.99/month</strong><br>Life Canvas, Relationship Dynamic, and the Roots &amp; Wings workbook. Cancel anytime.</span>
-          </label>
-          <label class="ic-unlock-addon" id="ic-addon-workbook-row">
-            <input type="checkbox" id="ic-addon-workbook" onchange="updateIcTotal()">
-            <span><strong>Add the Life Change Sessions workbook · +$27</strong><br>All eight sessions in one interactive workbook, online or as a PDF.</span>
+            <span><strong>Add Nest Plus · +$19/month</strong><br>Life Canvas, Relationship Dynamic, the Roots &amp; Wings workbook, and the Solo course. Cancel anytime.</span>
           </label>
           <div class="ic-account" id="ic-account" style="display:none;">
             <p class="ic-account-title">Create your Nest</p>
@@ -2978,7 +2974,7 @@
           </div>
           <p class="ic-account-signed" id="ic-account-signed" style="display:none;"></p>
           <button type="button" class="btn btn-gold ic-unlock-btn" id="ic-unlock-btn" onclick="startIcCheckout()">Add to my Nest →</button>
-          <p class="ic-unlock-fine" id="ic-unlock-fine">Secure checkout with Stripe. Nest Plus is $7.99 a month. Cancel anytime from your Nest.</p>
+          <p class="ic-unlock-fine" id="ic-unlock-fine">Secure checkout with Stripe. Nest Plus is $19 a month. Cancel anytime from your Nest.</p>
           <p class="ic-unlock-error" id="ic-unlock-error" style="display:none;"></p>
         </div>
 
@@ -3079,13 +3075,13 @@
           <h3>How do you work with someone you know?</h3>
           <p>Put in what you know about someone in your life (a partner, colleague, friend) and we'll read the dynamic. Then share it with them if it fits.</p>
           <div class="partner-upsell" id="partner-upsell" style="display:none;">
-            <p><strong>The Relationship Dynamic is part of Nest Plus.</strong> $7.99 a month. It also includes Life Canvas and the Roots &amp; Wings workbook. Cancel anytime. Already included with coaching or the Intensive.</p>
+            <p><strong>The Relationship Dynamic is part of Nest Plus.</strong> $19 a month. It also includes Life Canvas, the Roots &amp; Wings workbook, and the Solo course. Cancel anytime. Already included with coaching or the Intensive.</p>
             <div class="partner-example">
               <p class="partner-example-label">Example result</p>
               <p><em>The Spark and the Anchor</em> · you (ENFP · 7) with a partner (ISFJ · 6)</p>
               <p>You bring the open doors; they bring the floor to stand on. Under stress you reach for more options and they reach for certainty, so name it early: “I need to explore, you need a plan. Can we do both?”</p>
             </div>
-            <button type="button" class="btn btn-gold" onclick="startIcCheckout({ nestPlusOnly: true })">Add Nest Plus · $7.99/month →</button>
+            <button type="button" class="btn btn-gold" onclick="startIcCheckout({ nestPlusOnly: true })">Add Nest Plus · $19/month →</button>
           </div>
           <div id="partner-form">
           <div class="partner-input">
@@ -3125,7 +3121,7 @@
               <p class="sidebar-card-eyebrow" style="color:var(--ember);">ready to go deeper?</p>
               <h3 class="sidebar-card-title">Book a First Flight</h3>
               <p class="sidebar-card-body">A one-to-one session with Luke that takes everything in your read and turns it into a real conversation and a real next step.</p>
-              <p class="sidebar-code">Use code <strong>IMREADY</strong> for a fixed price of $149</p>
+              <p class="sidebar-code">$149 · 90 minutes</p>
               <a href="/first-flight/book.html?code=IMREADY" target="_blank" class="btn btn-gold" style="width:100%;justify-content:center;margin-top:1rem;">Book now →</a>
             </div>
 
@@ -4529,7 +4525,7 @@ function renderResults(profile){
     appendNestCta(ns.secondaryCta, false);
     if(!act.children.length){
       appendNestCta({ label: 'Free discovery call →', url: 'https://cal.com/luke-haythorpe/30min' }, true);
-      appendNestCta({ label: 'First Flight · from $149 →', url: '/first-flight/book.html?code=IMREADY' }, false);
+      appendNestCta({ label: 'First Flight · $149 →', url: '/first-flight/book.html?code=IMREADY' }, false);
     }
   }
 
@@ -4552,7 +4548,7 @@ function renderIcUnlock(profile, locked){
   const card = document.getElementById('ic-unlock');
   if(!card) return;
   const needNestPlus = !hasNestPlus;
-  const needWorkbook = !hasWorkbook;
+  const needWorkbook = false;
   if(!locked && !needNestPlus && !needWorkbook){ card.style.display = 'none'; return; }
 
   const list = document.getElementById('ic-unlock-locked');
@@ -4572,7 +4568,7 @@ function renderIcUnlock(profile, locked){
 
   document.getElementById('ic-unlock-kicker').textContent = 'add to your Nest';
   document.getElementById('ic-unlock-title').textContent = 'Add to your Nest';
-  document.getElementById('ic-unlock-lead').textContent = 'Your full read is free. Nest Plus is $7.99 a month. The workbook is a one-time $27.';
+  document.getElementById('ic-unlock-lead').textContent = 'Your full read is free. Nest Plus is $19 a month and includes the Solo course and the workbook.';
   card.dataset.locked = locked ? '1' : '0';
   card.style.display = 'block';
   const btn = document.getElementById('ic-unlock-btn');
@@ -4681,19 +4677,9 @@ function updateIcTotal(){
   const fine = document.getElementById('ic-unlock-fine');
   if(!card || !btn) return;
   const np = document.getElementById('ic-addon-nest-plus')?.checked;
-  const wb = document.getElementById('ic-addon-workbook')?.checked;
-  const once = wb ? 27 : 0;
-  const parts = [];
-  if(once) parts.push('$' + once);
-  if(np) parts.push('$7.99/month');
-  const label = parts.join(' + ');
-  btn.textContent = label ? 'Add to my Nest · ' + label + ' →' : 'Tick an extra above';
-  btn.disabled = !once && !np;
-  if(fine){
-    fine.textContent = np
-      ? 'Secure checkout with Stripe. Nest Plus is $7.99 a month. Cancel anytime from your Nest. The workbook is one-time.'
-      : 'Secure checkout with Stripe. The workbook is a one-time $27.';
-  }
+  btn.textContent = np ? 'Add to my Nest · $19/month →' : 'Tick Nest Plus above';
+  btn.disabled = !np;
+  if(fine) fine.textContent = 'Secure checkout with Stripe. Nest Plus is $19 a month. Cancel anytime from your Nest.';
 }
 
 async function startIcCheckout(opts){
@@ -4717,7 +4703,6 @@ async function startIcCheckout(opts){
     nest_id: nestId,
     email: userEmail || document.getElementById('ic-account-email')?.value?.trim() || '',
     add_nest_plus: opts.nestPlusOnly ? true : !!document.getElementById('ic-addon-nest-plus')?.checked,
-    add_workbook: opts.nestPlusOnly ? false : !!document.getElementById('ic-addon-workbook')?.checked,
   };
   const headers = { 'Content-Type': 'application/json' };
   if(session && session.access_token) headers.Authorization = 'Bearer ' + session.access_token;

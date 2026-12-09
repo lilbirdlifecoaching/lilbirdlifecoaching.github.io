@@ -17,19 +17,19 @@
   <link rel="stylesheet" href="/css/lilbird-theme-chrome.css" />
 
   <!-- ═══════════ SEO META TAGS ═══════════ -->
-  <meta name="description" content="Book life coaching with Luke Haythorpe: First Flight (90 minutes), Life Change Intensive, ad hoc coaching, or a free discovery call. Bay Area &amp; Melbourne, in person and online." />
+  <meta name="description" content="Book life coaching with Luke Haythorpe: a free discovery call, First Flight (90 minutes), group coaching, one-to-one coaching, or the Life Change Intensive. Online, or in person in the Bay Area." />
   <meta name="author" content="Luke Haythorpe" />
   <meta name="robots" content="index, follow" />
   <link rel="canonical" href="https://lilbird.life/book.html" />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://lilbird.life/book.html" />
   <meta property="og:title" content="Book a Session | lil' bird coaching" />
-  <meta property="og:description" content="Book First Flight, the Life Change Intensive, coaching, or a free discovery call with Luke Haythorpe." />
+  <meta property="og:description" content="Book a free discovery call, First Flight, group or one-to-one coaching, or the Life Change Intensive with Luke Haythorpe." />
   <meta property="og:image" content="https://lilbird.life/bird-logo.png" />
   <meta property="og:site_name" content="lil’ bird coaching" />
   <meta name="twitter:card" content="summary" />
   <meta name="twitter:title" content="Book a Session | lil' bird coaching" />
-  <meta name="twitter:description" content="Book First Flight, the Life Change Intensive, coaching, or a free discovery call with Luke Haythorpe." />
+  <meta name="twitter:description" content="Book a free discovery call, First Flight, group or one-to-one coaching, or the Life Change Intensive with Luke Haythorpe." />
   <meta name="twitter:image" content="https://lilbird.life/bird-logo.png" />
   <script type="application/ld+json">
   {
@@ -518,7 +518,7 @@
       </p>
 
       <div class="pricing-mini reveal reveal-delay-2">
-        <p><strong>Discovery</strong>: free · <strong>First Flight</strong>: $149 with code IMREADY (usually $299) · <strong>Coaching</strong>: $349 · <strong>Solo</strong>: $197 · <strong>Group Intensive</strong>: $2,499 · <strong>One-to-one Intensive</strong>: $4,999 or 3×$1,799</p>
+        <p><strong>Discovery</strong>: free · <strong>First Flight</strong>: $149 · <strong>Group coaching</strong>: $199/month · <strong>One-to-one coaching</strong>: $499/month · <strong>Single session</strong>: $349 · <strong>Group Intensive</strong>: $2,499 · <strong>One-to-one Intensive</strong>: $4,999 or 3×$1,799</p>
       </div>
 
       <!-- Session type selector -->
@@ -530,18 +530,23 @@
         </div>
         <div class="session-option" id="first-flight" data-url="/first-flight/book.html?code=IMREADY" onclick="switchSession(this)">
           <p class="opt-name">The First Flight</p>
-          <p class="opt-tag">$149 with IMREADY · usually $299 · 90 minutes</p>
+          <p class="opt-tag">$149 · 90 minutes</p>
           <p class="opt-desc">One 90-minute conversation: your story mapped, what's going on named, and one next move to take. No commitment beyond that session.</p>
+        </div>
+        <div class="session-option" id="group" data-href="/coaching/book.html#group" onclick="switchSession(this)">
+          <p class="opt-name">Group coaching</p>
+          <p class="opt-tag">$199 a month · two calls a month</p>
+          <p class="opt-desc">Steady support alongside a small group. Each month follows one part of the Life Change journey, with Nest Plus and a welcome call included.</p>
+        </div>
+        <div class="session-option" id="one-to-one" data-href="/coaching/book.html#one-to-one" onclick="switchSession(this)">
+          <p class="opt-name">One-to-one coaching</p>
+          <p class="opt-tag">$499 a month · two private sessions</p>
+          <p class="opt-desc">Luke in your corner, month to month. Includes the group calls and Nest Plus. Need one conversation instead? A single session is $349.</p>
         </div>
         <div class="session-option" id="intensive" onclick="switchSession(this)">
           <p class="opt-name">Life Change Intensive</p>
-          <p class="opt-tag">Group $2,499 · or one-to-one from $4,999</p>
-          <p class="opt-desc">Main path: in-person group intensive. Prefer session-by-session with Luke alone? Enrol one-to-one, or see the Intensive page first.</p>
-        </div>
-        <div class="session-option" id="coaching" data-url="/coaching/book.html" onclick="switchSession(this)">
-          <p class="opt-name">Coaching</p>
-          <p class="opt-tag">$349 · ad hoc · when you need it</p>
-          <p class="opt-desc">A thinking partner for one good conversation when something specific needs working through. No monthly plan, and no pressure to commit beyond this session.</p>
+          <p class="opt-tag">Group weekend $2,499 · or one-to-one $4,999</p>
+          <p class="opt-desc">The full Life Change arc as an experience: an in-person weekend with a small group, or eight sessions with Luke alone.</p>
         </div>
       </div>
 
@@ -733,7 +738,7 @@
             <img class="testimonial-face" src="/Testimonials/Confidence-U-web.jpg" alt="Confidence Udegbue" loading="lazy" decoding="async" />
             <div class="testimonial-meta">
               <p class="testimonial-name">Confidence Udegbue</p>
-              <p class="testimonial-role">VP of Product, Freeletics · Forbes 30u30 · Life coaching client</p>
+              <p class="testimonial-role">Chief Product Officer, Brite · Forbes 30u30 · Life coaching client</p>
             </div>
           </div>
         </div>
@@ -816,12 +821,6 @@
       document.getElementById('booking-panel-intensive').classList.remove('booking-panel-hidden');
     }
 
-    function switchToCoaching(el) {
-      document.querySelectorAll('.session-option').forEach(function (o) { o.classList.remove('active'); });
-      el.classList.add('active');
-      window.location.href = '/coaching/book.html';
-    }
-
     function switchToFirstFlight(el) {
       document.querySelectorAll('.session-option').forEach(function (o) { o.classList.remove('active'); });
       el.classList.add('active');
@@ -837,8 +836,8 @@
         switchToFirstFlight(el);
         return;
       }
-      if (el.id === 'coaching') {
-        switchToCoaching(el);
+      if (el.dataset.href) {
+        window.location.href = el.dataset.href;
         return;
       }
       switchCalendly(el);
@@ -873,8 +872,11 @@
       if (key === 'first-flight' || key === 'firstflight' || key === 'ff') {
         return document.getElementById('first-flight');
       }
-      if (key === 'coaching' || key === 'monthly') {
-        return document.getElementById('coaching');
+      if (key === 'group') {
+        return document.getElementById('group');
+      }
+      if (key === 'coaching' || key === 'monthly' || key === 'one-to-one') {
+        return document.getElementById('one-to-one');
       }
       const url = SESSION_DEEP_LINKS[key];
       if (!url) return null;

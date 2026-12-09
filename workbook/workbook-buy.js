@@ -68,7 +68,7 @@
       const res = await fetch(WORKER_URL + '/nest-upgrade-checkout', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + s.access_token },
-        body: JSON.stringify({ item: 'lcs_workbook' })
+        body: JSON.stringify({ item: 'nest_plus' })
       });
       const out = await res.json().catch(() => ({}));
       if (out.url) {

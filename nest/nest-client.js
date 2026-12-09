@@ -52,6 +52,7 @@
   // Server enforces all of this; the Nest only uses it to label cards.
   const NEST_PLUS_SOURCES = [
     ['life_change_intensive', 'Included with your Intensive'],
+    ['coaching_member', 'Included with your coaching plan'],
     ['coaching', 'Included with your coaching'],
     ['nest_plus', 'Nest Plus']
   ];
@@ -663,6 +664,7 @@
   function workbookSource() {
     if (entitlements.has('life_change_intensive')) return 'Included with your Intensive';
     if (entitlements.has('lcs_workbook')) return 'Yours to keep';
+    if (hasNestPlus()) return 'Included with Nest Plus';
     return '';
   }
 
@@ -676,9 +678,9 @@
     }
     if (hasNestPlus()) {
       const src = nestPlusSource();
-      return { name: 'Nest Plus', note: src === 'Nest Plus' ? 'lil\' bird guide, Life Canvas, Relationship Dynamic, and the Roots & Wings workbook. $7.99 a month.' : src + '.' };
+      return { name: 'Nest Plus', note: src === 'Nest Plus' ? 'lil\' bird guide, Life Canvas, Relationship Dynamic, the Roots & Wings workbook, and the Solo course.' : src + '.' };
     }
-    return { name: 'Nest', note: 'My Journey, the Glow Map, quizzes, coaching notes, and the First Flight workbook. Nest Plus adds the guide, Life Canvas, Relationship Dynamic, and Roots & Wings.' };
+    return { name: 'Nest', note: 'My Journey, the Glow Map, quizzes, coaching notes, and the First Flight workbook. Nest Plus adds the guide, Life Canvas, Relationship Dynamic, Roots & Wings, and the Solo course.' };
   }
 
   function nestAccessSummary() {
@@ -692,7 +694,7 @@
     return { owned, plan: planInfo().name, nestPlusSource: nestPlusSource(), workbookSource: workbookSource() };
   }
 
-  async function startUpgrade(item, btn) {
+  async function startUpgrade(item, btn, billing) {
     const original = btn ? btn.textContent : '';
     if (btn) {
       btn.disabled = true;
@@ -703,7 +705,7 @@
       const res = await fetch(SOLO_WORKER_URL + '/nest-upgrade-checkout', {
         method: 'POST',
         headers: Object.assign({ 'Content-Type': 'application/json' }, await authHeaders()),
-        body: JSON.stringify({ item })
+        body: JSON.stringify({ item, billing: billing === 'year' ? 'year' : 'month' })
       });
       const out = await res.json().catch(() => ({}));
       if (out.url) {
@@ -778,8 +780,7 @@
 
   /**
    * Solo unlock — shared policy with /solo/ and worker-solo (LilbirdSoloAccess).
-   * solo_course | nest_premium (active rows) | course_users.purchased_at.
-   * Nest Plus alone does not grant.
+   * solo_course | nest_premium | Nest Plus and what includes it (active rows) | course_users.purchased_at.
    */
   function hasSoloCourseAccess() {
     const api = window.LilbirdSoloAccess;
@@ -789,7 +790,7 @@
         purchasedAt: courseProfile?.purchased_at || null,
       });
     }
-    return entitlements.has('solo_course') || entitlements.has('nest_premium') || !!courseProfile?.purchased_at;
+    return entitlements.has('solo_course') || entitlements.has('nest_premium') || hasNestPlus() || !!courseProfile?.purchased_at;
   }
 
   /** Solo Course rail + mobile tab only for entitled owners. Deep-links to /solo/. */
@@ -1929,11 +1930,14 @@
       }
       return `
         <article class="product-card locked" data-product="nest_plus">
-          <span class="lock-pill"><i class="ti ti-lock"></i> $7.99/month</span>
+          <span class="lock-pill"><i class="ti ti-lock"></i> $19/month</span>
           <p class="eyebrow">nest plus</p>
           <h3>lil' bird guide</h3>
-          <p>The next best thing to being in the room with Luke. Life Canvas, Relationship Dynamic, and Roots &amp; Wings come with it. Cancel anytime. Included with coaching or the Intensive.</p>
-          <div class="btn-row"><button type="button" class="btn btn-ember" data-upgrade="nest_plus">Add Nest Plus · $7.99/month →</button></div>
+          <p>The next best thing to being in the room with Luke. Life Canvas, Relationship Dynamic, the Roots &amp; Wings workbook, and the Solo course come with it. Cancel anytime. Included with coaching or the Intensive.</p>
+          <div class="btn-row">
+            <button type="button" class="btn btn-ember" data-upgrade="nest_plus">Add Nest Plus · $19/month →</button>
+            <button type="button" class="btn btn-outline" data-upgrade="nest_plus" data-billing="year">Or $190 a year</button>
+          </div>
         </article>`;
     }
 
@@ -1950,14 +1954,7 @@
           <div class="btn-row"><a class="btn btn-gold" href="${workbookHref('life-change')}">Open workbook →</a></div>
         </article>`;
       }
-      return `
-        <article class="product-card locked" data-product="lcs_workbook">
-          <span class="lock-pill"><i class="ti ti-lock"></i> $27</span>
-          <p class="eyebrow">workbook</p>
-          <h3>Roots &amp; Wings</h3>
-          <p>The full Intensive workbook, on your own. Eight sessions. Yours to keep. It is included with Nest Plus, and you can buy it once for $27.</p>
-          <div class="btn-row"><button type="button" class="btn btn-ember" data-upgrade="lcs_workbook">Get the workbook · $27 →</button></div>
-        </article>`;
+      return '';
     }
 
     if (key === 'free_workbook') {
@@ -2059,8 +2056,8 @@
           <span class="lock-pill"><i class="ti ti-lock"></i> not yet unlocked</span>
           <p class="eyebrow">self-guided course</p>
           <h3>Life Change Sessions: Solo</h3>
-          <p>Eight sessions at your own pace, with an AI coaching guide. Buy it once for $197.</p>
-          <div class="btn-row"><a class="btn btn-ember" href="/solo/">Buy Solo · $197 →</a></div>
+          <p>Eight sessions at your own pace, with an AI coaching guide. Included with Nest Plus.</p>
+          <div class="btn-row"><button type="button" class="btn btn-ember" data-upgrade="nest_plus">Add Nest Plus · $19/month →</button></div>
         </article>`;
     }
 
@@ -2115,7 +2112,7 @@
       btn.addEventListener('click', () => setTab('canvas'));
     });
     productsPane.querySelectorAll('[data-upgrade]').forEach((btn) => {
-      btn.addEventListener('click', () => void startUpgrade(btn.dataset.upgrade, btn));
+      btn.addEventListener('click', () => void startUpgrade(btn.dataset.upgrade, btn, btn.dataset.billing));
     });
     productsPane.querySelectorAll('[data-manage-plus]').forEach((btn) => {
       btn.addEventListener('click', () => void openNestPlusBilling(btn));
@@ -2445,7 +2442,7 @@
       <p class="sidebar-eyebrow">relationship dynamic · nest plus</p>
       <h4>How do you fit with someone close?</h4>
       <p>Use your wiring to understand a partner, friend, family member or colleague. Unlocks with Nest Plus.</p>
-      <button type="button" class="btn btn-ember full" id="btn-sidebar-rd-plus">Unlock with Nest Plus · $7.99/month →</button>`;
+      <button type="button" class="btn btn-ember full" id="btn-sidebar-rd-plus">Unlock with Nest Plus · $19/month →</button>`;
     el.querySelector('#btn-sidebar-rd-plus')?.addEventListener('click', (e) => void startUpgrade('nest_plus', e.currentTarget));
   }
 
@@ -2934,10 +2931,10 @@
     if (!hasNestPlus()) {
       el.classList.remove('ember');
       el.innerHTML = `
-        <p class="sidebar-eyebrow">Nest Plus · $7.99/month</p>
+        <p class="sidebar-eyebrow">Nest Plus · $19/month</p>
         <h4>lil' bird guide</h4>
-        <p>The next best thing to being in the room with Luke. Life Canvas, Relationship Dynamic, and Roots &amp; Wings. Cancel anytime.</p>
-        <button type="button" class="btn btn-ember full" id="btn-sidebar-plus">Add Nest Plus · $7.99/month →</button>`;
+        <p>The next best thing to being in the room with Luke. Life Canvas, Relationship Dynamic, Roots &amp; Wings, and the Solo course. Cancel anytime.</p>
+        <button type="button" class="btn btn-ember full" id="btn-sidebar-plus">Add Nest Plus · $19/month →</button>`;
       el.querySelector('#btn-sidebar-plus')?.addEventListener('click', (e) => void startUpgrade('nest_plus', e.currentTarget));
       return;
     }
@@ -3223,7 +3220,7 @@
     const pane = document.getElementById('pane-canvas');
     if (!pane) return;
     if (!hasNestPlus()) {
-      pane.innerHTML = '<div class="lc-shell"><article class="lc-card"><p class="lc-kicker">Life Canvas</p><h2 class="lc-title">A picture of your life</h2><p class="lc-lead">Five parts of your life on one page — passion and purpose, connections, spaces, resources, and energy. Included with Nest Plus.</p><div class="lc-empty-actions"><button type="button" class="btn btn-ember" data-upgrade="nest_plus">Add Nest Plus · $7.99/month →</button></div></article></div>';
+      pane.innerHTML = '<div class="lc-shell"><article class="lc-card"><p class="lc-kicker">Life Canvas</p><h2 class="lc-title">A picture of your life</h2><p class="lc-lead">Five parts of your life on one page — passion and purpose, connections, spaces, resources, and energy. Included with Nest Plus.</p><div class="lc-empty-actions"><button type="button" class="btn btn-ember" data-upgrade="nest_plus">Add Nest Plus · $19/month →</button></div></article></div>';
       const plusBtn = pane.querySelector('[data-upgrade]');
       plusBtn?.addEventListener('click', (e) => void startUpgrade('nest_plus', e.currentTarget));
       return;
@@ -3554,7 +3551,7 @@
     chatWorkerUrl: CHAT_WORKER_URL,
     getUser() { return currentUser; },
     hasNestPlus() { return hasNestPlus(); },
-    startUpgrade(item, btn) { return startUpgrade(item, btn); },
+    startUpgrade(item, btn, billing) { return startUpgrade(item, btn, billing); },
     careerContext,
     refreshJourneySignals,
   };

@@ -88,6 +88,18 @@ h1 em { font-style: italic; color: var(--gold); }
 
 .lead { color: var(--text-muted); margin-bottom: 1.5rem; }
 
+.ongoing-options { list-style: none; margin: 0; padding: 0; }
+#group, #one-to-one, #single { scroll-margin-top: 5rem; }
+#one-to-one { margin-top: 1rem; }
+.ongoing-options li {
+  padding: 0.75rem 0;
+  border-bottom: 1px solid var(--dark-border);
+  color: var(--text-muted);
+  font-size: 0.95rem;
+}
+.ongoing-options li:first-child { border-top: 1px solid var(--dark-border); }
+.ongoing-options strong { display: block; color: var(--text-main); font-weight: 500; }
+
 .steps-strip {
   display: flex;
   flex-wrap: wrap;
