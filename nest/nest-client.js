@@ -1546,7 +1546,7 @@
         text: hasFirstFlight
           ? 'First Flight booked'
           : 'Book a First Flight session · $149',
-        href: hasFirstFlight ? '' : '/first-flight/book.html?code=IMREADY'
+        href: hasFirstFlight ? '' : '/first-flight/book.html'
       });
       steps.push({
         done: false,
@@ -1804,7 +1804,7 @@
   }
 
   const SOLO_SESSION_TITLES = {
-    0: 'First Flight',
+    0: 'Orientation',
     1: 'Story',
     2: 'Vision & Goals',
     3: 'Identity & Insight',
@@ -1817,14 +1817,14 @@
   function soloSessionLabel(sessionNumber) {
     const n = Number(sessionNumber);
     const title = SOLO_SESSION_TITLES[n] || 'Session';
-    if (n === 0) return 'Session 0 · First Flight';
+    if (n === 0) return 'Session 0 · Orientation';
     const tag = 'Session ' + String(n).padStart(2, '0');
     return tag + ' · ' + title;
   }
 
   function progressSummary() {
     if (!sessionProgress.length) {
-      return { pct: 0, next: 'Session 0 · First Flight', state: 'start', nextNumber: 0 };
+      return { pct: 0, next: 'Session 0 · Orientation', state: 'start', nextNumber: 0 };
     }
     const complete = sessionProgress.filter((s) => s.status === 'complete').length;
     const pct = Math.round((complete / 8) * 100);
@@ -1987,7 +1987,7 @@
           <p class="eyebrow">1-to-1 coaching</p>
           <h3>First Flight session</h3>
           <p>One session with Luke. The First Flight workbook already lives in your free Nest. Bring your Inner Compass read to talk through.</p>
-          <div class="btn-row"><a class="btn btn-ember" href="/first-flight/book.html?code=IMREADY">Book First Flight · $149 →</a></div>
+          <div class="btn-row"><a class="btn btn-ember" href="/first-flight/book.html">Book First Flight · $149 →</a></div>
         </article>`;
     }
 
@@ -2337,7 +2337,7 @@
     setLiveUnlocked(false);
     el.innerHTML = `
       <article class="product-card locked" id="live-stage">
-        <span class="lock-pill"><i class="ti ti-lock"></i> Nest Premium</span>
+        <span class="lock-pill"><i class="ti ti-lock"></i> Group coaching</span>
         <p class="eyebrow">live group coaching</p>
         <h3>Live group coaching</h3>
         <p>Checking the door…</p>
@@ -2392,14 +2392,12 @@
     }
     el.innerHTML = `
       <article class="product-card locked" id="live-stage">
-        <span class="lock-pill"><i class="ti ti-lock"></i> Nest Premium</span>
-        <p class="eyebrow">live group coaching <span class="soon-tag">Coming soon</span></p>
+        <span class="lock-pill"><i class="ti ti-lock"></i> Group coaching</span>
+        <p class="eyebrow">live group coaching</p>
         <h3>Live group coaching</h3>
-        <p>${session ? escapeHtml(clocks) + '. ' : ''}A session with Luke and other people in the Nest. $47 a month when booking opens. Intensive clients are included for the first year.</p>
-        <button type="button" class="btn btn-outline" id="btn-premium-waitlist">Tell me when it opens</button>
-        <p id="waitlist-status" class="younger-you-status" role="status"></p>
+        <p>${session ? escapeHtml(clocks) + '. ' : ''}Two calls a month with Luke and a small group, plus Nest Plus. $199 a month, month to month.</p>
+        <a class="btn btn-outline" href="/coaching/book.html#group">See group coaching →</a>
       </article>`;
-    el.querySelector('#btn-premium-waitlist')?.addEventListener('click', () => void joinWaitlist());
   }
 
   async function joinLive() {
@@ -2904,7 +2902,7 @@
         <h4>Solo complete</h4>
         <p>Your plan and takeaways live on the Solo dashboard. Book a session with Luke anytime below.</p>
         <a class="btn btn-outline full" href="/solo/?view=plan">Open your plan →</a>
-        <a class="btn btn-ember full" href="/first-flight/book.html?code=IMREADY">Book First Flight · $149</a>
+        <a class="btn btn-ember full" href="/first-flight/book.html">Book First Flight · $149</a>
         <a class="btn btn-outline full" href="${coachingHref}">Book coaching · $349</a>`;
         return;
       }
@@ -2914,7 +2912,7 @@
         <h4>Start Solo</h4>
         <p>Begin with ${escapeHtml(p.next)}. Prefer a live session? Book from your Nest.</p>
         <a class="btn btn-outline full" href="/solo/">Start Session 0 →</a>
-        <a class="btn btn-ember full" href="/first-flight/book.html?code=IMREADY">Book First Flight · $149</a>
+        <a class="btn btn-ember full" href="/first-flight/book.html">Book First Flight · $149</a>
         <a class="btn btn-outline full" href="${coachingHref}">Book coaching · $349</a>`;
         return;
       }
@@ -2923,7 +2921,7 @@
         <h4>Continue Solo Course</h4>
         <p>Next: ${escapeHtml(p.next)}. Prefer a live session? Book from your Nest.</p>
         <a class="btn btn-outline full" href="/solo/">Continue Solo Course →</a>
-        <a class="btn btn-ember full" href="/first-flight/book.html?code=IMREADY">Book First Flight · $149</a>
+        <a class="btn btn-ember full" href="/first-flight/book.html">Book First Flight · $149</a>
         <a class="btn btn-outline full" href="${coachingHref}">Book coaching · $349</a>`;
       return;
     }
@@ -2944,7 +2942,7 @@
       <p class="sidebar-eyebrow">one to one</p>
       <h4>When you want Luke, just you</h4>
       <p>First Flight is one session. Coaching is there when something specific needs the hour. The Intensive is the full eight.</p>
-      <a class="btn btn-outline full" href="/first-flight/book.html?code=IMREADY">First Flight · $149 →</a>
+      <a class="btn btn-outline full" href="/first-flight/book.html">First Flight · $149 →</a>
       <a class="btn btn-outline full" href="${coachingHref}">Coaching · $349 →</a>
       <a class="btn btn-outline full" href="/intensive/enrol.html?from=nest">Life Change Intensive →</a>`;
   }

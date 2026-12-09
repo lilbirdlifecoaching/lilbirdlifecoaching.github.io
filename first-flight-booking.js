@@ -6,9 +6,9 @@
   'use strict';
 
   var BOOK_URL = '/first-flight/book.html';
-  var LIST_USD = 299;
+  var LIST_USD = 149;
   var SALE_USD = 149;
-  var COUPON_CODE = 'IMREADY';
+  var COUPON_CODE = '';
   var FF_PATH = '/lilbirdlifecoaching/first-flight-session';
   var CALENDLY_URL = 'https://calendly.com' + FF_PATH;
 
@@ -38,7 +38,7 @@
     global.location.href = bookHref(opts);
   }
 
-  /** Back-compat: modal used to show IMREADY; now go straight to pay page with code. */
+  /** Back-compat: the old discount modal is retired; go straight to the pay page. */
   function openModal(opts) {
     goToBook({ code: (opts && opts.code) || COUPON_CODE });
   }

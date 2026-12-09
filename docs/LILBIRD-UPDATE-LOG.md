@@ -20,6 +20,14 @@ If a change touches pricing, booking, worker logic, or public copy, log it here.
 
 ---
 
+## 2026-12-09 (Cursor) · sweep for old offers across site, workers, emails and Stripe
+
+- `deployed` **lilbird-chat** (version `8876c5eb`, from `~/Projects/lilbird-chat-deploy/worker.js`, which is the live source; the iCloud `lilbird-chat-cloudflare-worker.js` is older). The bot now knows First Flight $149 (no codes), group $199, one-to-one $499, single session $349, Intensive group $2,499 / one-to-one $4,999, and Nest Plus $19 with Solo and the workbook. Live test answered correctly. Backup: `/tmp/lilbird-chat-worker.before-20261208.js`.
+- `deployed` **lilbird-assessment `v8.10.0-new-menu`**. Inner Compass results email: the "discount codes" box (IMREADY, SOLO50) is removed. Story sequence day 10, 13, 20 and 24, the First Flight and coaching follow-ups, the quiz and Glow Map follow-ups, the next-steps cards and the AI prompt now use $149, group and one-to-one coaching, and Solo with Nest Plus at $19. No codes remain. Backup in `/tmp/lb-backup-20261209/`.
+- `deployed` **worker-solo `v1.44-orientation`**. The Nest Plus purchase email no longer says $7.99 and mentions Solo. The Live room (`desk-merge.js`) admits `coaching_member` and its message no longer mentions Nest Premium. Solo Session 0 is named "Orientation" in emails.
+- **Stripe:** deactivated TESTNEST, TESTSOLO, TESTCOACH, TESTFLIGHT, TESTINTENSIVE, TESTIC and TESTWORKBOOK. TESTFREE stays on for Luke (25 uses). Nest Plus product description updated to $19/$190 with Solo and the workbook. Still active and 100% off with no usage limit: **FFTEST** (First Flight) and **LUKETESTFOREVER** (anything), waiting on Luke.
+- **Site:** `?code=IMREADY` removed from every First Flight link. `first-flight-booking.js` adds no code. SOLO50 is gone from the Glow Map and Inner Compass. The Nest Live card points to group coaching. Solo Session 0 is "Orientation" in `solo/index.html` and `nest-client.js?v=86` (the Session 0 video still says First Flight).
+
 ## 2026-12-08 (Cursor) · Stripe: coaching plans, Nest Plus $19, Solo and workbook folded in
 
 - `deployed` worker-solo **`v1.42-coaching-plans`** (version `467d7172-be73-4bd5-a1ad-e638b9a5b114`, confirmed by `/ping`). Backup of the previous source: `solo/worker-solo.v1.41-free-read.backup.js` in iCloud. To roll back: `wrangler rollback` from that folder.

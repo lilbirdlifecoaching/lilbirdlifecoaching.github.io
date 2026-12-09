@@ -1085,7 +1085,7 @@
         <h2 id="solo-arc-heading">The arc</h2>
         <p>One session at a time. Unlock the next when you're ready.</p>
         <ol class="solo-arc-list">
-          <li><span class="solo-arc-num">✦</span><div><div class="solo-arc-title">First Flight</div><div class="solo-arc-teaser">Name where you are. Glimpse where you could be.</div></div></li>
+          <li><span class="solo-arc-num">✦</span><div><div class="solo-arc-title">Orientation</div><div class="solo-arc-teaser">Name where you are. Glimpse where you could be.</div></div></li>
           <li><span class="solo-arc-num">01</span><div><div class="solo-arc-title">Story</div><div class="solo-arc-teaser">Before you take flight, know where you've been.</div></div></li>
           <li><span class="solo-arc-num">02</span><div><div class="solo-arc-title">Vision &amp; Goals</div><div class="solo-arc-teaser">Clarify where you're going by discovering what matters most.</div></div></li>
           <li><span class="solo-arc-num">03</span><div><div class="solo-arc-title">Identity &amp; Insight</div><div class="solo-arc-teaser">Know who you are so you can rise with clarity.</div></div></li>
@@ -1364,7 +1364,7 @@
     }
 
     const SESSIONS = [
-      { number: 0, tag: 'Orientation', title: 'First Flight', desc: 'Name where you are. Glimpse where you could be. Take one real step.', teaser: 'Name where you are. Glimpse where you could be.', color: '#F5C842', emoji: '🪶', dim: 'rgba(245,200,66,0.12)', border: 'rgba(245,200,66,0.22)', minExchanges: 4, videoLen: '3 min', duration: '20–30 min', tools: [], videoKey: 'session-0.mp4', completeTitle: "That's a good start.", completeDesc: "You've named where you are and glimpsed where you could go. Session 1 is waiting, and it goes deeper. Start it when you're ready." },
+      { number: 0, tag: 'Start here', title: 'Orientation', desc: 'Name where you are. Glimpse where you could be. Take one real step.', teaser: 'Name where you are. Glimpse where you could be.', color: '#F5C842', emoji: '🪶', dim: 'rgba(245,200,66,0.12)', border: 'rgba(245,200,66,0.22)', minExchanges: 4, videoLen: '3 min', duration: '20–30 min', tools: [], videoKey: 'session-0.mp4', completeTitle: "That's a good start.", completeDesc: "You've named where you are and glimpsed where you could go. Session 1 is waiting, and it goes deeper. Start it when you're ready." },
       { number: 1, tag: 'Session 01', title: 'Story', desc: "We don't start with goals. We start with the ground beneath them: your history, your people, the seasons that made you.", teaser: "Before you take flight, know where you've been.", color: '#7a9e7e', emoji: '🌿', dim: 'rgba(122,158,126,0.12)', border: 'rgba(122,158,126,0.25)', minExchanges: 5, videoLen: '4 min', duration: '40–60 min', videoKey: 'session-1.mp4', completeTitle: "You've done something tender here.", completeDesc: "The story you tell yourself about your life just got a little clearer. Before you move on, try one of the tools to anchor what came up.", tools: [ { name: 'Younger You', file: 'tools/tool-childhood-photo.html', tag: 'Nest' }, { name: 'Peak & Plunge Timeline', file: 'tools/tool-peak-plunge.html', tag: 'Interactive' }, { name: 'Nurture & Prune Matrix', file: 'tools/tool-nurture-prune.html', tag: 'Interactive' }, { name: 'Deep Roots Reflection', file: 'tools/tool-deep-roots.html', tag: 'Journaling' }, { name: 'Roots & Feathers Practice', file: 'tools/tool-roots-feathers.html', tag: 'Reflection' } ] },
       { number: 2, tag: 'Session 02', title: 'Vision & Goals', desc: "Clarity changes everything. This session helps you find the why underneath the goal, and the goal underneath the should.", teaser: "Clarify where you're going by discovering what matters most.", color: '#7eb8c9', emoji: '🌅', dim: 'rgba(126,184,201,0.12)', border: 'rgba(126,184,201,0.25)', minExchanges: 5, videoLen: '4 min', duration: '40–60 min', videoKey: 'session-2.mp4', completeTitle: "Something just got clearer.", completeDesc: "A vision that's yours is worth ten goals that belong to someone else. Use the tools below to map what you found.", tools: [ { name: 'Glow Map', file: 'tools/tool-glow-map.html', tag: 'Interactive' }, { name: 'Soar & Steady', file: 'tools/tool-soar-steady.html', tag: 'Interactive' }, { name: 'Adventure Map', file: 'tools/tool-adventure-map.html', tag: 'Visual' } ] },
       { number: 3, tag: 'Session 03', title: 'Identity & Insight', desc: "Know who you are so you can rise with clarity. This session goes to the places most people avoid: the tangles, the shadows, the question underneath the question.", teaser: "Know who you are so you can rise with clarity.", color: '#a89060', emoji: '🌳', dim: 'rgba(168,144,96,0.12)', border: 'rgba(168,144,96,0.25)', minExchanges: 5, videoLen: '5 min', duration: '50–70 min', videoKey: 'session-3.mp4', completeTitle: "That took courage.", completeDesc: "Most people never look this closely at what drives them. You just did. Use the tools to map what surfaced.", tools: [ { name: 'Identity Profile', file: 'tools/tool-deep-profile.html', tag: 'Profile' }, { name: 'Shadows & Sparks', file: 'tools/tool-shadows-sparks.html', tag: 'Interactive' }, { name: 'Tangle Within', file: 'tools/tool-tangle-within.html', tag: 'Reflection' } ] },
@@ -1948,7 +1948,7 @@
 
     function sessionLabel(session) {
       if (!session) return '';
-      if (session.number === 0) return 'Session 0 · First Flight';
+      if (session.number === 0) return 'Session 0 · Orientation';
       return session.tag + ' · ' + session.title;
     }
 
@@ -2064,7 +2064,7 @@
       var courseFocus = hasSoloAccess() ? getSoloFocus() : { kind: 'none' };
       var bookState = !hasSoloAccess() ? 'access' : isCourseComplete() ? 'complete' : courseFocus.kind;
       document.getElementById('view-dashboard').setAttribute('data-course-state', bookState);
-      document.getElementById('home-book-title').textContent = bookState === 'complete' ? 'Your full flight.' : bookState === 'start' ? 'Your first flight.' : bookState === 'waiting' ? 'Room to reflect.' : 'Your next chapter.';
+      document.getElementById('home-book-title').textContent = bookState === 'complete' ? 'Your full flight.' : bookState === 'start' ? 'Your first step.' : bookState === 'waiting' ? 'Room to reflect.' : 'Your next chapter.';
       renderBookCourseNavigation('dash-book-session-list', 'dash-book-progress', courseFocus.session ? courseFocus.session.number : null);
       const name = userProfile?.full_name?.split(' ')[0] || '';
       const hour = new Date().getHours();

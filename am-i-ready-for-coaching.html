@@ -477,20 +477,20 @@
 <script>
 
 // ── CONFIG ────────────────────────────────────────────────────────────────────
-// Stripe First Flight price: coupon FIRST_FLIGHT_COUPON_CODE (-$150 → $149 list FIRST_FLIGHT_LIST_USD)
+// First Flight is $149. There is no discount code.
 // Price id lives on worker env STRIPE_FIRST_FLIGHT_PRICE_ID.
 const SHEET_WEBHOOK_URL = 'https://script.google.com/macros/s/AKfycbwaLXyQoERqfQ0Dlj0lGCN0TTy-m9aS2GiUmm5l5mOtTbysX5A2gJ5HZPEb9z9mEAvnQg/exec';
 const ASSESSMENT_WORKER_URL = 'https://lilbird-assessment.cwwq46sn7m.workers.dev';
 const BEEHIIV_PUB_ID = 'pub_53a4cafc-9b30-41d5-bd5e-4dc0026b4308';
 
 const FREE_CALL_URL   = 'https://cal.com/luke-haythorpe/30min';
-const PAID_CALL_URL   = '/first-flight/book.html?code=IMREADY';
+const PAID_CALL_URL   = '/first-flight/book.html';
 const SOLO_COURSE_URL = 'https://lilbird.life/solo/';
-/** Stripe base price for First Flight; IMREADY brings it to the public $149. */
-const FIRST_FLIGHT_LIST_USD = 299;
-/** Quiz-completion checkout price with IMREADY (−$150). */
+/** Former First Flight list price; no longer shown. */
+const FIRST_FLIGHT_LIST_USD = 149;
+/** First Flight price. */
 const FIRST_FLIGHT_QUIZ_PRICE_USD = 149;
-const FIRST_FLIGHT_COUPON_CODE = 'IMREADY';
+const FIRST_FLIGHT_COUPON_CODE = '';
 
 // ── QUESTIONS ─────────────────────────────────────────────────────────────────
 const QUESTIONS = [
