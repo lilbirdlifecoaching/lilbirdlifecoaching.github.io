@@ -2074,9 +2074,8 @@ footer, .site-footer {
 }
 
 /* Landscape shot + tiers beside it.
-   Shot owns the row height via aspect-ratio.
-   Tiers lock to that height (height:0; min-height:100%) so cards
-   line up top-to-bottom with the picture — never stretch the shot. */
+   The shot keeps its aspect ratio. The cards are at least as tall
+   as the picture, and grow if the copy needs more room. */
 .nest-showcase-split {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(240px, 320px);
@@ -2151,8 +2150,6 @@ html:not([data-theme]) .nest-shot-day { display: block; }
   flex-direction: column;
   gap: 0.55rem;
   width: 100%;
-  /* Match the shot’s row height without growing the grid row */
-  height: 0;
   min-height: 100%;
   align-self: stretch;
   min-width: 0;
@@ -2162,8 +2159,8 @@ html:not([data-theme]) .nest-shot-day { display: block; }
   flex-direction: column;
   justify-content: center;
   gap: 0.35rem;
-  flex: 1 1 0;
-  min-height: 0;
+  flex: 1 1 auto;
+  min-height: min-content;
   padding: 0.85rem 1.05rem;
   border-radius: 14px;
   border: 1px solid rgba(176, 146, 100, 0.42);

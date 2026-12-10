@@ -22,6 +22,7 @@ If a change touches pricing, booking, worker logic, or public copy, log it here.
 
 ## 2026-12-09 (Cursor) · scripts pack, articles, share card, Younger You retired
 
+- `deployed` Homepage Nest Plus card. The two tier cards were locked to the preview image height, so Nest Plus clipped its last line when the picture got shorter. Cards now grow with their copy. Nest Plus lines shortened by about a fifth: "My Guide, shaped by Luke's coaching", "Life Canvas, how life is going", "Relationship Dynamic and Roots & Wings", "Solo, all eight sessions". `lilbird-home.css?v=20261209nest`.
 - `shipped` Four journal articles for the Bark themes that had none: stress, habits, relationships, faith. Linked from the homepage "Or maybe yours looks more like…" list, articles index, sitemap, llms.txt.
 - `shipped` `docs/VIDEO-SCRIPTS.md`: one index of every video left to film, with founder script, Nest welcome + walkthrough script, and a graphic brief for the Nest welcome still. Group script already in `docs/group-coaching-onboarding.md`. Solo scripts stay in iCloud `SESSION-VIDEO-SCRIPTS.md` (Session 0 renamed Orientation; longer videos are fine).
 - `shipped` Inner Compass "Save as image" share card (1200×630) on the results page. Headline and types only; private detail stays off the image.
