@@ -518,7 +518,7 @@
       </p>
 
       <div class="pricing-mini reveal reveal-delay-2">
-        <p><strong>Discovery</strong>: free · <strong>First Flight</strong>: $149 · <strong>Group coaching</strong>: $199/month · <strong>One-to-one coaching</strong>: $499/month · <strong>Single session</strong>: $349 · <strong>Group Intensive</strong>: $2,499 · <strong>One-to-one Intensive</strong>: $4,999 or 3×$1,799</p>
+        <p><strong>Discovery</strong>: free · <strong>First Flight</strong>: $149 · <strong>Group coaching</strong>: $199/month · <strong>One-to-one coaching</strong>: $499/month · <strong>Single session</strong>: $349 · <strong>Life Change Intensive</strong>: $4,999 or 3×$1,799 · <strong>Life Change Retreat</strong>: $2,499</p>
       </div>
 
       <!-- Session type selector -->
@@ -545,8 +545,13 @@
         </div>
         <div class="session-option" id="intensive" onclick="switchSession(this)">
           <p class="opt-name">Life Change Intensive</p>
-          <p class="opt-tag">Group weekend $2,499 · or one-to-one $4,999</p>
-          <p class="opt-desc">The full Life Change arc as an experience: an in-person weekend with a small group, or eight sessions with Luke alone.</p>
+          <p class="opt-tag">$4,999 or 3×$1,799 · eight sessions</p>
+          <p class="opt-desc">Eight live sessions with Luke, online or in person in the Bay Area, session by session over weeks.</p>
+        </div>
+        <div class="session-option" id="retreat" data-href="/retreat/#apply" onclick="switchSession(this)">
+          <p class="opt-name">Life Change Retreat</p>
+          <p class="opt-tag">$2,499 · 3 nights · by application</p>
+          <p class="opt-desc">In person, Friday evening to Monday noon, up to 15 people. Lodging, meals and sessions included. You arrange travel.</p>
         </div>
       </div>
 
@@ -583,8 +588,8 @@
       </div>
       <div id="booking-panel-intensive" class="intensive-enrol-panel booking-panel-hidden">
         <p class="section-label" style="margin-bottom:1rem;">one-to-one intensive · $4,999 or 3×$1,799</p>
-        <h2>Prefer to go through it <em>solo with Luke?</em></h2>
-        <p>The main Intensive is the in-person <strong>group</strong> experience ($2,499). This enrolment is the one-to-one path: eight live sessions for <strong>$4,999</strong> (or 3×$1,799). <a href="/intensive/immersion/#enquire" style="color:var(--gold);">Enquire about group dates →</a> · <a href="/intensive/" style="color:var(--gold);">Overview →</a></p>
+        <h2>Eight sessions, <em>with Luke.</em></h2>
+        <p>The Life Change Intensive is eight live sessions for <strong>$4,999</strong> (or 3×$1,799), online or in person in the Bay Area. <a href="/retreat/#apply" style="color:var(--gold);">Apply for the Life Change Retreat →</a> · <a href="/intensive/" style="color:var(--gold);">Overview →</a></p>
         <ol class="intensive-steps">
           <li>» 1. Read &amp; sign the agreement</li>
           <li>» 2. Pay $4,999 or start the 3×$1,799 plan (Stripe)</li>
@@ -592,7 +597,7 @@
         </ol>
         <div class="intensive-cta-wrap">
           <a class="intensive-cta" href="/intensive/enrol.html">» Start one-to-one enrolment</a>
-          <a class="intensive-cta" href="/intensive/immersion/#enquire" style="background:transparent;border:1px solid rgba(245,200,66,0.35);color:var(--gold);margin-top:0.65rem;">» Group Intensive enquiry</a>
+          <a class="intensive-cta" href="/retreat/#apply" style="background:transparent;border:1px solid rgba(245,200,66,0.35);color:var(--gold);margin-top:0.65rem;">» Apply for the Retreat</a>
         </div>
       </div>
       <div id="booking-panel-coaching" class="coaching-pay-panel booking-panel-hidden">
@@ -868,6 +873,9 @@
       const key = (params.get('session') || hash || '').toLowerCase();
       if (key === 'intensive') {
         return document.getElementById('intensive');
+      }
+      if (key === 'retreat') {
+        return document.getElementById('retreat');
       }
       if (key === 'first-flight' || key === 'firstflight' || key === 'ff') {
         return document.getElementById('first-flight');

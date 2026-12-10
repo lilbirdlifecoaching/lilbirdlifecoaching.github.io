@@ -20,6 +20,14 @@ If a change touches pricing, booking, worker logic, or public copy, log it here.
 
 ---
 
+## 2026-12-10 (Cursor) · Intensive is one-to-one, Life Change Retreat is the group
+
+- `decision (explicit, Luke)` Life Change Intensive means one-to-one only: eight live sessions, online or in the Bay Area, $4,999 or 3 × $1,799. Enrol flow unchanged. Life Change Retreat replaces Group Intensive and Immersion: 3 nights, Friday evening to Monday noon, up to 15, $2,499 including lodging, meals and sessions, guests arrange travel, places by application. No dates. First location still to be confirmed among Monterey/Pacific Grove, Yosemite area, Joshua Tree. Group coaching ($199 a month) is unchanged.
+- `built in repo` `/intensive/` is the one-to-one page. Group size, two-day timing, lodging, and date enquiries are gone. Download link: `intensive/life-change-intensive-one-pager.pdf`. "Prefer a group?" points to `/retreat/`.
+- `built in repo` New `/retreat/` with the one-pager `retreat/life-change-retreat-one-pager.pdf` and an application form posting to worker-solo `POST /retreat-application`. `/intensive/immersion/` redirects to `/retreat/` (`#enquire` to `#apply`). Sitemap, homepage Ways in, book, format, and llms.txt use the new names.
+- `needs deploy` **worker-solo.** Add `POST /retreat-application` as an alias of `POST /immersion-enquiry`, keep the old route, include every application field in Luke's email, and bump the version. The iCloud `solo/worker-solo.js` could not be opened this session (resource deadlock), so this route is not in the worker yet. The live page will not deliver applications until that deploy.
+- `needs deploy` **lilbird-chat**, from `~/Projects/lilbird-chat-deploy/worker.js` (comment `v2.3-retreat`). Intensive is one-to-one. Life Change Retreat is the in-person group at `/retreat/`. Not deployed.
+
 ## 2026-12-10 (Cursor)
 
 - `deployed` Relationship Dynamic share on `/relationship-dynamic.html` (the page the Nest opens). Email or text sends the whole read: title, summary, what each person brings, the watch-out, and the invitation. It ends with a link for them to take their own Inner Compass. No picture. The Nest link and anything typed about the other person stay off the message.

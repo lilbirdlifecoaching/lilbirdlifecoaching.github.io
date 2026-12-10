@@ -209,7 +209,7 @@
     var captions = [
       'Group coaching',
       'One-to-one coaching',
-      'Life Change Intensive'
+      'Intensive and Retreat'
     ];
     var activeIdx = '0';
     var observer = null;

@@ -1,0 +1,167 @@
+/* Life Change Retreat — form and a few sections on the Intensive landing styles */
+
+.retreat-pillars {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0.85rem;
+}
+
+.retreat-pillar {
+  background: var(--card);
+  border: 1.5px solid var(--line);
+  border-radius: 18px;
+  padding: 1.15rem 1rem;
+}
+
+.retreat-pillar strong {
+  display: block;
+  font-family: "Playfair Display", serif;
+  font-weight: 500;
+  font-size: 1.2rem;
+  margin-bottom: 0.35rem;
+}
+
+.retreat-pillar p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+
+.retreat-words {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+}
+
+.retreat-word-col {
+  background: var(--card);
+  border: 1.5px solid var(--line);
+  border-radius: 18px;
+  padding: 1.25rem 1.2rem;
+}
+
+.retreat-word-col p {
+  margin: 0.35rem 0 0;
+  font-size: 1.05rem;
+  line-height: 1.55;
+}
+
+.retreat-static {
+  cursor: default;
+}
+
+.retreat-form {
+  display: grid;
+  gap: 0.95rem;
+  max-width: 40rem;
+}
+
+.retreat-form fieldset {
+  border: 0;
+  margin: 0;
+  padding: 0;
+}
+
+.retreat-form legend {
+  margin-bottom: 0.35rem;
+}
+
+.retreat-form label,
+.retreat-field {
+  display: grid;
+  gap: 0.4rem;
+  font-size: 0.98rem;
+  color: var(--ink);
+}
+
+.retreat-form .optional {
+  font-family: "DM Mono", monospace;
+  font-size: 0.68rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.retreat-form input[type="text"],
+.retreat-form input[type="email"],
+.retreat-form input[type="tel"],
+.retreat-form select,
+.retreat-form textarea {
+  width: 100%;
+  background: var(--card);
+  border: 1.5px solid var(--line);
+  border-radius: 12px;
+  padding: 0.8rem 0.9rem;
+  color: var(--ink);
+  font-family: "DM Sans", system-ui, sans-serif;
+  font-size: 1rem;
+}
+
+.retreat-form textarea {
+  resize: vertical;
+  min-height: 7rem;
+}
+
+.retreat-form input:focus,
+.retreat-form select:focus,
+.retreat-form textarea:focus {
+  outline: 3px solid var(--gold);
+  outline-offset: 2px;
+}
+
+.retreat-checks {
+  display: grid;
+  gap: 0.45rem;
+}
+
+.retreat-checks label {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.6rem;
+  font-size: 0.98rem;
+}
+
+.retreat-checks input {
+  margin-top: 0.25rem;
+}
+
+.retreat-consent {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.65rem;
+}
+
+.retreat-note {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+
+.retreat-thanks {
+  background: var(--card);
+  border: 1.5px solid var(--line);
+  border-radius: 18px;
+  padding: 1.5rem 1.25rem;
+  max-width: 40rem;
+}
+
+.retreat-thanks h3 {
+  font-family: "Playfair Display", serif;
+  font-weight: 500;
+  font-size: 1.6rem;
+  margin-bottom: 0.4rem;
+}
+
+@media (max-width: 800px) {
+  .retreat-pillars,
+  .retreat-words {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (max-width: 560px) {
+  .retreat-pillars,
+  .retreat-words {
+    grid-template-columns: 1fr;
+  }
+}

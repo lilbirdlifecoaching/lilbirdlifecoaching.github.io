@@ -2,8 +2,12 @@
 
 **Repo path:** `docs/CLAUDE-HANDOFF.md` (with `docs/LILBIRD-MASTER.md` and `docs/LILBIRD-UPDATE-LOG.md`). Cloud agents and scheduled checks read the GitHub repo, not iCloud. When the iCloud originals change, copy those three files into `docs/` again before relying on them here.
 
-**Last updated:** 2026-12-03 (Intensive pre-launch copy live)  
-**Purpose:** Lock Claude to the latest repo truth, deploy rules, product decisions, and what was just shipped. Treat this file as authoritative over older chat memory. Newer notes below override older "discovery call" and "48 hours" wording.
+**Last updated:** 2026-12-10 (Intensive is one-to-one; Life Change Retreat is the in-person group)  
+**Purpose:** Lock Claude to the latest repo truth, deploy rules, product decisions, and what was just shipped. Treat this file as authoritative over older chat memory. Newer notes below override older "discovery call", "48 hours", and "Group Intensive" wording.
+
+## Just shipped (10 Dec 2026)
+
+Life Change Intensive is one-to-one only ($4,999 or 3 × $1,799, eight sessions). The in-person group is now the Life Change Retreat: 3 nights, Friday evening to Monday noon, up to 15, $2,499, by application at `/retreat/`. `/intensive/immersion/` redirects there. Full note: the 2026-12-10 entry in `docs/LILBIRD-UPDATE-LOG.md`. Do not say Group Intensive, Immersion, 6–8, or Friday evening to Sunday noon.
 
 ## Just shipped (3 Dec 2026)
 
@@ -64,7 +68,7 @@ These came from a 10-panel critique + Luke’s explicit choices. Claude should t
 | **Primary CTA (cold traffic)** | **Free discovery call** (`cal.com/luke-haythorpe/30min`) — not First Flight, not pathfinder |
 | **First Flight booking** | **Stripe on `/first-flight/book.html`**, then **Cal.com** `luke-haythorpe/first-flight-intro-session` (no Cal payment). Price id `price_1TsqwuGAu36WZ7DdhQCViEPa`. Promo **IMREADY** → $149. Do not restore Calendly payment for First Flight. |
 | **Faith / ministry** | **Texture, not feature** on homepage — listening skill without ministry branding; fuller story on `about-luke.html` |
-| **Intensive** | **Group Intensive** is the main offer: in person, Friday evening to Sunday noon (say "two days", not "48 hours"), 6–8 people, $2,499, enquire via `/intensive/immersion/`. One-to-one eight-session Intensive ($4,999 / 3×$1,799) is the sideline via `/intensive/enrol.html`. Public wording is "chemistry call". Keep Luke’s line “a life you never want to leave.” |
+| **Intensive** | **Life Change Intensive** is one-to-one only: eight live sessions, online or Bay Area, $4,999 or 3×$1,799, enrol at `/intensive/enrol.html`. **Life Change Retreat** is the in-person group: 3 nights, Friday evening to Monday noon, up to 15, $2,499, by application at `/retreat/`. Public wording is "chemistry call". Keep Luke’s line “a life you never want to leave.” |
 | **Inner Compass paywall** | **No Stripe by default** — single **email gate** → free full read + saved link (`v7.0.9+`). `?paywall=1` restores PWYW + Stripe for tests only |
 | **ICP** | Stated 25–35 in transition; testimonials reordered to match; VPs/Forbes kept as secondary proof |
 | **Jargon on marketing** | Keep **Inner Compass** + **First Flight**; demote Glow Map, Life Canvas, etc. to session/format copy or in-product only |

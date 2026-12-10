@@ -43,6 +43,11 @@ Purpose:
 - public-facing brand site
 - story, offers, booking, chat, lead-gen tools
 
+Public offers (Luke, 2026-12-10):
+- Life Change Intensive means one-to-one only: eight live sessions with Luke, online or in the Bay Area, $4,999 or 3 × $1,799. Enrol stays at `/intensive/enrol.html`.
+- Life Change Retreat is the in-person group: 3 nights, Friday evening to Monday noon, up to 15 people, $2,499 including lodging, meals and sessions. Guests arrange travel. Places by application at `/retreat/`. No dates yet. First location is Monterey/Pacific Grove, the Yosemite area, or Joshua Tree, confirmed before anyone books travel.
+- Group coaching stays $199 a month and runs all year. It is not the Retreat.
+
 Key files:
 - `index.html`
 - `about-luke.html`
