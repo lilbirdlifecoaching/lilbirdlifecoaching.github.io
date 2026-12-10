@@ -20,6 +20,10 @@ If a change touches pricing, booking, worker logic, or public copy, log it here.
 
 ---
 
+## 2026-12-10 (Cursor)
+
+- `deployed` Relationship Dynamic share on `/relationship-dynamic.html` (the page the Nest opens). Email or text sends the whole read: title, summary, what each person brings, the watch-out, and the invitation. It ends with a link for them to take their own Inner Compass. No picture. The Nest link and anything typed about the other person stay off the message.
+
 ## 2026-12-09 (Cursor) · scripts pack, articles, share card, Younger You retired
 
 - `deployed` Homepage Nest Plus card. The two tier cards were locked to the preview image height, so Nest Plus clipped its last line when the picture got shorter. Cards now grow with their copy. Nest Plus lines shortened by about a fifth: "My Guide, shaped by Luke's coaching", "Life Canvas, how life is going", "Relationship Dynamic and Roots & Wings", "Solo, all eight sessions". `lilbird-home.css?v=20261209nest`.

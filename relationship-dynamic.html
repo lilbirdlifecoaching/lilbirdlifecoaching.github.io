@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- lil' bird Relationship Dynamic — embeddable standalone (uses /partner-dynamic on lilbird-assessment worker) · v1.1-day-night-theme-20260812 -->
+<!-- lil' bird Relationship Dynamic — embeddable standalone (uses /partner-dynamic on lilbird-assessment worker) · v1.3-share-text-20261210 -->
 <html lang="en">
 <head>
 <meta charset="UTF-8">
@@ -314,6 +314,23 @@
     margin-top: 0.5rem;
     padding-top: 0.75rem;
     border-top: 1px solid rgba(245,200,66,0.1);
+  }
+  .rd-share {
+    margin-top: 1.15rem;
+    padding-top: 1rem;
+    border-top: 1px solid rgba(245,200,66,0.12);
+  }
+  .rd-share-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+  .rd-share-actions .btn-primary { text-decoration: none; }
+  .rd-share-hint {
+    margin: 0.7rem 0 0;
+    font-size: 0.78rem;
+    line-height: 1.5;
+    color: var(--text-muted);
   }
   .error-msg {
     color: var(--ember);
@@ -679,7 +696,71 @@
     }
   }
 
+  let lastDynamic = null;
+
+  function relationshipPhrase(val) {
+    const map = {
+      partner: 'With a romantic partner',
+      friend: 'With a close friend',
+      colleague: 'With a colleague',
+      family: 'With a family member',
+      manager: 'With a manager'
+    };
+    return map[val] || 'With someone close';
+  }
+
+  function noteForThem(dynamic) {
+    const rel = relationshipPhrase(document.getElementById('partner-relationship').value).replace(/^With /, 'with ');
+    return [
+      "A relational read from lil' bird",
+      "I'm sharing this " + rel + ". It's the whole read, from my side.",
+      String(dynamic.pairingTitle || 'Our dynamic').trim(),
+      String(dynamic.dynamicSummary || '').trim(),
+      dynamic.theyBringToYou ? ('What I see you bringing me\n' + String(dynamic.theyBringToYou).trim()) : '',
+      dynamic.youBringToThem ? ('What I bring you\n' + String(dynamic.youBringToThem).trim()) : '',
+      dynamic.watchOutFor ? ('Worth watching together\n' + String(dynamic.watchOutFor).trim()) : '',
+      dynamic.growthInvitation ? ('An invitation\n' + String(dynamic.growthInvitation).trim()) : '',
+      dynamic.promptToShare ? String(dynamic.promptToShare).trim() : '',
+      "If you want a read of your own wiring, it's free and takes about 15 minutes.\nhttps://lilbird.life/inner-compass/"
+    ].filter(function (part) { return part && String(part).trim(); }).join('\n\n');
+  }
+
+  function messageHref(kind, dynamic) {
+    const note = noteForThem(dynamic);
+    const title = String(dynamic.pairingTitle || 'A relational read').trim();
+    if (kind === 'email') {
+      return 'mailto:?subject=' + encodeURIComponent(title + " · lil' bird") + '&body=' + encodeURIComponent(note);
+    }
+    const ios = /iPad|iPhone|iPod/.test(navigator.userAgent);
+    return (ios ? 'sms:&body=' : 'sms:?body=') + encodeURIComponent(note);
+  }
+
+  function flashShareButton(btn, okLabel) {
+    if (!btn) return;
+    const original = btn.getAttribute('data-label') || btn.textContent;
+    btn.textContent = okLabel;
+    setTimeout(function () { btn.textContent = original; }, 2200);
+  }
+
+  function copyPlainText(btn, text, promptLabel) {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function () {
+        flashShareButton(btn, 'Copied');
+      }).catch(function () {
+        window.prompt(promptLabel, text);
+      });
+      return;
+    }
+    window.prompt(promptLabel, text);
+  }
+
+  function copyShareNote(btn) {
+    if (!lastDynamic) return;
+    copyPlainText(btn, noteForThem(lastDynamic), 'Copy this note:');
+  }
+
   function renderDynamic(dynamic) {
+    lastDynamic = dynamic;
     resultEl.innerHTML =
       '<h2>' + escapeHtml(dynamic.pairingTitle || 'Your dynamic') + '</h2>' +
       '<p>' + escapeHtml(dynamic.dynamicSummary || '') + '</p>' +
@@ -687,8 +768,19 @@
       '<p><span class="result-label">What you bring to them</span>' + escapeHtml(dynamic.youBringToThem || '') + '</p>' +
       '<p><span class="result-label">Watch out for</span>' + escapeHtml(dynamic.watchOutFor || '') + '</p>' +
       '<p><span class="result-label">The invitation</span>' + escapeHtml(dynamic.growthInvitation || '') + '</p>' +
-      (dynamic.promptToShare ? '<p class="result-share">' + escapeHtml(dynamic.promptToShare) + '</p>' : '');
+      (dynamic.promptToShare ? '<p class="result-share">' + escapeHtml(dynamic.promptToShare) + '</p>' : '') +
+      '<div class="rd-share">' +
+        '<div class="rd-share-actions">' +
+          '<a class="btn-primary" id="rd-email" href="#">Email this</a>' +
+          '<a class="btn-primary" id="rd-text" href="#">Text this</a>' +
+          '<button type="button" class="btn-primary" id="rd-copy-note" data-label="Copy">Copy</button>' +
+        '</div>' +
+        '<p class="rd-share-hint">Email or text them the whole read. It ends with a link to take their own Inner Compass. Your Nest link stays off it.</p>' +
+      '</div>';
     resultEl.classList.add('visible');
+    document.getElementById('rd-email').href = messageHref('email', dynamic);
+    document.getElementById('rd-text').href = messageHref('text', dynamic);
+    document.getElementById('rd-copy-note').addEventListener('click', function () { copyShareNote(this); });
     resultEl.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
     notifyResize();
   }
