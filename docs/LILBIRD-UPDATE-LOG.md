@@ -20,6 +20,11 @@ If a change touches pricing, booking, worker logic, or public copy, log it here.
 
 ---
 
+## 2026-12-22 (Cursor) · One valley homepage
+
+- `decision (explicit, Luke)` Put the One valley homepage live, and use the dawn painting as the link preview image. The night picture is still the stand-in. The day and night switch is gone from the homepage only. Other pages keep the switch.
+- `built in repo` Root `index.html` is the One valley homepage. The previous homepage is saved at `docs/backups/index-before-one-valley.html`. Styles are in `css/lilbird-one-valley.css`, controls in `js/lilbird-one-valley.js`, pictures in `images/one-valley/`. Link preview: `images/one-valley/share-1200x630.jpg`. Prices and booking links are unchanged.
+
 ## 2026-12-10 (Cursor) · Intensive is one-to-one, Life Change Retreat is the group
 
 - `decision (explicit, Luke)` Life Change Intensive means one-to-one only: eight live sessions, online or in the Bay Area, $4,999 or 3 × $1,799. Enrol flow unchanged. Life Change Retreat replaces Group Intensive and Immersion: 3 nights, Friday evening to Monday noon, up to 15, $2,499 including lodging, meals and sessions, guests arrange travel, places by application. No dates. First location still to be confirmed among Monterey/Pacific Grove, Yosemite area, Joshua Tree. Group coaching ($199 a month) is unchanged.

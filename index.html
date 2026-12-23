@@ -1,11 +1,10 @@
 <!DOCTYPE html>
-<!-- lilbird homepage build: v1.5.2-20261105-nest-showcase-side -->
-<html lang="en">
+<!-- lilbird homepage build: v2.0.0-20261222-one-valley -->
+<html lang="en" data-theme="light">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>Life Change Coaching · Bay Area | lil' bird</title>
-  <!-- ═══════════ SEO META TAGS ═══════════ -->
   <meta name="description" content="Life coaching with Luke Haythorpe, online and in the Bay Area. For life transitions, career change, stress, habits, relationships and faith. Start with a free chemistry call." />
   <meta name="author" content="Luke Haythorpe" />
   <meta name="robots" content="index, follow" />
@@ -14,12 +13,15 @@
   <meta property="og:url" content="https://lilbird.life/" />
   <meta property="og:title" content="lil' bird | Life change coaching with Luke Haythorpe" />
   <meta property="og:description" content="Life coaching with Luke Haythorpe, online and in the Bay Area. For life transitions, career change, stress, habits, relationships and faith. Start with a free chemistry call." />
-  <meta property="og:image" content="https://lilbird.life/bird-logo.png" />
+  <meta property="og:image" content="https://lilbird.life/images/one-valley/share-1200x630.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="A little girl stands on a rock and pulls her grown-up self up after her, above a valley at dawn." />
   <meta property="og:site_name" content="lil’ bird coaching" />
-  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="lil' bird | Life change coaching with Luke Haythorpe" />
   <meta name="twitter:description" content="Life coaching with Luke Haythorpe, online and in the Bay Area. For life transitions, career change, stress, habits, relationships and faith. Start with a free chemistry call." />
-  <meta name="twitter:image" content="https://lilbird.life/bird-logo.png" />
+  <meta name="twitter:image" content="https://lilbird.life/images/one-valley/share-1200x630.jpg" />
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -39,365 +41,178 @@
     "areaServed": ["San Francisco Bay Area", "Worldwide"]
   }
   </script>
-    <meta name="theme-color" content="#f5f2eb" />
+  <meta name="theme-color" content="#FCE9D6" />
   <link rel="icon" type="image/png" href="/bird-logo.png" />
-  <script>
-    (function(){
-      var k='lilbird-theme', s=null;
-      try{s=localStorage.getItem(k);}catch(e){}
-      var t=(s==='light'||s==='dark')?s:'light';
-      document.documentElement.setAttribute('data-theme', t);
-      document.documentElement.style.colorScheme=t;
-      document.addEventListener('DOMContentLoaded', function(){
-        var key = t === 'dark' ? 'night' : 'day';
-        var h = document.getElementById('hero-headline');
-        var p = document.getElementById('hero-sub');
-        if (h && h.getAttribute('data-' + key)) h.innerHTML = h.getAttribute('data-' + key);
-        if (p && p.getAttribute('data-' + key)) p.textContent = p.getAttribute('data-' + key);
-      });
-    })();
-  </script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400;1,700&family=DM+Sans:wght@300;400;500&family=DM+Mono:wght@300;400&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Sorts+Mill+Goudy:ital@0;1&display=swap" rel="stylesheet" />
+  <link rel="preload" as="image" href="/images/one-valley/dawn-1536.webp" imagesrcset="/images/one-valley/dawn-780.webp 780w, /images/one-valley/dawn-1100.webp 1100w, /images/one-valley/dawn-1536.webp 1536w" imagesizes="(max-width: 1100px) 100vw, 67vw" />
   <link rel="stylesheet" href="/css/lilbird-tokens.css?v=20260917k" />
-  <link rel="stylesheet" href="/css/lilbird-home.css?v=20261209nest" />
   <link rel="stylesheet" href="/css/lilbird-chat.css?v=20260917k" />
-  <!-- Google Tag Manager -->
+  <link rel="stylesheet" href="/css/lilbird-one-valley.css?v=20261222live" />
   <script src="/lilbird-gtm-id.js"></script>
   <script src="/lilbird-gtm.js"></script>
 </head>
-<body>
-  <div class="theme-wipe" id="theme-wipe" aria-hidden="true"></div>
-  <div class="cmyk-stripe" aria-hidden="true"><span class="cs-c"></span><span class="cs-m"></span><span class="cs-y"></span><span class="cs-k"></span></div>
-  <div class="particles" id="particles" aria-hidden="true"></div>
-  <div class="ambient-layer" id="ambient-layer" aria-hidden="true"></div>
-<!-- Google Tag Manager (noscript) -->
+<body class="one-valley">
   <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-NG8ZFNX2" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
-<!-- NAV -->
-  <nav class="site-nav" id="site-nav">
-    <div class="nav-bar">
-      <a href="#" class="nav-logo">
-        <img src="/bird-logo.png" alt="" class="nav-bird" data-logo-dark="/bird-logo.png" data-logo-light="/bird-logo-teal.png" />
-        <span class="nav-wordmark">
-          <span class="nav-wordmark-brand">lil' bird</span>
-          <span class="nav-wordmark-tag">life change coaching</span>
-        </span>
-      </a>
-      <div class="nav-actions">
-        <div class="nav-dropdown nav-desktop-only">
-          <button type="button" class="nav-dropdown-btn" id="nav-explore-btn" aria-expanded="false" aria-controls="nav-explore-panel">Explore</button>
-          <div class="nav-dropdown-panel" id="nav-explore-panel" hidden>
-            <a href="/am-i-ready-for-coaching.html">Am I ready?</a>
-            <a href="/format.html">Our process</a>
-            <a href="/articles/">Articles</a>
-            <a href="/about-luke.html">About Luke</a>
-          </div>
-        </div>
-        <div class="nav-dropdown nav-desktop-only">
-          <button type="button" class="nav-dropdown-btn" id="nav-offerings-btn" aria-expanded="false" aria-controls="nav-offerings-panel">Ways in</button>
-          <div class="nav-dropdown-panel" id="nav-offerings-panel" hidden>
-            <a href="/first-flight/book.html">First Flight</a>
-            <a href="/coaching/book.html#group">Group coaching</a>
-            <a href="/coaching/book.html#one-to-one">One-to-one coaching</a>
-            <a href="/intensive/">Life Change Intensive</a>
-            <a href="/retreat/">Life Change Retreat</a>
-            <a href="/book.html#discovery">Chemistry call</a>
-          </div>
-        </div>
-        <a href="/nest/" class="nav-nest">The Nest</a>
-        <button type="button" class="theme-toggle" id="theme-toggle" aria-pressed="true" aria-label="Switch to night mode">
-          <span class="theme-toggle-track" aria-hidden="true">
-            <span class="theme-toggle-thumb">
-              <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="5"/><g stroke="currentColor" stroke-width="2" fill="none"><line x1="12" y1="1" x2="12" y2="4"/><line x1="12" y1="20" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="6.34" y2="6.34"/><line x1="17.66" y1="17.66" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="4" y2="12"/><line x1="20" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="6.34" y2="17.66"/><line x1="17.66" y1="6.34" x2="19.78" y2="4.22"/></g></svg>
-              <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 14.5A8.5 8.5 0 0 1 9.5 3 7 7 0 1 0 21 14.5z"/></svg>
-            </span>
-          </span>
-          <span class="theme-toggle-label">Day</span>
-        </button>
-        <a href="/book.html#discovery" class="nav-cta"><span class="nav-cta-long">Book a chemistry call</span><span class="nav-cta-short">Chemistry call</span></a>
-        <button type="button" class="nav-menu-btn" id="nav-menu-btn" aria-expanded="false" aria-controls="nav-menu-panel">Menu</button>
-      </div>
-    </div>
-    <div class="nav-menu-panel" id="nav-menu-panel" role="region" aria-label="Site menu" aria-hidden="true">
-      <div class="nav-menu-group">
-        <p class="nav-menu-label">Explore</p>
-        <a href="/am-i-ready-for-coaching.html">Am I ready?</a>
-        <a href="/format.html">Our process</a>
-        <a href="/articles/">Articles</a>
-        <a href="/about-luke.html">About Luke</a>
-        <a href="#journal-letter">The letter</a>
-      </div>
-      <div class="nav-menu-group">
-        <p class="nav-menu-label">Ways in</p>
-        <a href="/first-flight/book.html">First Flight</a>
-        <a href="/coaching/book.html#group">Group coaching</a>
-        <a href="/coaching/book.html#one-to-one">One-to-one coaching</a>
-        <a href="/intensive/">Life Change Intensive</a>
-        <a href="/retreat/">Life Change Retreat</a>
-        <a href="/book.html#discovery">Chemistry call</a>
-      </div>
-      <div class="nav-menu-group">
-        <p class="nav-menu-label">Start here</p>
-        <a href="/book.html#discovery">Book a chemistry call</a>
-        <a href="/inner-compass/">Let's discover you</a>
-        <a href="/nest/">Your personal dashboard</a>
-      </div>
-    </div>
-  </nav>
 
-  <!-- ══════════════════════════════════
-       HERO
-  ══════════════════════════════════ -->
-  <section class="hero">
-    <div class="hero-art" aria-hidden="true">
-      <div class="hero-art-dark">
-        <span class="hero-orb hero-orb-a"></span>
-        <span class="hero-orb hero-orb-b"></span>
-        <span class="hero-constellation"></span>
-      </div>
-      <div class="hero-art-light">
-        <div class="hero-illus-wrap">
-          <div class="hero-balloons-bg" aria-hidden="true"></div>
-          <img class="hero-kids" src="/images/hero/hero-kids.png" alt="" width="1000" height="389" decoding="async" />
-          <div class="hero-art-light-fade"></div>
-        </div>
-      </div>
-    </div>
-    <div class="hero-inner">
-    <p class="section-label hero-eyebrow reveal">Life change coaching</p>
-    <h1 class="hero-headline reveal reveal-delay-1" id="hero-headline"
-        data-day="Who were you before life got heavy?<br/><em>They're still in there.</em>"
-        data-night="Are you ready for Sunday night<br/><em>to feel good again?</em>">
-      Who were you before life got heavy?<br/>
-      <em>They're still in there.</em>
-    </h1>
-    <p class="hero-sub reveal reveal-delay-2" id="hero-sub"
-       data-day="lil' bird helps you get back in touch with how you're wired and what lights you up, then take real steps toward what's next."
-       data-night="lil' bird helps you get back in touch with how you're wired and what lights you up, then take real steps toward what's next.">
-      lil' bird helps you get back in touch with how you're wired and what lights you up, then take real steps toward what's next.
-    </p>
-    <p class="hero-areas reveal reveal-delay-2" id="hero-areas">Life transitions · Career · Stress &amp; balance · Habits · Relationships · Faith &amp; purpose</p>
-    <div class="hero-actions reveal reveal-delay-3">
-      <a href="/book.html#discovery" class="btn-primary">
-        Book a free chemistry call
-        <span>→</span>
-      </a>
-      <div class="hero-secondary">
-        <a href="/inner-compass/" class="btn-secondary">
-          Let's discover you
-          <span>→</span>
+  <header class="hero">
+    <nav class="site-nav" id="site-nav">
+      <div class="nav-bar">
+        <a href="/" class="nav-logo">
+          <span class="nav-bird-wrap"><img src="/images/one-valley/bird-logo.webp" alt="" class="nav-bird" width="420" height="391" /></span>
+          <span class="nav-wordmark">lil' bird</span>
         </a>
-        <p class="hero-secondary-note">A free read of how you're wired<span class="hero-note-sep"> · </span><span class="hero-note-time">about 15 minutes</span></p>
-      </div>
-    </div>
-    <p class="hero-online reveal reveal-delay-3">Online, or in person in the Bay Area.</p>
-    </div>
-  </section>
-
-  <!-- ══════════════════════════════════
-       WHERE TO START
-  ══════════════════════════════════ -->
-  <section class="story-section where-start" id="where-to-start" aria-labelledby="where-start-title">
-    <p class="section-label reveal">Where to start</p>
-    <h2 class="story-headline reveal reveal-delay-1" id="where-start-title">Pick the one that sounds like you.</h2>
-    <div class="where-start-rows reveal reveal-delay-2">
-      <div class="where-start-row">
-        <p class="where-start-text">I'm stuck and want a clear next step, with Luke beside me.</p>
-        <a class="btn-secondary where-start-btn" href="#start-first-flight">First Flight →</a>
-      </div>
-      <div class="where-start-row">
-        <p class="where-start-text">I want steady support, alongside people on the same road.</p>
-        <a class="btn-secondary where-start-btn" href="#start-group" data-start-tier="0">Group coaching →</a>
-      </div>
-      <div class="where-start-row">
-        <p class="where-start-text">I want Luke in my corner, one-to-one.</p>
-        <a class="btn-secondary where-start-btn" href="#start-one-to-one" data-start-tier="1">One-to-one coaching →</a>
-      </div>
-      <div class="where-start-row">
-        <p class="where-start-text">I'm ready for a real reset, one-to-one with Luke.</p>
-        <a class="btn-secondary where-start-btn" href="#start-intensive" data-start-tier="2">Life Change Intensive →</a>
-      </div>
-      <div class="where-start-row">
-        <p class="where-start-text">I want a few days away, in person, with a small group.</p>
-        <a class="btn-secondary where-start-btn" href="/retreat/">Life Change Retreat →</a>
-      </div>
-      <div class="where-start-row">
-        <p class="where-start-text">I don't know what kind of help I need yet.</p>
-        <a class="btn-secondary where-start-btn" href="/inner-compass/">Let's discover you · free →</a>
-      </div>
-    </div>
-    <p class="where-start-note reveal reveal-delay-3">Still not sure? That's what <a href="/book.html#discovery">the free chemistry call</a> is for. Thirty minutes, online, no pitch.</p>
-  </section>
-
-  <div class="quote-ticker" aria-label="Client voices">
-    <div class="quote-ticker-track">
-      <div class="quote-ticker-item">
-        <img src="/Testimonials/Wanda-L-web.jpg" alt="" width="48" height="48" loading="lazy" decoding="async" />
-        <div><p class="quote-ticker-text">"I was dealing with a tough transition — moving across the country, figuring out my career path, and dealing with post-lock-in emotional fatigue."</p><p class="quote-ticker-name">Wanda L</p></div>
-      </div>
-      <div class="quote-ticker-item">
-        <img src="/Testimonials/Deb-B-web.jpg" alt="" width="48" height="48" loading="lazy" decoding="async" />
-        <div><p class="quote-ticker-text">"I've reached a greater work/life balance, more confidence, and a clear vision for my future."</p><p class="quote-ticker-name">Deb B</p></div>
-      </div>
-      <div class="quote-ticker-item">
-        <img src="/Testimonials/Ed-B.jpeg" alt="" width="48" height="48" loading="lazy" decoding="async" />
-        <div><p class="quote-ticker-text">"An important breakthrough was realising the calling didn't have to be about duty."</p><p class="quote-ticker-name">Ed Barker</p></div>
-      </div>
-      <div class="quote-ticker-item">
-        <img src="/Testimonials/Confidence-U-web.jpg" alt="" width="48" height="48" loading="lazy" decoding="async" />
-        <div><p class="quote-ticker-text">"His coaching gave me the clarity, tools, and confidence to lead with purpose."</p><p class="quote-ticker-name">Confidence Udegbue</p></div>
-      </div>
-      <div class="quote-ticker-item">
-        <img src="/Testimonials/Nathan-D.jpeg" alt="" width="48" height="48" loading="lazy" decoding="async" />
-        <div><p class="quote-ticker-text">"I uncovered blind spots, gained practical tools, and felt recognised for who I was becoming."</p><p class="quote-ticker-name">Nathan Dunn</p></div>
-      </div>
-      <div class="quote-ticker-item">
-        <img src="/Testimonials/Goodwyn-D.jpeg" alt="" width="48" height="48" loading="lazy" decoding="async" />
-        <div><p class="quote-ticker-text">"Judgement doesn't exist with him and he has no agenda."</p><p class="quote-ticker-name">Goodwyn D</p></div>
-      </div>
-    </div>
-  </div>
-
-  <!-- ══════════════════════════════════
-       MEET LUKE
-  ══════════════════════════════════ -->
-  <section class="story-section luke-zone" id="meet-luke">
-    <p class="section-label reveal">why lil' bird</p>
-    <h2 class="story-headline reveal reveal-delay-1">
-      Hi, I'm Luke.<br/><em>I've been stuck too.</em>
-    </h2>
-
-    <div class="luke-grid">
-      <div class="luke-photo-column reveal reveal-delay-1">
-        <figure class="luke-lil-frame">
-          <img src="/lil-luke.png" alt="Luke as a child, lil' bird illustration" class="luke-lil-photo" width="501" height="984" loading="lazy" decoding="async" />
-        </figure>
-      </div>
-
-      <div class="luke-right">
-        <figure class="luke-head-frame reveal reveal-delay-2">
-          <img src="/luke-head-edit.png" alt="Luke Haythorpe, founder of lil' bird coaching" class="luke-head-photo" width="800" height="800" loading="lazy" decoding="async" />
-        </figure>
-
-        <div class="luke-content">
-          <p class="luke-body reveal reveal-delay-3">
-            Through many seasons of my life I've found myself lost, stuck, and at times I'd forgotten who I was. It took a coach coming alongside me to help me rediscover the curious little boy who once packed his Big Bird toy in a backpack and set off on an adventure. Your story will be different, but I'm willing to bet you have your own rocks.
-          </p>
-          <p class="luke-body reveal reveal-delay-4" style="margin-top: 1rem;">
-            I built lil' bird to help you see yourself again: how you're wired, your story, the weird kaleidoscope that made you <em>you</em>. We don't take ourselves too seriously, but we take coaching, and your highest good, very seriously.
-          </p>
-          <p class="luke-body reveal reveal-delay-4" style="margin-top: 1rem;">
-            I spent years in ministry before coaching, so if faith is part of your story, it's welcome in the room. It's never required.
-          </p>
-          <a href="/about-luke.html" class="btn-secondary reveal reveal-delay-4" style="display:inline-block; margin-top: 2rem;">More about Luke →</a>
+        <div class="nav-actions">
+          <div class="nav-dropdown nav-desktop-only">
+            <button type="button" class="nav-dropdown-btn" id="nav-explore-btn" aria-expanded="false" aria-controls="nav-explore-panel">Explore</button>
+            <div class="nav-dropdown-panel" id="nav-explore-panel" hidden>
+              <a href="/am-i-ready-for-coaching.html">Am I ready?</a>
+              <a href="/format.html">Our process</a>
+              <a href="/articles/">Articles</a>
+              <a href="/about-luke.html">About Luke</a>
+            </div>
+          </div>
+          <div class="nav-dropdown nav-desktop-only">
+            <button type="button" class="nav-dropdown-btn" id="nav-offerings-btn" aria-expanded="false" aria-controls="nav-offerings-panel">Ways in</button>
+            <div class="nav-dropdown-panel" id="nav-offerings-panel" hidden>
+              <a href="/first-flight/book.html">First Flight</a>
+              <a href="/coaching/book.html#group">Group coaching</a>
+              <a href="/coaching/book.html#one-to-one">One-to-one coaching</a>
+              <a href="/intensive/">Life Change Intensive</a>
+              <a href="/retreat/">Life Change Retreat</a>
+              <a href="/book.html#discovery">Chemistry call</a>
+            </div>
+          </div>
+          <a href="/nest/" class="nav-nest">The Nest</a>
+          <a href="/book.html#discovery" class="nav-cta"><span class="nav-cta-long">Book a chemistry call</span><span class="nav-cta-short">Chemistry call</span></a>
+          <button type="button" class="nav-menu-btn" id="nav-menu-btn" aria-expanded="false" aria-controls="nav-menu-panel">Menu</button>
         </div>
       </div>
+      <div class="nav-menu-panel" id="nav-menu-panel" role="region" aria-label="Site menu" aria-hidden="true">
+        <div class="nav-menu-group">
+          <p class="nav-menu-label">Explore</p>
+          <a href="/am-i-ready-for-coaching.html">Am I ready?</a>
+          <a href="/format.html">Our process</a>
+          <a href="/articles/">Articles</a>
+          <a href="/about-luke.html">About Luke</a>
+          <a href="#journal-letter">The letter</a>
+        </div>
+        <div class="nav-menu-group">
+          <p class="nav-menu-label">Ways in</p>
+          <a href="/first-flight/book.html">First Flight</a>
+          <a href="/coaching/book.html#group">Group coaching</a>
+          <a href="/coaching/book.html#one-to-one">One-to-one coaching</a>
+          <a href="/intensive/">Life Change Intensive</a>
+          <a href="/retreat/">Life Change Retreat</a>
+          <a href="/book.html#discovery">Chemistry call</a>
+        </div>
+        <div class="nav-menu-group">
+          <p class="nav-menu-label">Start here</p>
+          <a href="/book.html#discovery">Book a chemistry call</a>
+          <a href="/inner-compass/">Let's discover you</a>
+          <a href="/nest/">Your personal dashboard</a>
+        </div>
+      </div>
+    </nav>
+
+    <div class="hero-copy ov-wrap">
+      <div class="hero-copy-inner">
+        <p class="ov-kicker">Life change coaching</p>
+        <h1 class="ov-h1">Who were you before life got heavy? <em>They're still in there.</em></h1>
+        <p class="ov-scene">What did you love doing before you started worrying about whether you were any good at it?</p>
+        <p class="ov-scene">I'm Luke. I'll work with you to figure out what you want to bring back into your life and where to start.</p>
+        <div class="hero-book">
+          <img class="hero-luke" src="/images/one-valley/luke.webp" alt="Luke Haythorpe" width="900" height="900" />
+          <div>
+            <a class="btn-pine" href="/book.html#discovery">Book a free chemistry call</a>
+            <p class="hero-note">30 minutes with Luke. No pitch.</p>
+          </div>
+        </div>
+        <p class="hero-discover"><a href="/inner-compass/">Let's discover you</a><br /><span>A free personality read, about 15 minutes</span></p>
+      </div>
+    </div>
+    <img class="hero-scene" alt="A little girl stands on a rock, bracing her feet as she pulls her grown-up self up after her. They have the same dark curls, cream knits and rust scarves. A small yellow bird watches from a stone." width="1536" height="1194" fetchpriority="high" decoding="async" sizes="(max-width: 1100px) 100vw, 67vw" src="/images/one-valley/dawn-1536.webp" srcset="/images/one-valley/dawn-780.webp 780w, /images/one-valley/dawn-1100.webp 1100w, /images/one-valley/dawn-1536.webp 1536w" />
+  </header>
+
+  <main>
+  <section id="where-to-start">
+    <div class="ov-wrap doors-inner">
+      <h2 class="ov-h2">Where would you like to start?</h2>
+      <div class="door-grid">
+        <a class="doorway" href="/inner-compass/">
+          <span class="door">
+            <img class="door-night" src="/images/one-valley/valley-night.webp" alt="" width="1774" height="887" loading="lazy" decoding="async" />
+            <svg aria-hidden="true" viewBox="0 0 400 330"><path d="M96 186L150 128L214 158L262 96L318 134" fill="none" stroke="#FFF6C2" stroke-width="2.5"></path><g fill="#FFE94F"><path d="M0 -17L4 -4L17 0L4 4L0 17L-4 4L-17 0L-4 -4Z" transform="translate(96 186) scale(0.9)"></path><path d="M0 -17L4 -4L17 0L4 4L0 17L-4 4L-17 0L-4 -4Z" transform="translate(150 128) scale(1.1)"></path><path d="M0 -17L4 -4L17 0L4 4L0 17L-4 4L-17 0L-4 -4Z" transform="translate(214 158) scale(0.9)"></path><path d="M0 -17L4 -4L17 0L4 4L0 17L-4 4L-17 0L-4 -4Z" transform="translate(262 96) scale(1.5)"></path><path d="M0 -17L4 -4L17 0L4 4L0 17L-4 4L-17 0L-4 -4Z" transform="translate(318 134) scale(1)"></path></g></svg>
+          </span>
+          <span class="ov-door-title">Understand myself</span>
+          <span class="door-copy">Discover how you're wired, what's draining you and where you might be getting stuck.</span>
+          <span class="door-go">Let's discover you</span>
+          <span class="door-meta">Free, 15 minutes</span>
+        </a>
+        <a class="doorway" href="/solo/">
+          <span class="door">
+            <img class="door-day" src="/images/one-valley/valley-day.webp" alt="" width="1774" height="887" loading="lazy" decoding="async" />
+            <svg aria-hidden="true" viewBox="0 0 400 330"><g fill="none" stroke-linecap="round"><path d="M40 306C110 300 130 262 190 262S270 230 262 190S290 130 306 104" opacity=".45" stroke="#1D2440" stroke-width="12"></path><path d="M40 306C110 300 130 262 190 262S270 230 262 190S290 130 306 104" stroke="#FFF6D8" stroke-width="6"></path></g><g fill="#FFFDF6" stroke="#1D2440" stroke-width="2.5"><circle cx="110" cy="284" r="9"></circle><circle cx="190" cy="262" r="9"></circle><circle cx="262" cy="196" r="9"></circle><circle cx="306" cy="104" fill="#FFE94F" r="12"></circle></g></svg>
+          </span>
+          <span class="ov-door-title">Work through it myself</span>
+          <span class="door-copy">Solo is eight self-guided coaching sessions, practical exercises and a personal plan.</span>
+          <span class="door-go">See Solo</span>
+          <span class="door-meta">$19 a month with Nest Plus</span>
+        </a>
+        <a class="doorway" href="/book.html#discovery">
+          <span class="door">
+            <img class="door-luke" src="/images/one-valley/luke.webp" alt="" width="900" height="900" loading="lazy" decoding="async" />
+          </span>
+          <span class="ov-door-title">Work with Luke</span>
+          <span class="door-copy">Talk through what's happening and figure out the best way forward together.</span>
+          <span class="door-go">Book a free chemistry call</span>
+          <span class="door-meta">Free, 30 minutes</span>
+        </a>
+      </div>
     </div>
   </section>
 
-  <div class="divider reveal"><div class="divider-line"></div><span class="divider-glyph">✦</span><div class="divider-line"></div></div>
-  <!-- ══════════════════════════════════
-       TRUST — 4 vivid-hover boxes
-  ══════════════════════════════════ -->
-  <section class="story-section who-for" id="who-its-for" aria-labelledby="who-for-title">
-    <p class="section-label reveal">who it's for</p>
-    <h2 class="story-headline reveal reveal-delay-1" id="who-for-title">
-      Most people arrive<br/><em>mid-change.</em>
-    </h2>
-    <div class="who-for-grid reveal reveal-delay-2" role="list">
-      <div class="who-for-item" role="listitem">
-        <h3 class="who-for-name">Life transitions</h3>
-        <p class="who-for-text">A new phase, a move, a retirement, a season ending. You're at a pivot point with a lot on the table, and you want clarity on the next step.</p>
+  <section id="the-story">
+    <span id="who-its-for" class="anchor-alias" aria-hidden="true"></span>
+    <div class="ov-wrap rocks-inner">
+      <div class="rocks-copy">
+        <h2 class="ov-h2">The rocks in the backpack.</h2>
+        <p class="rocks-lead">Most people arrive carrying one of these. Tap a rock to pick it up.</p>
+        <div class="rock-pills">
+          <button type="button" class="rock-pill" data-rock-pill="0" aria-pressed="false">Uncertainty</button>
+          <button type="button" class="rock-pill" data-rock-pill="1" aria-pressed="false">Overthinking</button>
+          <button type="button" class="rock-pill" data-rock-pill="2" aria-pressed="false">Disconnection</button>
+          <button type="button" class="rock-pill" data-rock-pill="3" aria-pressed="false">Feeling stuck</button>
+          <button type="button" class="rock-pill" data-rock-pill="4" aria-pressed="true">Career</button>
+        </div>
+        <div class="rock-readout" aria-live="polite">
+          <p class="ov-rock-phrase" id="rock-phrase">“I want to change careers, but I don't know where to start.”</p>
+          <p class="rock-help" id="rock-help">You've spent years getting good at something you're no longer sure you want. We work out what's draining you, what you want next and what you can realistically do about it.</p>
+          <div class="rock-links">
+            <a href="/book.html#discovery">Talk it through with Luke</a>
+            <a href="/articles/how-to-get-unstuck-in-your-career.html" id="rock-link">Read about this one</a>
+          </div>
+        </div>
       </div>
-      <div class="who-for-item" role="listitem">
-        <h3 class="who-for-name">Career change</h3>
-        <p class="who-for-text">Years into the job and wondering if this is it. You want out, or you want something more meaningful, or you've got ideas and don't know where to begin.</p>
-      </div>
-      <div class="who-for-item" role="listitem">
-        <h3 class="who-for-name">Stress &amp; balance</h3>
-        <p class="who-for-text">You're stretched thin and not home enough. We look at your time, your energy and the pace you're running, and find one you can keep.</p>
-      </div>
-      <div class="who-for-item" role="listitem">
-        <h3 class="who-for-name">Habits that stick</h3>
-        <p class="who-for-text">You know what you want to change. What's missing is someone in your corner keeping you on track, session after session.</p>
-      </div>
-      <div class="who-for-item" role="listitem">
-        <h3 class="who-for-name">Faith &amp; purpose</h3>
-        <p class="who-for-text">Meaning, calling, doubt, or the sense there's more you're meant for. Nothing's off the table here.</p>
-      </div>
-    </div>
-    <p class="who-for-note reveal reveal-delay-3">Running through all of it: how you show up with the people you love. A partner can join a session now and then, but the coaching stays yours.</p>
-  </section>
-
-  <div class="divider reveal"><div class="divider-line"></div><span class="divider-glyph">✦</span><div class="divider-line"></div></div>
-
-  <section class="story-section" id="trust">
-    <p class="section-label reveal">my bias is you</p>
-    <h2 class="story-headline reveal reveal-delay-1">
-      Safety first.<br/><em>Then the real work.</em>
-    </h2>
-    <div class="recognition-grid reveal reveal-delay-2" role="list">
-      <div class="recognition-item" role="listitem">
-        <p class="recognition-text">Confidential.<br/>What's said in session stays there.</p>
-      </div>
-      <div class="recognition-item" role="listitem">
-        <p class="recognition-text">Your data, your Nest.<br/>Your answers and reflections are yours.</p>
-      </div>
-      <div class="recognition-item" role="listitem">
-        <p class="recognition-text">GiANT Worldwide certified.<br/>Real methodology behind the work.</p>
-      </div>
-      <div class="recognition-item" role="listitem">
-        <p class="recognition-text">Coaching, not therapy.<br/>We'll say if you need a clinician.</p>
-      </div>
-    </div>
-  </section>
-
-  <div class="divider reveal"><div class="divider-line"></div><span class="divider-glyph">✦</span><div class="divider-line"></div></div>
-
-  <!-- ══════════════════════════════════
-       RECOGNITION — clickable → journal
-  ══════════════════════════════════ -->
-  <section class="story-section rocks-section" id="the-story">
-    <p class="section-label reveal">does this sound like you?</p>
-    <h2 class="story-headline reveal reveal-delay-1">
-      The rocks in<br/><em>the backpack.</em>
-    </h2>
-    <p class="story-body rocks-mobile-hint reveal reveal-delay-2">
-      Tap a rock to explore.
-    </p>
-    <div class="rocks-stage reveal reveal-delay-2" id="rocks-stage">
-      <div class="rocks-art-frame">
-        <img class="rocks-art" src="/images/home/backpack-rocks.png" alt="Sketched blue backpack on the grass with four large rocks and a yellow childhood toy spilling out" width="1536" height="1024" loading="lazy" decoding="async" />
-        <svg class="rocks-hotspots" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1536 1024" width="1536" height="1024" aria-label="Five interactive rock hotspots" role="group">
-          <title>Rock hotspot silhouettes</title>
-          <desc>Rock 1 left foreground, rock 2 center foreground, rock 3 right foreground, rock 4 near backpack opening, rock 5 inside the backpack opening. Cast shadows excluded.</desc>
-          <g fill="transparent" stroke="none" pointer-events="visibleFill">
-            <path id="rock-1" class="rock-path" data-rock="1" role="button" tabindex="0" aria-label="Uncertainty: I know something needs to change" d="M 231,758 L 242,733 L 267,706 L 305,683 L 349,659 L 387,643 L 429,638 L 468,642 L 497,660 L 529,692 L 559,727 L 577,756 L 581,779 L 568,797 L 546,813 L 505,826 L 466,839 L 418,851 L 372,851 L 324,847 L 286,838 L 259,820 L 242,801 L 229,781 Z"/>
-            <path id="rock-2" class="rock-path" data-rock="2" role="button" tabindex="0" aria-label="Overthinking: same conversations going nowhere" d="M 644,841 L 654,806 L 675,779 L 713,751 L 758,723 L 795,706 L 829,701 L 878,704 L 923,710 L 960,730 L 988,753 L 1016,787 L 1036,815 L 1049,842 L 1052,869 L 1039,892 L 1012,912 L 974,931 L 930,944 L 877,958 L 827,956 L 783,950 L 742,938 L 699,926 L 667,908 L 646,882 L 640,862 Z"/>
-            <path id="rock-3" class="rock-path" data-rock="3" role="button" tabindex="0" aria-label="Disconnection: on paper my life looks fine" d="M 1032,722 L 1042,692 L 1055,661 L 1080,638 L 1117,623 L 1154,610 L 1194,606 L 1236,614 L 1276,629 L 1314,649 L 1350,663 L 1374,683 L 1387,708 L 1398,736 L 1405,761 L 1404,780 L 1390,798 L 1364,808 L 1323,814 L 1277,820 L 1236,825 L 1194,823 L 1147,816 L 1104,804 L 1070,790 L 1046,770 L 1033,747 Z"/>
-            <path id="rock-4" class="rock-path" data-rock="4" role="button" tabindex="0" aria-label="Feeling stuck: not in crisis, just stuck" d="M 579,553 L 599,522 L 629,503 L 670,487 L 709,477 L 750,478 L 788,490 L 817,511 L 842,534 L 866,555 L 883,573 L 887,598 L 877,623 L 858,648 L 825,668 L 790,680 L 754,690 L 715,683 L 676,671 L 637,655 L 604,635 L 585,611 L 574,583 Z"/>
-            <path id="rock-5" class="rock-path" data-rock="5" role="button" tabindex="0" aria-label="Career: I want to change careers but I don't know where to start" d="M 690,452 L 700,432 L 722,418 L 750,412 L 778,414 L 800,424 L 812,442 L 814,462 L 806,478 L 786,488 L 758,492 L 730,490 L 708,482 L 694,468 Z"/>
-          </g>
+      <div class="rocks-drawing" id="rocks-drawing">
+        <img src="/images/one-valley/backpack-rocks.webp" alt="Ink drawing of a blue backpack spilling rocks onto the grass beside a yellow toy bird" width="1200" height="800" loading="lazy" decoding="async" />
+        <span class="rock-lift" data-rock-art="0" aria-hidden="true"><img src="/images/one-valley/rock-1-uncertainty.webp" alt="" width="364" height="225" loading="lazy" decoding="async" /></span>
+        <span class="rock-lift" data-rock-art="1" aria-hidden="true"><img src="/images/one-valley/rock-5-overthinking.webp" alt="" width="136" height="92" loading="lazy" decoding="async" /></span>
+        <span class="rock-lift" data-rock-art="2" aria-hidden="true"><img src="/images/one-valley/rock-3-disconnection.webp" alt="" width="385" height="231" loading="lazy" decoding="async" /></span>
+        <span class="rock-lift" data-rock-art="3" aria-hidden="true"><img src="/images/one-valley/rock-4-feeling-stuck.webp" alt="" width="325" height="225" loading="lazy" decoding="async" /></span>
+        <span class="rock-lift is-lifted" data-rock-art="4" aria-hidden="true"><img src="/images/one-valley/rock-2-career.webp" alt="" width="424" height="269" loading="lazy" decoding="async" /></span>
+        <svg class="rocks-hotspots" viewBox="0 0 1536 1024" aria-label="Five rocks you can pick up" role="group">
+          <path id="rock-1" class="rock-path" data-rock="1" role="button" tabindex="0" aria-pressed="false" aria-label="Uncertainty" d="M 231,758 L 242,733 L 267,706 L 305,683 L 349,659 L 387,643 L 429,638 L 468,642 L 497,660 L 529,692 L 559,727 L 577,756 L 581,779 L 568,797 L 546,813 L 505,826 L 466,839 L 418,851 L 372,851 L 324,847 L 286,838 L 259,820 L 242,801 L 229,781 Z"/>
+          <path id="rock-2" class="rock-path" data-rock="2" role="button" tabindex="0" aria-pressed="true" aria-label="Career" d="M 644,841 L 654,806 L 675,779 L 713,751 L 758,723 L 795,706 L 829,701 L 878,704 L 923,710 L 960,730 L 988,753 L 1016,787 L 1036,815 L 1049,842 L 1052,869 L 1039,892 L 1012,912 L 974,931 L 930,944 L 877,958 L 827,956 L 783,950 L 742,938 L 699,926 L 667,908 L 646,882 L 640,862 Z"/>
+          <path id="rock-3" class="rock-path" data-rock="3" role="button" tabindex="0" aria-pressed="false" aria-label="Disconnection" d="M 1032,722 L 1042,692 L 1055,661 L 1080,638 L 1117,623 L 1154,610 L 1194,606 L 1236,614 L 1276,629 L 1314,649 L 1350,663 L 1374,683 L 1387,708 L 1398,736 L 1405,761 L 1404,780 L 1390,798 L 1364,808 L 1323,814 L 1277,820 L 1236,825 L 1194,823 L 1147,816 L 1104,804 L 1070,790 L 1046,770 L 1033,747 Z"/>
+          <path id="rock-4" class="rock-path" data-rock="4" role="button" tabindex="0" aria-pressed="false" aria-label="Feeling stuck" d="M 579,553 L 599,522 L 629,503 L 670,487 L 709,477 L 750,478 L 788,490 L 817,511 L 842,534 L 866,555 L 883,573 L 887,598 L 877,623 L 858,648 L 825,668 L 790,680 L 754,690 L 715,683 L 676,671 L 637,655 L 604,635 L 585,611 L 574,583 Z"/>
+          <path id="rock-5" class="rock-path" data-rock="5" role="button" tabindex="0" aria-pressed="false" aria-label="Overthinking" d="M 690,452 L 700,432 L 722,418 L 750,412 L 778,414 L 800,424 L 812,442 L 814,462 L 806,478 L 786,488 L 758,492 L 730,490 L 708,482 L 694,468 Z"/>
         </svg>
-        <div class="rock-tip" id="rock-tip" hidden></div>
-        <div class="rock-pop" id="rock-pop" hidden>
-          <p class="rock-pop-kicker" id="rock-pop-kicker">One of the rocks</p>
-          <p class="rock-pop-phrase" id="rock-pop-phrase"></p>
-          <a class="rock-pop-link" id="rock-pop-link" href="#">Read the article →</a>
-          <button type="button" class="rock-pop-close" data-rock-close aria-label="Close">✕</button>
-        </div>
-      </div>
-      <div class="rocks-fallback" aria-label="Rock topics">
-        <button type="button" class="rocks-fallback-btn" data-rock="1">Uncertainty</button>
-        <button type="button" class="rocks-fallback-btn" data-rock="2">Overthinking</button>
-        <button type="button" class="rocks-fallback-btn" data-rock="3">Disconnection</button>
-        <button type="button" class="rocks-fallback-btn" data-rock="4">Feeling stuck</button>
-        <button type="button" class="rocks-fallback-btn" data-rock="5">Career</button>
       </div>
     </div>
-    <div class="rocks-list reveal reveal-delay-2">
-      <p class="rocks-list-lead">Or maybe yours looks more like one of these:</p>
+    <div class="ov-wrap topics">
+      <p class="topics-lead">Or maybe yours looks more like one of these:</p>
       <ul>
         <li><a href="/articles/stuck-between-two-paths.html">You're at a pivot point, with too many things on the table.</a></li>
         <li><a href="/articles/career-change-at-30.html">You're ten years into the job and wondering if this is it.</a></li>
@@ -410,217 +225,223 @@
     </div>
   </section>
 
-  <div class="divider reveal"><div class="divider-line"></div><span class="divider-glyph">✦</span><div class="divider-line"></div></div>
+  <section id="meet-luke">
+    <div class="ov-wrap luke-inner">
+      <img class="lil-luke" src="/images/one-valley/lil-luke.webp" alt="Ink drawing of Luke as a small boy walking away with a blue backpack, a yellow toy bird poking out" width="359" height="896" loading="lazy" decoding="async" />
+      <div class="luke-story">
+        <h2 class="ov-h2">Hi, I'm Luke. <em>I've been stuck too.</em></h2>
+        <p>Through many seasons of my life I've found myself lost, stuck, and at times I'd forgotten who I was. It took a coach coming alongside me to help me rediscover the curious little boy who once packed his Big Bird toy in a backpack and set off on an adventure. Your story will be different, but I'm willing to bet you have your own rocks.</p>
+        <p>I've spent more than a decade walking with people through the big moments of their lives. If faith is part of your story, it's welcome in the room. It's never required.</p>
+        <blockquote class="luke-quote">
+          <p>“Judgement doesn't exist with him and he has no agenda.”</p>
+          <footer>Goodwyn D, entrepreneur</footer>
+        </blockquote>
+        <p class="luke-more"><a href="/about-luke.html">More about Luke</a></p>
+      </div>
+      <figure class="luke-pic">
+        <img src="/images/one-valley/luke.webp" alt="Luke Haythorpe, smiling, in a dark jacket" width="900" height="900" loading="lazy" decoding="async" />
+        <figcaption><strong>Luke Haythorpe</strong>GiANT Worldwide certified coach</figcaption>
+      </figure>
+    </div>
+    <div class="ov-wrap trust-inner" id="trust">
+      <div class="trust">
+        <p><strong>Confidential.</strong> What's said in session stays there.</p>
+        <p><strong>Your data, your Nest.</strong> Your answers and reflections are yours.</p>
+        <p><strong>My bias is you.</strong> No agenda, no script to perform.</p>
+        <p><strong>Coaching, not therapy.</strong> We'll say if you need a clinician.</p>
+      </div>
+    </div>
+  </section>
 
-  <!-- ══════════════════════════════════
-       WAYS IN (formerly pathfinder; #pathfinder kept as alias for old links)
-  ══════════════════════════════════ -->
-  <section class="story-section" id="ways-in">
+  <section id="client-voices">
+    <div class="ov-wrap voices-inner">
+      <blockquote class="voice-block">
+        <p class="ov-quote" id="voice-quote" aria-live="polite">“Luke asked me to dream, something I hadn't done in a long time. I'm confident that even after one session, you will feel empowered and capable.”</p>
+      </blockquote>
+      <p class="voice-name"><strong id="voice-who">Wanda L</strong><br /><span id="voice-role">Marketing and brand consultant</span></p>
+      <div class="voices">
+        <button type="button" class="voice" data-voice="0" aria-pressed="true" aria-label="Wanda L, Marketing and brand consultant">
+          <img src="/images/one-valley/voice-wanda.webp" alt="" width="240" height="240" loading="lazy" decoding="async" />
+          <span><strong>Wanda L</strong>Marketing and brand consultant</span>
+        </button>
+        <button type="button" class="voice" data-voice="1" aria-pressed="false" aria-label="Nathan Dunn, Mechanical Engineering Manager, Lam Research">
+          <img src="/images/one-valley/voice-nathan.webp" alt="" width="240" height="240" loading="lazy" decoding="async" />
+          <span><strong>Nathan Dunn</strong>Mechanical Engineering Manager, Lam Research</span>
+        </button>
+        <button type="button" class="voice" data-voice="2" aria-pressed="false" aria-label="Ed Barker, VP of Engineering">
+          <img src="/images/one-valley/voice-ed.webp" alt="" width="240" height="240" loading="lazy" decoding="async" />
+          <span><strong>Ed Barker</strong>VP of Engineering</span>
+        </button>
+        <button type="button" class="voice" data-voice="3" aria-pressed="false" aria-label="Deb B, Hair stylist">
+          <img src="/images/one-valley/voice-deb.webp" alt="" width="240" height="240" loading="lazy" decoding="async" />
+          <span><strong>Deb B</strong>Hair stylist</span>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <section id="ways-in">
     <span id="pathfinder" class="anchor-alias" aria-hidden="true"></span>
-    <p class="section-label reveal">ways in</p>
-    <h2 class="story-headline reveal reveal-delay-1">
-      Start with one session.<br/><em>Then pick how you keep going.</em>
-    </h2>
-
-    <div class="pathfinder-layout reveal reveal-delay-2" id="pathfinder-layout">
-      <div class="pathfinder-tiers">
-        <div class="pathfinder-tier ways-in-start" id="start-first-flight">
-          <div class="tier-head">
-            <div>
-              <p class="tier-act">Stuck or curious? Start here.</p>
-              <p class="tier-name">First Flight</p>
-            </div>
-          </div>
-          <div class="tier-rows">
-            <a class="pathfinder-row" href="/first-flight/book.html">
-              <div>
-                <p class="pf-name">First Flight · $149 · 90 minutes</p>
-                <p class="pf-desc">A first session with Luke. Your story mapped, what’s going on named, and one next move you’ll actually take. From there, choose one of the three below.</p>
-              </div>
-              <span class="pf-go">Book →</span>
-            </a>
-          </div>
-        </div>
-        <div class="pathfinder-tier is-visual-active" id="start-group" data-pathfinder-tier="0">
-          <div class="pathfinder-tier-visual-mobile">
-            <img src="/images/pathfinder/tier-dip-toe.jpg" alt="" width="1200" height="900" loading="lazy" decoding="async" />
-          </div>
-          <div class="tier-head">
-            <div>
-              <p class="tier-act">Steady support, alongside others.</p>
-              <p class="tier-name">Group coaching</p>
-            </div>
-          </div>
-          <div class="tier-rows">
-            <a class="pathfinder-row" href="/coaching/book.html#group">
-              <div>
-                <p class="pf-name">Group coaching · $199 a month</p>
-                <p class="pf-desc">Two coaching calls a month with Luke and a small group, each month built around one part of the Life Change journey. A welcome call when you join, Nest Plus for the work in between, and one-to-one sessions at $249 when you need them.</p>
-              </div>
-              <span class="pf-go">See group coaching →</span>
-            </a>
-          </div>
-        </div>
-        <div class="pathfinder-tier" id="start-one-to-one" data-pathfinder-tier="1">
-          <div class="pathfinder-tier-visual-mobile">
-            <img src="/images/pathfinder/tier-still-deciding.jpg" alt="" width="1200" height="900" loading="lazy" decoding="async" />
-          </div>
-          <div class="tier-head">
-            <div>
-              <p class="tier-act">Luke in your corner.</p>
-              <p class="tier-name">One-to-one coaching</p>
-            </div>
-          </div>
-          <div class="tier-rows">
-            <a class="pathfinder-row" href="/coaching/book.html#one-to-one">
-              <div>
-                <p class="pf-name">One-to-one coaching · $499 a month</p>
-                <p class="pf-desc">Two private sessions a month with Luke, plus the group calls and Nest Plus. Month to month, no program needed first.</p>
-              </div>
-              <span class="pf-go">See one-to-one →</span>
-            </a>
-          </div>
-        </div>
-        <div class="pathfinder-tier" id="start-intensive" data-pathfinder-tier="2">
-          <div class="pathfinder-tier-visual-mobile">
-            <img src="/images/pathfinder/tier-dive-in.jpg" alt="" width="1200" height="900" loading="lazy" decoding="async" />
-          </div>
-          <div class="tier-head">
-            <div>
-              <p class="tier-act">Ready for a real reset.</p>
-              <p class="tier-name">Intensive and Retreat</p>
-            </div>
-          </div>
-          <div class="tier-rows">
-            <a class="pathfinder-row" href="/intensive/">
-              <div>
-                <p class="pf-name">Life Change Intensive · one-to-one · $4,999</p>
-                <p class="pf-desc">Eight live sessions with Luke, online or in person in the Bay Area, session by session over weeks. Or 3 payments of $1,799.</p>
-              </div>
-              <span class="pf-go">See the Intensive →</span>
-            </a>
-            <a class="pathfinder-row" href="/retreat/">
-              <div>
-                <p class="pf-name">Life Change Retreat · 3 nights in person · $2,499 · by application</p>
-                <p class="pf-desc">Friday evening to Monday noon, up to 15 people. Lodging, meals and sessions included. You arrange travel.</p>
-              </div>
-              <span class="pf-go">See the Retreat →</span>
-            </a>
-          </div>
+    <div class="ov-wrap ways-inner">
+      <h2 class="ov-h2">Start with one session. <em>Then pick how you keep going.</em></h2>
+      <p class="ways-place">Online, or in person in the Bay Area.</p>
+      <div class="ways-row">
+        <a class="first-flight" href="/first-flight/book.html" id="start-first-flight">
+          <span class="first-pic"><img src="/images/one-valley/valley-day.webp" alt="" width="1774" height="887" loading="lazy" decoding="async" /></span>
+          <span class="first-kicker">Your first coaching session. Start here.</span>
+          <span class="ov-first-name">First Flight</span>
+          <span>Your story mapped, what's going on named, and one next move you'll actually take.</span>
+          <span class="first-price">$149 <span>for 90 minutes</span></span>
+          <span class="first-go">Book First Flight</span>
+        </a>
+        <svg class="ways-fork" aria-hidden="true" viewBox="0 0 130 560" preserveAspectRatio="none">
+          <g fill="none" stroke="#E0A021" stroke-dasharray="2 11" stroke-linecap="round" stroke-width="4">
+            <path d="M8 280C70 280 60 70 124 70"></path>
+            <path d="M8 280C70 280 70 210 124 210"></path>
+            <path d="M8 280C70 280 70 350 124 350"></path>
+            <path d="M8 280C70 280 60 490 124 490"></path>
+          </g>
+        </svg>
+        <div class="offer-list">
+          <a class="offer" href="/coaching/book.html#group" id="start-group">
+            <span class="way-pic way-day"><img src="/images/one-valley/valley-day.webp" alt="" width="1774" height="887" loading="lazy" decoding="async" /></span>
+            <span class="offer-body">
+              <span class="offer-text"><span class="ov-offer-name">Group coaching</span><span class="offer-desc">Two calls a month with Luke and a small group. Nest Plus for the work in between.</span></span>
+              <span class="offer-price"><strong>$199</strong><span>a month</span></span>
+            </span>
+          </a>
+          <a class="offer" href="/coaching/book.html#one-to-one" id="start-one-to-one">
+            <span class="way-pic way-lantern"><img src="/images/one-valley/lantern.webp" alt="" width="560" height="559" loading="lazy" decoding="async" /></span>
+            <span class="offer-body">
+              <span class="offer-text"><span class="ov-offer-name">One-to-one coaching</span><span class="offer-desc">Two private sessions a month, plus the group calls and Nest Plus.</span></span>
+              <span class="offer-price"><strong>$499</strong><span>a month</span></span>
+            </span>
+          </a>
+          <a class="offer" href="/intensive/" id="start-intensive">
+            <span class="way-pic way-mountains"><img src="/images/one-valley/mountains.webp" alt="" width="560" height="170" loading="lazy" decoding="async" /></span>
+            <span class="offer-body">
+              <span class="offer-text"><span class="ov-offer-name">Life Change Intensive</span><span class="offer-desc">Eight live sessions with Luke, online or in person in the Bay Area.</span></span>
+              <span class="offer-price"><strong>$4,999</strong><span>or 3 payments of $1,799</span></span>
+            </span>
+          </a>
+          <a class="offer" href="/retreat/">
+            <span class="way-pic way-night"><img src="/images/one-valley/valley-night.webp" alt="" width="1774" height="887" loading="lazy" decoding="async" /></span>
+            <span class="offer-body">
+              <span class="offer-text"><span class="ov-offer-name">Life Change Retreat</span><span class="offer-desc">Three nights in person, up to 15 people. Lodging, meals and sessions included.</span></span>
+              <span class="offer-price"><strong>$2,499</strong><span>by application</span></span>
+            </span>
+          </a>
         </div>
       </div>
-      <div class="pathfinder-visual-col" aria-hidden="true">
-        <div class="pathfinder-visual-stack" id="pathfinder-visual-stack">
-          <img class="pathfinder-visual is-active" data-pathfinder-visual="0" src="/images/pathfinder/tier-dip-toe.jpg" alt="" width="1200" height="1500" loading="eager" decoding="async" />
-          <img class="pathfinder-visual" data-pathfinder-visual="1" src="/images/pathfinder/tier-still-deciding.jpg" alt="" width="1200" height="1500" loading="lazy" decoding="async" />
-          <img class="pathfinder-visual" data-pathfinder-visual="2" src="/images/pathfinder/tier-dive-in.jpg" alt="" width="1200" height="1500" loading="lazy" decoding="async" />
-          <p class="pathfinder-visual-caption" id="pathfinder-visual-caption">Group coaching</p>
+      <p class="ways-foot">First Flight is for first-timers. Already flown and want one more conversation? <a href="/coaching/book.html#single">A single session is $349.</a> Don't know what kind of help you need yet? <a href="/inner-compass/">Let's discover you, free.</a></p>
+      <p class="chat-note">Quick questions while you browse? Tap the bird to <button type="button" id="pathfinder-chat-trigger">open chat</button>.</p>
+    </div>
+  </section>
+
+  <section id="try-solo">
+    <div class="ov-wrap solo-inner">
+      <div class="solo-copy">
+        <h2 class="ov-h2">Try a minute of Solo.</h2>
+        <p>Raise a chapter of your life for a high season. Lower it for a hard one. Then see what your guide asks you.</p>
+        <p class="ov-solo-ask" id="solo-ask" aria-live="polite">You put “The hard year” down low. Who were you before it, and what came with you out of it?</p>
+        <a class="btn-pine solo-go" href="/solo/">See all eight sessions</a>
+        <p class="solo-ai">Your guide is an AI shaped by Luke's coaching.</p>
+      </div>
+      <div class="solo-stage">
+        <div class="skyline" role="img" aria-label="Painted mountains, one for each chapter of your life, as tall as you set them">
+          <img class="skyline-sky" src="/images/one-valley/skyline-sky.webp" alt="" width="1200" height="326" loading="lazy" decoding="async" />
+          <img class="skyline-peak" data-peak="0" src="/images/one-valley/skyline-peak.webp" alt="" width="1138" height="405" loading="lazy" decoding="async" />
+          <img class="skyline-peak" data-peak="1" src="/images/one-valley/skyline-peak.webp" alt="" width="1138" height="405" loading="lazy" decoding="async" />
+          <img class="skyline-peak" data-peak="2" src="/images/one-valley/skyline-peak.webp" alt="" width="1138" height="405" loading="lazy" decoding="async" />
+          <img class="skyline-peak" data-peak="3" src="/images/one-valley/skyline-peak.webp" alt="" width="1138" height="405" loading="lazy" decoding="async" />
+          <img class="skyline-peak" data-peak="4" src="/images/one-valley/skyline-peak.webp" alt="" width="1138" height="405" loading="lazy" decoding="async" />
+          <img class="skyline-peak" data-peak="5" src="/images/one-valley/skyline-peak.webp" alt="" width="1138" height="405" loading="lazy" decoding="async" />
+          <img class="skyline-forest" src="/images/one-valley/skyline-forest.webp" alt="" width="1200" height="333" loading="lazy" decoding="async" />
+          <span class="sky-dot" data-dot="0"></span>
+          <span class="sky-dot" data-dot="1"></span>
+          <span class="sky-dot" data-dot="2"></span>
+          <span class="sky-dot" data-dot="3"></span>
+          <span class="sky-dot" data-dot="4"></span>
+          <span class="sky-dot" data-dot="5"></span>
+        </div>
+        <div class="lifts">
+          <label><input class="lift" data-lift="0" type="range" min="0" max="100" value="62" aria-label="Childhood" /><span>Childhood</span></label>
+          <label><input class="lift" data-lift="1" type="range" min="0" max="100" value="34" aria-label="Teens" /><span>Teens</span></label>
+          <label><input class="lift" data-lift="2" type="range" min="0" max="100" value="70" aria-label="Twenties" /><span>Twenties</span></label>
+          <label><input class="lift" data-lift="3" type="range" min="0" max="100" value="48" aria-label="Big move" /><span>Big move</span></label>
+          <label><input class="lift" data-lift="4" type="range" min="0" max="100" value="22" aria-label="The hard year" /><span>The hard year</span></label>
+          <label><input class="lift" data-lift="5" type="range" min="0" max="100" value="82" aria-label="Now" /><span>Now</span></label>
         </div>
       </div>
     </div>
-    <p class="ways-in-coaching reveal reveal-delay-3">Need one conversation, not a plan? A single session is $349. <a href="/coaching/book.html#single">Book one session →</a></p>
-    <p class="pathfinder-chat-note reveal reveal-delay-3">
-      Quick questions while you browse? Tap the bird to <button type="button" id="pathfinder-chat-trigger">open chat</button>.
-    </p>
+    <div class="ov-wrap nest-inner" id="paths">
+      <img class="nest-pic" src="/images/one-valley/nest.webp" alt="A woven nest holding three speckled eggs" width="560" height="452" loading="lazy" decoding="async" />
+      <div class="nest-copy">
+        <h2 class="ov-h2">The Nest is where your next step lives.</h2>
+        <p>Your personal dashboard. It holds what you discover and the next step you chose, so it doesn't fade after the session ends.</p>
+      </div>
+      <div class="nest-tiers">
+        <p><strong>Nest, free.</strong> Your full read, My Journey and coaching notes.</p>
+        <p><strong>Nest Plus, $19 a month.</strong> Membership with Solo, your AI guide and every tool. Or $190 a year.</p>
+        <a href="/nest/">Open your free Nest</a>
+      </div>
+    </div>
   </section>
 
-  <div class="divider reveal"><div class="divider-line"></div><span class="divider-glyph">✦</span><div class="divider-line"></div></div>
-  <!-- ══════════════════════════════════
-       TWO PATHS — after the Inner Compass
-  ══════════════════════════════════ -->
-  <section class="pricing-strip story-section nest-showcase" id="paths" aria-labelledby="nest-showcase-title">
-    <div class="nest-showcase-inner reveal reveal-delay-1">
-      <div class="nest-showcase-intro">
-        <p class="section-label">the nest · your personal dashboard</p>
-        <h2 class="story-headline pricing-headline" id="nest-showcase-title">
-          Where your <em>next step lives.</em>
-        </h2>
-        <p class="story-body nest-shot-lede">
-          Whatever you start with, your Nest holds what you discover and the next step you chose, so it doesn't fade after the session ends.
+  <section id="two-degrees">
+    <div class="ov-wrap shift-grid">
+      <img class="shift-pic" alt="A man kneels beside his younger self, a boy with the same curls and clothes and a fine gold edge. The boy points to a path across the valley that forks and climbs." width="1400" height="788" loading="lazy" decoding="async" sizes="(max-width: 1100px) 92vw, 690px" src="/images/one-valley/shift-1400.webp" srcset="/images/one-valley/shift-720.webp 720w, /images/one-valley/shift-1000.webp 1000w, /images/one-valley/shift-1400.webp 1400w" />
+      <div class="shift-words">
+        <h2 class="ov-h2">A 2 degree shift is enough.</h2>
+        <p class="ov-scene">Maybe you used to draw for hours. Before you quit your job and enrol in art school, how about making Tuesday nights yours to draw again?</p>
+      </div>
+      <div class="deg" role="img" aria-label="Two paths leave the same spot. One holds its line, the other turns by two degrees and drifts further away the longer you walk.">
+        <div class="deg-wedge" id="deg-wedge">
+          <img src="/images/one-valley/valley-day.webp" alt="" width="1774" height="887" loading="lazy" decoding="async" />
+        </div>
+        <svg aria-hidden="true" viewBox="0 0 100 100" preserveAspectRatio="none">
+          <g fill="none" stroke-linecap="round">
+            <path d="M4 84H100" stroke="#1D2440" stroke-dasharray="2 10" stroke-width="3" vector-effect="non-scaling-stroke"></path>
+            <path id="deg-rise" d="M4.00 84.00L8.00 83.17L12.00 81.95L16.00 80.53L20.00 78.96L24.00 77.26L28.00 75.46L32.00 73.57L36.00 71.59L40.00 69.54L44.00 67.41L48.00 65.23L52.00 62.98L56.00 60.67L60.00 58.31L64.00 55.90L68.00 53.45L72.00 50.94L76.00 48.39L80.00 45.80L84.00 43.16L88.00 40.49L92.00 37.78L96.00 35.03L100.00 32.24" stroke="#E0A021" stroke-width="5" vector-effect="non-scaling-stroke"></path>
+          </g>
+        </svg>
+        <div class="deg-bird" id="deg-bird">
+          <img src="/images/one-valley/bird-painted.webp" alt="" width="276" height="216" loading="lazy" decoding="async" />
+        </div>
+      </div>
+      <div>
+        <label class="miles-label" for="miles">How far you keep walking</label>
+        <input id="miles" type="range" min="5" max="500" step="5" value="360" />
+        <p class="ov-miles-out" id="miles-out">After <span id="miles-count">360</span> miles, you're <span id="miles-gap">12.6</span> miles from where you were headed.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="call">
+    <picture>
+      <source media="(max-width: 1100px)" srcset="/images/one-valley/night-phone-780.webp 780w, /images/one-valley/night-phone-1186.webp 1186w" sizes="100vw" width="1186" height="941" />
+      <img class="night-scene" alt="At night a boy, edged in gold light, crouches and cups his hands to give his grown-up self a leg up onto a steep rock. The man steps up holding a lantern, looking at the path ahead. A full moon lights the valley." width="1672" height="1051" loading="lazy" decoding="async" sizes="100vw" src="/images/one-valley/night-wide-1672.webp" srcset="/images/one-valley/night-wide-1200.webp 1200w, /images/one-valley/night-wide-1672.webp 1672w" />
+    </picture>
+    <div class="night-copy ov-wrap">
+      <h2 class="ov-h2">Are you ready for Sunday night to feel good again?</h2>
+      <p>Tell me what's been on your mind. We'll spend 30 minutes figuring out whether working together makes sense. No pitch.</p>
+      <a class="btn-chick" href="/book.html#discovery">Book a free chemistry call</a>
+    </div>
+  </section>
+  </main>
+
+  <footer class="newsletter-section" id="journal-letter">
+    <div class="ov-wrap letter-inner">
+      <div class="letter-signup">
+        <h2 class="ov-letter-title">Read a little. Stay for the letter.</h2>
+        <div id="beehiiv-slot" class="beehiiv-slot-wrap">
+          <p class="beehiiv-placeholder">Loading signup form…</p>
+        </div>
+        <p class="beehiiv-fallback" id="beehiiv-fallback" hidden>
+          Form not loading? <a href="https://subscribe-forms.beehiiv.com/8d432d00-8b5d-4842-aca7-682776d54c79" target="_blank" rel="noopener noreferrer">Subscribe to the lil' bird letter</a>
         </p>
       </div>
-
-      <div class="nest-showcase-split">
-        <div class="nest-shot-stage">
-          <picture class="nest-shot nest-shot-day">
-            <source type="image/webp" srcset="/images/home/nest-preview/nest-home-day.webp" />
-            <img
-              src="/images/home/nest-preview/nest-home-day.jpg"
-              alt="The Nest dashboard in day mode: illustrated valley, Your Next Chapter, and companion children"
-              width="1440"
-              height="980"
-              loading="lazy"
-              decoding="async"
-            />
-          </picture>
-          <picture class="nest-shot nest-shot-night">
-            <source type="image/webp" srcset="/images/home/nest-preview/nest-home-night.webp" />
-            <img
-              src="/images/home/nest-preview/nest-home-night.jpg"
-              alt="The Nest dashboard in night mode: moonlit valley, parchment panels, and companion children"
-              width="1440"
-              height="980"
-              loading="lazy"
-              decoding="async"
-            />
-          </picture>
-          <p class="nest-shot-caption">Inside the Nest</p>
-        </div>
-
-        <div class="nest-tiers" role="list">
-          <article class="nest-tier" role="listitem">
-            <p class="nest-tier-kicker">Find your bearings</p>
-            <div class="nest-tier-head">
-              <h3 class="nest-tier-name">Nest</h3>
-              <p class="nest-tier-price">Free</p>
-            </div>
-            <p class="nest-tier-body">A place to start, at your own pace.</p>
-            <ul class="nest-tier-list">
-              <li>Your full Let's discover you read</li>
-              <li>My Journey &amp; short exercises</li>
-              <li>The Glow Map &amp; a getting-started workbook</li>
-              <li>Coaching notes in your inbox</li>
-            </ul>
-          </article>
-
-          <article class="nest-tier is-featured" role="listitem">
-            <p class="nest-tier-kicker">Keep moving between sessions</p>
-            <div class="nest-tier-head">
-              <h3 class="nest-tier-name">Nest Plus</h3>
-              <p class="nest-tier-price">$19/mo</p>
-            </div>
-            <p class="nest-tier-price-note">Or $190 a year · cancel anytime</p>
-            <p class="nest-tier-body">Everything free, plus:</p>
-            <ul class="nest-tier-list">
-              <li>My Guide, shaped by Luke's coaching</li>
-              <li>Life Canvas, how life is going</li>
-              <li>Career Crossroads</li>
-              <li>Relationship Dynamic and Roots &amp; Wings</li>
-              <li>Solo, all eight sessions</li>
-            </ul>
-          </article>
-        </div>
-      </div>
-
-      <div class="nest-showcase-cta">
-        <a class="btn-primary" href="/nest/">Open your free Nest <span aria-hidden="true">→</span></a>
-        <a class="btn-quiet-link" href="/book.html#discovery">Or start with a free chemistry call</a>
-      </div>
-    </div>
-  </section>
-
-  <div class="divider reveal"><div class="divider-line"></div><span class="divider-glyph">✦</span><div class="divider-line"></div></div>
-
-  <!-- ══════════════════════════════════
-       JOURNAL + LETTER
-  ══════════════════════════════════ -->
-  <section class="newsletter-section journal-letter" id="journal-letter">
-    <div class="newsletter-inner">
-      <p class="section-label reveal" style="justify-content:center;">from the letter</p>
-      <h2 class="newsletter-headline reveal reveal-delay-1">Read a little. Stay for the letter.</h2>
-      <p class="newsletter-body reveal reveal-delay-2">Recent notes from the lil' bird letter. Subscribe when you want the next nudge in your inbox.</p>
-
-      <div class="journal-preview reveal reveal-delay-2">
+      <div class="journal-preview">
         <a class="journal-preview-card" href="https://lilbird.beehiiv.com/p/to-give-up-or-not-give-up" target="_blank" rel="noopener noreferrer">
           <span class="journal-preview-cat">Oct 13</span>
           <span class="journal-preview-title">To give up or not give up?</span>
@@ -634,87 +455,53 @@
           <span class="journal-preview-title">The Mirror You Can't Hold for Yourself</span>
         </a>
       </div>
-      <p class="journal-preview-more reveal reveal-delay-2"><a href="https://lilbird.beehiiv.com/" class="inline-link" target="_blank" rel="noopener noreferrer">More from the letter →</a></p>
-
-      <div class="newsletter-embed reveal reveal-delay-3">
-        <div id="beehiiv-slot" class="beehiiv-slot-wrap">
-          <p class="beehiiv-placeholder">Loading signup form…</p>
-        </div>
-        <p class="beehiiv-fallback" id="beehiiv-fallback" hidden>
-          Form not loading? <a href="https://subscribe-forms.beehiiv.com/8d432d00-8b5d-4842-aca7-682776d54c79" target="_blank" rel="noopener noreferrer">Subscribe to the lil' bird letter →</a>
-        </p>
-      </div>
-    </div>
-  </section>
-
-  <!-- ══════════════════════════════════
-       FINAL CTA
-  ══════════════════════════════════ -->
-  <section class="final-section">
-    <div class="final-inner">
-      <img src="/bird-logo.png" alt="lil bird" class="final-bird reveal" data-logo-dark="/bird-logo.png" data-logo-light="/bird-logo-teal.png" width="72" height="72" />
-      <h2 class="final-headline reveal reveal-delay-1">
-        Ready to stop<br/>
-        <em>looping alone?</em>
-      </h2>
-      <p class="final-body reveal reveal-delay-2">
-        If something here hit, let's talk. Thirty minutes, no pitch, just a chance to see whether we're a good fit for getting you unstuck.
-      </p>
-      <a href="/book.html#discovery" class="btn-primary reveal reveal-delay-3" style="display:inline-flex;">
-        Book a free chemistry call →
-      </a>
-    </div>
-  </section>
-
-  <!-- ══════════════════════════════════
-       FOOTER
-  ══════════════════════════════════ -->
-  <footer>
-    <span class="footer-brand">lil' bird</span>
-    <div class="footer-links">
-      <div class="footer-links-row">
+      <div class="letter-links">
         <a href="/about-luke.html">About Luke</a>
         <a href="/articles/">Articles</a>
         <a href="/nest/">Your personal dashboard</a>
         <a href="/inner-compass/">Let's discover you</a>
         <a href="/book.html">Book</a>
-      </div>
-      <div class="footer-links-row footer-links-meta">
         <a href="/privacy.html">Privacy</a>
         <a href="mailto:hello@lilbird.life" id="footer-feedback-link" title="Broken link, typo, bug, or idea">Site feedback</a>
-        <span class="footer-note">lil' bird life coaching LLC</span>
+        <span>lil' bird life coaching LLC</span>
       </div>
     </div>
   </footer>
-<div class="lb-chat-launch">
-  <div class="lb-chat-prompt" aria-hidden="true">
-    <p class="lb-chat-hint"><span class="lb-chat-hint-line1">Questions?</span><span class="lb-chat-hint-line2">He knows this site cold.</span></p>
-    <svg class="lb-chat-arrow-svg" viewBox="0 0 132 58" aria-hidden="true"><path d="M 8 12 C 44 2, 96 8, 122 42" fill="none" stroke="currentColor" stroke-width="2.15" stroke-linecap="round"/></svg>
+
+  <div class="bookbar">
+    <a href="/book.html#discovery">Book a free chemistry call</a>
   </div>
-  <button type="button" id="lb-chat-btn" aria-label="Chat with lil bird">
-    <img src="/bird-logo.png" alt="" data-logo-dark="/bird-logo.png" data-logo-light="/bird-logo-teal.png" />
-    <span class="lb-notif"></span>
-  </button>
-</div>
-<div id="lb-win">
-  <div class="lb-hdr">
-    <img src="/bird-logo.png" alt="" data-logo-dark="/bird-logo.png" data-logo-light="/bird-logo-teal.png" />
-    <div style="flex:1">
-      <div class="lb-hdr-name">lil' bird</div>
-      <div class="lb-hdr-sub"><span class="lb-dot"></span>here with you</div>
+
+  <div class="lb-chat-launch">
+    <div class="lb-chat-prompt" aria-hidden="true">
+      <p class="lb-chat-hint"><span class="lb-chat-hint-line1">Questions?</span><span class="lb-chat-hint-line2">He knows this site cold.</span></p>
+      <svg class="lb-chat-arrow-svg" viewBox="0 0 132 58" aria-hidden="true"><path d="M 8 12 C 44 2, 96 8, 122 42" fill="none" stroke="currentColor" stroke-width="2.15" stroke-linecap="round"/></svg>
     </div>
-    <button type="button" id="lb-close" aria-label="Close chat">✕</button>
+    <button type="button" id="lb-chat-btn" aria-label="Chat with lil bird">
+      <img src="/bird-logo.png" alt="" width="36" height="36" />
+      <span class="lb-notif"></span>
+    </button>
   </div>
-  <div id="lb-msgs"></div>
-  <div class="lb-foot">
-    <textarea id="lb-input" placeholder="say something..." rows="1"></textarea>
-    <button type="button" id="lb-send" aria-label="Send">→</button>
+  <div id="lb-win">
+    <div class="lb-hdr">
+      <img src="/bird-logo.png" alt="" width="32" height="32" />
+      <div style="flex:1">
+        <div class="lb-hdr-name">lil' bird</div>
+        <div class="lb-hdr-sub"><span class="lb-dot"></span>here with you</div>
+      </div>
+      <button type="button" id="lb-close" aria-label="Close chat">✕</button>
+    </div>
+    <div id="lb-msgs"></div>
+    <div class="lb-foot">
+      <textarea id="lb-input" placeholder="say something..." rows="1"></textarea>
+      <button type="button" id="lb-send" aria-label="Send">→</button>
+    </div>
   </div>
-</div>
-<script src="/first-flight-booking.js"></script>
-<script src="/lb-chat-safe.js"></script>
-<script src="/js/lilbird-theme.js?v=20261103a"></script>
-<script src="/js/lilbird-home.js?v=20261210retreat"></script>
-<script src="/js/lilbird-chat.js"></script>
+
+  <script src="/first-flight-booking.js"></script>
+  <script src="/lb-chat-safe.js"></script>
+  <script src="/js/lilbird-home.js?v=20261210retreat"></script>
+  <script src="/js/lilbird-chat.js"></script>
+  <script src="/js/lilbird-one-valley.js?v=20261222live"></script>
 </body>
 </html>
