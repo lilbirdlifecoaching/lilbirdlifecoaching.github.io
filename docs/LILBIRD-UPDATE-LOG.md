@@ -24,6 +24,7 @@ If a change touches pricing, booking, worker logic, or public copy, log it here.
 
 - `decision (explicit, Luke)` Put the One valley homepage live, and use the dawn painting as the link preview image. The night picture is still the stand-in. The day and night switch is gone from the homepage only. Other pages keep the switch.
 - `built in repo` Root `index.html` is the One valley homepage. The previous homepage is saved at `docs/backups/index-before-one-valley.html`. Styles are in `css/lilbird-one-valley.css`, controls in `js/lilbird-one-valley.js`, pictures in `images/one-valley/`. Link preview: `images/one-valley/share-1200x630.jpg`. Prices and booking links are unchanged.
+- `deployed` Live at `https://lilbird.life/` as commit `ff55bd4`. Checked the public page: noindex is gone, the dawn share image is in the link tags, rocks, letters, Beehiiv, chat, and Tag Manager load, and `book.html`, `about-luke.html`, and the career article still use the previous page design. The night picture is still the stand-in. Undo by putting `docs/backups/index-before-one-valley.html` back as `index.html`.
 
 ## 2026-12-10 (Cursor) · Intensive is one-to-one, Life Change Retreat is the group
 

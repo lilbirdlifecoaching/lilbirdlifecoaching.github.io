@@ -12,7 +12,7 @@ If architecture changes, update this file first.
 
 **Agent handoff (Claude / GPT):** start with **`docs/CLAUDE-HANDOFF.md`** for current builds, deploy rules, conversion pass decisions, and Inner Compass lead-gen. In the GitHub repo, keep Master, Handoff, and Update Log under `docs/` so cloud agents can read them (iCloud is not reachable from scheduled runs).
 
-**Homepage in repo (22 Dec 2026):** `v2.0.0-20261222-one-valley`. One valley layout. No day and night switch on the homepage. Other pages keep the switch. Chemistry call remains the main booking link. Previous homepage: `docs/backups/index-before-one-valley.html`. Mark live only after the public page is checked. Inner Compass: `v7.1.0-20260528-phase2-conversion`.
+**Live homepage (22 Dec 2026):** `v2.0.0-20261222-one-valley`. One valley layout. No day and night switch on the homepage. Other pages keep the switch. Chemistry call remains the main booking link. Previous homepage: `docs/backups/index-before-one-valley.html`. Inner Compass: `v7.1.0-20260528-phase2-conversion`.
 
 ---
 

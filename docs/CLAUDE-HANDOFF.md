@@ -5,9 +5,9 @@
 **Last updated:** 2026-12-22 (One valley homepage)  
 **Purpose:** Lock Claude to the latest repo truth, deploy rules, product decisions, and what was just shipped. Treat this file as authoritative over older chat memory. Newer notes below override older "discovery call", "48 hours", and "Group Intensive" wording.
 
-## Homepage going live (22 Dec 2026)
+## Just shipped (22 Dec 2026)
 
-The root homepage is the One valley page. It opens at dawn, moves through daylight and golden hour, and closes at night. There is no day and night switch on the homepage. Other pages still have the switch, and the homepage does not write `lilbird-theme`. Link previews use the dawn painting at `images/one-valley/share-1200x630.jpg`. The night picture is still a stand-in and will be replaced under the same file names. The previous homepage is `docs/backups/index-before-one-valley.html`. Prices and booking links are unchanged. Do not treat this as live until the 2026-12-22 log entry says `deployed`. Full note: that log entry.
+The public homepage is the One valley page. It opens at dawn, moves through daylight and golden hour, and closes at night. There is no day and night switch on the homepage. Other pages still have the switch, and the homepage does not write `lilbird-theme`. Link previews use the dawn painting at `images/one-valley/share-1200x630.jpg`. The night picture is still a stand-in and will be replaced under the same file names. The previous homepage is `docs/backups/index-before-one-valley.html`. Prices and booking links are unchanged. Full note: the 2026-12-22 entry in `docs/LILBIRD-UPDATE-LOG.md`.
 
 ## Just shipped (10 Dec 2026)
 
