@@ -40,11 +40,11 @@
   (function () { try { var q = new URLSearchParams(location.search); if (q.get('from') === 'nest' && q.get('nest')) document.documentElement.classList.add('ic-nest'); } catch (e) {} })();
   /* "One valley" look: ?look=valley turns it on for this tab, ?look=now turns it off. Reads opened from the Nest keep their own look. */
   (function () {
-    var on = false, r = document.documentElement;
+    var on = true, r = document.documentElement;
     try {
       var l = new URLSearchParams(location.search).get('look');
       if (l === 'valley' || l === 'now') sessionStorage.setItem('lilbird-look', l);
-      on = (l || sessionStorage.getItem('lilbird-look')) === 'valley';
+      on = (l || sessionStorage.getItem('lilbird-look')) !== 'now';
     } catch (e) {}
     if (!on || r.classList.contains('ic-nest')) return;
     r.classList.add('valley');
