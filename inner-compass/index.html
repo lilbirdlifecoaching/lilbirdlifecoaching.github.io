@@ -38,6 +38,20 @@
 <script>
   /* Saved read opened from the Nest: show it in the Nest's painted world (css/lilbird-ic-nest.css). */
   (function () { try { var q = new URLSearchParams(location.search); if (q.get('from') === 'nest' && q.get('nest')) document.documentElement.classList.add('ic-nest'); } catch (e) {} })();
+  /* "One valley" look: ?look=valley turns it on for this tab, ?look=now turns it off. Reads opened from the Nest keep their own look. */
+  (function () {
+    var on = false, r = document.documentElement;
+    try {
+      var l = new URLSearchParams(location.search).get('look');
+      if (l === 'valley' || l === 'now') sessionStorage.setItem('lilbird-look', l);
+      on = (l || sessionStorage.getItem('lilbird-look')) === 'valley';
+    } catch (e) {}
+    if (!on || r.classList.contains('ic-nest')) return;
+    r.classList.add('valley');
+    var f = document.createElement('link'); f.rel = 'stylesheet';
+    f.href = 'https://fonts.googleapis.com/css2?family=Sorts+Mill+Goudy:ital@0;1&family=DM+Sans:wght@400;500;600&display=swap';
+    document.head.appendChild(f);
+  })();
 </script>
 <link rel="stylesheet" href="/css/lilbird-tokens.css" />
 <link rel="stylesheet" href="/css/lilbird-theme-chrome.css" />
@@ -2466,6 +2480,7 @@
 <link rel="stylesheet" href="/css/lilbird-deep-profile-theme.css?v=20260917n" />
 <link rel="stylesheet" href="/css/lilbird-ic-nest.css?v=20261105n1" />
   <link rel="stylesheet" href="/css/lilbird-parchment.css?v=20261106p6" />
+  <link rel="stylesheet" href="/css/lilbird-compass-valley.css?v=1" />
   <!-- Google Tag Manager -->
   <script src="/lilbird-gtm-id.js"></script>
   <script src="/lilbird-gtm.js"></script>
@@ -7138,5 +7153,6 @@ window.addEventListener('DOMContentLoaded', function() {
   </div>
 </div>
 
+<script src="/js/lilbird-compass-valley.js?v=1"></script>
 </body>
 </html>
