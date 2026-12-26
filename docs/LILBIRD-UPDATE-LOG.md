@@ -20,6 +20,12 @@ If a change touches pricing, booking, worker logic, or public copy, log it here.
 
 ---
 
+## 2026-12-26 (Cursor) · One valley Inner Compass
+
+- `decision (explicit, Luke)` Put the One valley look live on Inner Compass. Stage 1 added the files with the switch off (`41301c9`). Stage 2 turned the switch on after Luke said "go live".
+- `built in repo` `inner-compass/index.html` now defaults to the new look. `?look=now` still turns it off for that tab. Reads opened from the Nest (`?from=nest`) keep their painted look. Questions, scoring, email, and Workers are unchanged. Undo: set `var on = false` and change `!== 'now'` back to `=== 'valley'`.
+- `deployed` Live at `https://lilbird.life/inner-compass/` as commit `abd8361`. Checked at 1440, 768, and 390: the new look is on with no `look` in the address, Begin opens Star 1 of 7, `?look=now` shows the previous page, a Nest URL keeps its own look, and a Solo `launchToken` still opens the assessment and is cached. A saved-read URL still shows the owner note when not logged in. A real completed read was not opened: that needs a signed-in owner, and a new assessment was not submitted. Undo by changing those two lines back.
+
 ## 2026-12-22 (Cursor) · One valley homepage
 
 - `decision (explicit, Luke)` Put the One valley homepage live, and use the dawn painting as the link preview image. The night picture is still the stand-in. The day and night switch is gone from the homepage only. Other pages keep the switch.
