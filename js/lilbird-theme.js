@@ -15,7 +15,6 @@
   }
 
   function resolveTheme() {
-    if (root.classList.contains('ink')) return 'light';
     var stored = getStored();
     if (stored) return stored;
     // Site default is day; night is an explicit visitor choice.
@@ -42,7 +41,7 @@
     root.style.colorScheme = theme;
 
     var meta = document.querySelector('meta[name="theme-color"]');
-    if (meta) meta.setAttribute('content', theme === 'light' ? '#f5f2eb' : '#1e2028');
+    if (meta) meta.setAttribute('content', root.classList.contains('ink') ? (theme === 'light' ? '#ffffff' : '#171a2b') : (theme === 'light' ? '#f5f2eb' : '#1e2028'));
 
     document.querySelectorAll('[data-logo-dark]').forEach(function (img) {
       var dark = img.getAttribute('data-logo-dark');

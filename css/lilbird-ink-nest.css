@@ -2,7 +2,7 @@
 
 /* top bar and rail */
 html.ink :is(.nest-world-decor, .next-chapter-accents, .nest-brand-rail, .journey-area-count + i) { display: none; }
-html.ink .nest-chrome { position: static; display: flex; align-items: center; justify-content: space-between; gap: 2rem; height: auto; padding: 1.4rem var(--edge); background: #fff; border: 0; box-shadow: none; backdrop-filter: none; }
+html.ink .nest-chrome { position: static; display: flex; align-items: center; justify-content: space-between; gap: 2rem; height: auto; padding: 1.4rem var(--edge); background: var(--paper); border: 0; box-shadow: none; backdrop-filter: none; }
 html.ink .nest-brand { display: flex; align-items: center; gap: .5rem; text-decoration: none; color: var(--ink); }
 html.ink .nest-brand-rail { display: none; }
 html.ink .nest-brand-logo { width: 46px; height: 43px; object-fit: contain; border-radius: 0; background: none; } html.ink .nest-logo-night { display: none; }
@@ -11,9 +11,9 @@ html.ink .journey-product-nav { display: flex; gap: 2rem; background: none; bord
 html.ink .journey-product-nav a { min-height: 44px; display: inline-flex; align-items: center; padding: 0; color: var(--ink); font: 500 1.0625rem/1 var(--sans); text-decoration: none; background: none; border-radius: 0; border-bottom: 2px solid transparent; }
 html.ink .journey-product-nav a[aria-current] { border-color: var(--ink); }
 html.ink .nest-chrome-actions { display: flex; align-items: center; gap: 1rem; } html.ink .nest-account { position: relative; }
-html.ink .nest-account-trigger { display: grid; place-items: center; width: 46px; height: 46px; border-radius: 50%; border: 2px solid var(--ink); background: #fff center / cover; color: var(--ink); font-size: 1.25rem; cursor: pointer; overflow: hidden; }
+html.ink .nest-account-trigger { display: grid; place-items: center; width: 46px; height: 46px; border-radius: 50%; border: 2px solid var(--ink); background: var(--paper) center / cover; color: var(--ink); font-size: 1.25rem; cursor: pointer; overflow: hidden; }
 html.ink .nest-account-trigger img { width: 100%; height: 100%; object-fit: cover; }
-html.ink .nest-account-menu { position: absolute; right: 0; top: calc(100% + .6rem); z-index: 40; display: grid; min-width: 15rem; padding: 1rem 1.25rem; background: #fff; border: 1.5px solid var(--ink); border-radius: 6px; }
+html.ink .nest-account-menu { position: absolute; right: 0; top: calc(100% + .6rem); z-index: 40; display: grid; min-width: 15rem; padding: 1rem 1.25rem; background: var(--paper); border: 1.5px solid var(--ink); border-radius: 6px; }
 html.ink .nest-account-menu[hidden] { display: none !important; }
 html.ink .nest-account-name { font-weight: 600; } html.ink .nest-account-plan { color: var(--quiet); font-size: 1rem; }
 html.ink .nest-account-item { min-height: 44px; padding: .5rem 0; background: none; border: 0; color: var(--ink); font: 400 1.0625rem/1.4 var(--sans); text-align: left; text-decoration: none; cursor: pointer; } html.ink .nest-account-item:hover { color: var(--blue); }
@@ -24,7 +24,7 @@ html.ink .rail-link, html.ink .rail-sublink { box-shadow: none; justify-self: st
 html.ink :is(.rail-link, .rail-solo, .mobile-bar-link, .mobile-more-learn)[hidden] { display: none !important; }
 html.ink .rail-link i { display: none; } html.ink .rail-link:hover, html.ink .rail-sublink:hover { color: var(--blue); }
 html.ink :is(.rail-link.is-active, .rail-link.dash-tab.active, .rail-sublink.active) { color: var(--ink); }
-html.ink :is(.rail-link.is-active, .rail-link.dash-tab.active, .rail-sublink.active) > span, html.ink .rail-sublink.active { background: linear-gradient(var(--bird), var(--bird)) 0 88% / 100% .42em no-repeat; }
+html.ink :is(.rail-link.is-active, .rail-link.dash-tab.active, .rail-sublink.active) > span, html.ink .rail-sublink.active { background: linear-gradient(var(--mark), var(--mark)) 0 88% / 100% .42em no-repeat; }
 html.ink .rail-sub { display: none; padding-left: 1rem; } html.ink .rail-group.is-open .rail-sub { display: grid; }
 html.ink .profile-dot { width: 8px; height: 8px; margin-left: .4rem; border-radius: 50%; background: var(--teal); display: inline-block; }
 
@@ -42,7 +42,7 @@ html.ink .next-chapter-title { font-size: clamp(2.7rem, 5vw, 4.6rem); line-heigh
 html.ink .next-chapter-body { font-size: 1.1875rem; line-height: 1.55; color: var(--ink); margin: 0; max-width: 28em; }
 html.ink .next-chapter-context { padding: .5rem 0; margin: 0; background: none; border: 0; box-shadow: none; } html.ink .next-chapter-context[hidden] { display: none; }
 html.ink .next-chapter-context-title { font-size: 1.6rem; } html.ink .next-chapter-context-body { font-size: 1.0625rem; color: var(--ink); }
-html.ink .next-chapter-context.is-quote .next-chapter-context-body { display: inline; font: italic 400 clamp(1.6rem, 2.5vw, 2.2rem)/1.35 var(--display); background: linear-gradient(var(--bird), var(--bird)) 0 90% / 100% .28em no-repeat; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+html.ink .next-chapter-context.is-quote .next-chapter-context-body { display: inline; font: italic 400 clamp(1.6rem, 2.5vw, 2.2rem)/1.35 var(--display); background: linear-gradient(var(--mark), var(--mark)) 0 90% / 100% .28em no-repeat; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
 html.ink .next-chapter-actions { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem 1.75rem; margin-top: .75rem; }
 html.ink .nest-companions-stage { position: static; width: auto; height: auto; margin: 0; transform: none; opacity: 1; pointer-events: none; }
 html.ink .nest-companions-stage .ink-scene { width: 100%; }
@@ -102,7 +102,7 @@ html.ink .journey-tool-grid { display: grid; grid-template-columns: repeat(2, mi
 html.ink .journey-tool-card { display: grid; justify-items: start; align-content: start; gap: .4rem; padding: 0; background: none; border: 0; border-radius: 0; box-shadow: none; min-height: 0; }
 html.ink .journey-tool-card .ink-scene { width: 100%; max-width: 24rem; aspect-ratio: 10 / 7; object-fit: contain; object-position: 0 100%; margin-bottom: 1rem; }
 html.ink .journey-tool-card h3 { font-size: 1.75rem; margin: 0; } html.ink .journey-tool-card p { margin: 0; color: var(--ink); font-size: 1.0625rem; } html.ink .journey-tool-card p.journey-kicker { color: var(--quiet); font-size: 1rem; }
-html.ink .journey-tool-card .btn-gold { min-height: 44px; padding: .55rem 0 .7rem; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 8' preserveAspectRatio='none'%3E%3Cpath d='M1 5C40 2 70 6 110 4S170 3 199 5' fill='none' stroke='%23214DBA' stroke-width='1.6' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E") 0 100% / 100% 7px no-repeat; color: var(--blue); border-radius: 0; font-weight: 500; }
+html.ink .journey-tool-card .btn-gold { min-height: 44px; padding: .55rem 0 .7rem; background: var(--squiggle) 0 100% / 100% 7px no-repeat; color: var(--blue); border-radius: 0; font-weight: 500; }
 html.ink .journey-tool-card .journey-card-step { font: italic 400 1.25rem/1.45 var(--display); border: 0; padding: 0; }
 html.ink .journey-featured { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, .9fr); column-gap: 3rem; align-items: start; justify-items: start; margin: 2.5rem 0 4rem; padding: 0; background: none; border: 0; border-radius: 0; box-shadow: none; }
 html.ink .journey-featured > * { grid-column: 1; } html.ink .journey-featured .ink-scene { grid-column: 2; grid-row: 1 / 5; align-self: end; } html.ink .journey-featured h4 { font-size: 2rem; margin: .2rem 0 .6rem; } html.ink .journey-featured p { font-size: 1.0625rem; color: var(--ink); } html.ink .journey-featured .journey-kicker { color: var(--quiet); } html.ink .journey-featured .btn { margin-top: 1rem; }
@@ -135,11 +135,11 @@ html.ink .auth-site-back { position: absolute; color: var(--blue); font: 500 1re
 html.ink .auth-plans { display: grid; gap: 1.5rem; margin-top: 3rem; } html.ink .auth-plan { padding: 0; background: none; border: 0; text-align: left; } html.ink .auth-plan :is(strong, b) { font: 400 1.4rem/1.3 var(--display); margin-right: .75rem; } html.ink .auth-plan span { display: block; color: var(--ink); font-size: 1rem; }
 
 /* phone bar */
-html.ink .nest-mobile-bar { display: none; } html.ink .nest-mobile-more { background: #fff; border: 1.5px solid var(--ink); border-radius: 6px; box-shadow: none; padding: .75rem 1.25rem; } html.ink .nest-mobile-more button:not([hidden]) { display: block; width: 100%; min-height: 46px; background: none; border: 0; color: var(--ink); font: 400 1.0625rem/1.4 var(--sans); text-align: left; }
+html.ink .nest-mobile-bar { display: none; } html.ink .nest-mobile-more { background: var(--paper); border: 1.5px solid var(--ink); border-radius: 6px; box-shadow: none; padding: .75rem 1.25rem; } html.ink .nest-mobile-more button:not([hidden]) { display: block; width: 100%; min-height: 46px; background: none; border: 0; color: var(--ink); font: 400 1.0625rem/1.4 var(--sans); text-align: left; }
 @media (max-width: 1000px) {
   html.ink .nest-shell { display: block; } html.ink .nest-rail { display: none; } html.ink .nest-dash { padding-bottom: 9rem; }
-  html.ink .nest-mobile-bar { position: fixed; inset: auto 0 0; z-index: 30; display: flex; justify-content: space-around; padding: .35rem .5rem calc(.35rem + env(safe-area-inset-bottom)); background: #fff; border: 0; border-top: 1.5px solid var(--ink); border-radius: 0; box-shadow: none; }
-  html.ink .mobile-bar-link { flex: 1; display: grid; justify-items: center; align-content: center; min-height: 52px; padding: 0; background: none; border: 0; border-radius: 0; color: var(--quiet); font: 500 1rem/1.2 var(--sans); text-decoration: none; } html.ink .mobile-bar-link i { display: none; } html.ink .mobile-bar-link.is-active { color: var(--ink); } html.ink .mobile-bar-link.is-active span { background: linear-gradient(var(--bird), var(--bird)) 0 88% / 100% .42em no-repeat; }
+  html.ink .nest-mobile-bar { position: fixed; inset: auto 0 0; z-index: 30; display: flex; justify-content: space-around; padding: .35rem .5rem calc(.35rem + env(safe-area-inset-bottom)); background: var(--paper); border: 0; border-top: 1.5px solid var(--ink); border-radius: 0; box-shadow: none; }
+  html.ink .mobile-bar-link { flex: 1; display: grid; justify-items: center; align-content: center; min-height: 52px; padding: 0; background: none; border: 0; border-radius: 0; color: var(--quiet); font: 500 1rem/1.2 var(--sans); text-decoration: none; } html.ink .mobile-bar-link i { display: none; } html.ink .mobile-bar-link.is-active { color: var(--ink); } html.ink .mobile-bar-link.is-active span { background: linear-gradient(var(--mark), var(--mark)) 0 88% / 100% .42em no-repeat; }
   html.ink .nest-mobile-more:not([hidden]) { position: fixed; right: 1rem; bottom: 5.2rem; z-index: 31; display: block; }
 }
 @media (max-width: 760px) {
@@ -154,6 +154,7 @@ html.ink .lc-slider input[type=range] { background-size: 100% 6px !important; ba
 html.ink .product-card :is(.btn-gold, .btn-ember):not([data-upgrade]) { min-height: 44px; padding: .5rem 0; background: none; color: var(--blue); border-bottom: 1.5px solid var(--blue); border-radius: 0; font-weight: 500; } html.ink .product-card code { font: inherit; }
 html.ink .nest-chrome { flex-wrap: wrap; } html.ink .journey-checkin { margin: 1.5rem 0 0; } html.ink .journey-checkin .journey-actions { display: flex; flex-wrap: wrap; gap: .5rem 2rem; margin: 0; } html.ink .journey-checkin .journey-lead { font: 400 1.6rem/1.3 var(--display); margin: 0 0 .75rem; }
 /* welcome film and tour */
-html.ink :is(.nest-welcome-video-panel, .nest-tour-card) { background: #fff; border: 2px solid var(--ink); border-radius: 6px; box-shadow: none; color: var(--ink); } html.ink :is(.nest-welcome-video-kicker, .nest-tour-kicker, .nest-tour-progress) { font: 500 1rem/1.4 var(--sans); letter-spacing: 0; text-transform: none; color: var(--quiet); } html.ink :is(.nest-welcome-video-title, .nest-tour-title) { font: 400 2rem/1.15 var(--display); color: var(--ink); } html.ink :is(.nest-welcome-video-body, .nest-tour-body, .nest-tour-tip) { font: 400 1.0625rem/1.55 var(--sans); color: var(--ink); } html.ink .nest-welcome-video-frame { border-radius: 0; }
+html.ink :is(.nest-welcome-video-panel, .nest-tour-card) { background: var(--paper); border: 2px solid var(--ink); border-radius: 6px; box-shadow: none; color: var(--ink); } html.ink :is(.nest-welcome-video-kicker, .nest-tour-kicker, .nest-tour-progress) { font: 500 1rem/1.4 var(--sans); letter-spacing: 0; text-transform: none; color: var(--quiet); } html.ink :is(.nest-welcome-video-title, .nest-tour-title) { font: 400 2rem/1.15 var(--display); color: var(--ink); } html.ink :is(.nest-welcome-video-body, .nest-tour-body, .nest-tour-tip) { font: 400 1.0625rem/1.55 var(--sans); color: var(--ink); } html.ink .nest-welcome-video-frame { border-radius: 0; }
 html.ink :is(.nest-welcome-video-actions, .nest-tour-actions) button { min-height: 48px; padding: .6rem 1.25rem; font: 600 1rem/1.3 var(--sans); letter-spacing: 0; text-transform: none; border-radius: 6px; } html.ink :is(.nest-welcome-video-actions, .nest-tour-actions) button:not(.btn-gold) { background: none; border: 0; color: var(--blue); }
 @media (max-width: 760px) { html.ink .journey-checkin .journey-actions { display: grid; justify-items: start; } }
+@media (max-width: 760px) { html.ink .nest-chrome-actions { gap: .5rem; } html.ink .journey-product-nav a { font-size: 1rem; } }

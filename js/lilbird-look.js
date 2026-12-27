@@ -52,10 +52,8 @@
     if (!ink) return;
     var links = document.querySelectorAll('link[data-look]');
     for (var i = 0; i < links.length; i++) links[i].media = links[i].getAttribute('data-look') === 'ink' ? 'all' : 'not all';
-    root.setAttribute('data-theme', 'light');
-    root.style.colorScheme = 'light';
     var meta = document.querySelector('meta[name="theme-color"]');
-    if (meta) meta.setAttribute('content', '#ffffff');
+    if (meta) meta.setAttribute('content', root.getAttribute('data-theme') === 'dark' ? '#171a2b' : '#ffffff');
   }
 
   /* Solo tool pages share one skeleton, so the opening drawing is placed here once */
@@ -64,6 +62,8 @@
     var page = document.querySelector('.page');
     if (!ink || !m || !page) return;
     document.body.classList.add('ink-tool');
+    /* inside a session, the bar above the tool already leads back */
+    if (global.self !== global.top) document.body.classList.add('ink-embedded');
     var id = SOLO_TOOLS[m[1]] || m[1];
     var before = page.querySelector('.nav');
     if (before && SIZES[id]) before.insertAdjacentHTML('afterend', '<div class="ink-tool-scene">' + scene(id) + line() + '</div>');

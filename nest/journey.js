@@ -65,6 +65,8 @@ const state = {
   category: '',
   recommendText: '',
   career: null,
+  /** Where the member opened the tool from: '' (the library), 'home' or 'guide' */
+  from: '',
 };
 
 const AREAS = [
@@ -91,6 +93,15 @@ function inkWalk(at, total) {
   if (!look || !look.ink) return '';
   const x = total > 1 ? 4 + (at / (total - 1)) * 90 : 50;
   return '<div class="ink-walk" aria-hidden="true"><img src="/images/ink/bird-sit.webp" alt="" width="343" height="560" style="left:' + x.toFixed(1) + '%">' + look.line() + '</div>';
+}
+
+/* Direction C hides the booking links during an exercise, so the way back says exactly where it goes. */
+function wayBack() {
+  const look = window.LilbirdLook;
+  if (!look || !look.ink) return 'Close without saving';
+  if (state.from === 'home') return '← Back to Home';
+  if (state.from === 'guide') return '← Back to My Guide';
+  return '← Back to the tools';
 }
 
 function host() {
@@ -814,8 +825,9 @@ function careerIntroHtml(tool) {
     ? '<p class="career-handoff">Picking up from your chat in My Guide.</p>'
     : '';
   return (
-    '<div class="journey-exercise career">' +
-      '<button type="button" class="btn btn-outline journey-back" data-close-exercise>Close without saving</button>' +
+    '<div class="journey-exercise career' + (window.LilbirdLook && window.LilbirdLook.ink ? ' is-intro' : '') + '">' +
+      '<button type="button" class="btn btn-outline journey-back" data-close-exercise>' + wayBack() + '</button>' +
+      inkScene(tool.id) + inkLine('is-ground') +
       '<p class="journey-kicker">Work &amp; Purpose · Nest Plus</p>' +
       '<h2>' + escapeHtml(tool.title) + '</h2>' +
       handoff +
@@ -882,7 +894,7 @@ function careerMapHtml() {
   const retryLeft = CAREER_ROUNDS - c.rounds;
   return (
     '<div class="journey-exercise career">' +
-      '<button type="button" class="btn btn-outline journey-back" data-close-exercise>Close without saving</button>' +
+      '<button type="button" class="btn btn-outline journey-back" data-close-exercise>' + wayBack() + '</button>' +
       '<p class="journey-kicker">Career Crossroads · Possibilities</p>' +
       '<h2>Five possibilities to test</h2>' +
       (map.intro ? '<p class="journey-lead">' + escapeHtml(map.intro) + '</p>' : '') +
@@ -928,7 +940,7 @@ function careerPlanHtml() {
   ).join('');
   return (
     '<div class="journey-exercise career">' +
-      '<button type="button" class="btn btn-outline journey-back" data-close-exercise>Close without saving</button>' +
+      '<button type="button" class="btn btn-outline journey-back" data-close-exercise>' + wayBack() + '</button>' +
       '<p class="journey-kicker">Career Crossroads · Next steps</p>' +
       '<h2>Ways to move, and one small experiment</h2>' +
       (plan.reflection ? '<p class="journey-lead">' + escapeHtml(plan.reflection) + '</p>' : '') +
@@ -1190,7 +1202,7 @@ function introHtml(tool) {
   if (isExplorer(tool)) return hasPlus() ? careerIntroHtml(tool) : careerUpsellHtml(tool);
   return (
     '<div class="journey-exercise is-intro">' +
-      '<button type="button" class="btn btn-outline journey-back" data-close-exercise>Close without saving</button>' +
+      '<button type="button" class="btn btn-outline journey-back" data-close-exercise>' + wayBack() + '</button>' +
       inkScene(tool.id) + inkLine('is-ground') +
       '<p class="journey-kicker">' + escapeHtml(categoryLabel(tool.category)) + '</p>' +
       '<h2>' + escapeHtml(tool.title) + '</h2>' +
@@ -1209,7 +1221,7 @@ function exerciseHtml(tool) {
   const optional = stage.optional ? '<p class="journey-empty">Optional. Leave this blank if nothing comes.</p>' : '';
   return (
     '<div class="journey-exercise">' +
-      '<button type="button" class="btn btn-outline journey-back" data-close-exercise>Close without saving</button>' +
+      '<button type="button" class="btn btn-outline journey-back" data-close-exercise>' + wayBack() + '</button>' +
       inkWalk(state.stage, tool.stages.length + 1) +
       '<p class="journey-kicker">' + escapeHtml((state.stage + 1) + ' of ' + tool.stages.length + ' · ' + stage.label) + '</p>' +
       '<h2>' + escapeHtml(stage.title) + '</h2>' +
@@ -1240,6 +1252,7 @@ function completionHtml(tool) {
   const reflectLabel = state.insight ? 'Another perspective' : 'Reflect with lil\' bird';
   return (
     '<div class="journey-exercise is-done">' +
+      (window.LilbirdLook && window.LilbirdLook.ink ? '<button type="button" class="btn btn-outline journey-back" data-close-exercise>' + wayBack() + '</button>' : '') +
       inkWalk(1, 2) +
       '<p class="journey-kicker">' + escapeHtml(tool.title) + '</p>' +
       '<h2>' + escapeHtml(tool.completionTitle) + '</h2>' +
@@ -1342,6 +1355,7 @@ function readStage() {
 }
 
 function startTool(toolId, options = {}) {
+  state.from = options.from || '';
   session.invalidate();
   const tool = toolById(toolId);
   state.career = tool && tool.explorer ? freshCareer(options.handoff || '') : null;
@@ -1376,8 +1390,21 @@ function beginStages() {
   render();
 }
 
+/* Put the member back where they opened the tool, not at the top of the page. New look only. */
+function returnTo(from, toolId) {
+  if (!window.LilbirdLook || !window.LilbirdLook.ink) return;
+  if (from === 'home' && window.__nestGoHome) { window.__nestGoHome(); window.scrollTo(0, 0); return; }
+  if (from === 'guide' && host()) { host().setTab('ask'); return; }
+  const button = toolId && document.querySelector('.journey-tool-card [data-start-tool="' + toolId + '"], .journey-tool-card [data-redo-tool="' + toolId + '"]');
+  const spot = (button && button.closest('.journey-tool-card')) || document.getElementById('journey-tools');
+  if (spot) requestAnimationFrame(() => { spot.scrollIntoView({ block: button ? 'center' : 'start' }); if (button) button.focus({ preventScroll: true }); });
+}
+
 function closeExercise() {
   if (!confirmLeaveExercise('Close this exercise without saving?')) return;
+  const from = state.from;
+  const lastTool = state.toolId;
+  state.from = '';
   session.invalidate();
   state.mode = 'home';
   state.stage = 0;
@@ -1389,6 +1416,7 @@ function closeExercise() {
   state.status = '';
   state.career = null;
   render();
+  returnTo(from, lastTool);
 }
 
 /** True while a tool is open and answers are still only in memory (not yet saved). */
@@ -1933,6 +1961,9 @@ window.LilbirdJourney = {
     return isExerciseInProgress();
   },
   openTool(toolId, options = {}) {
+    const app = document.getElementById('view-dashboard');
+    const area = app ? app.dataset.nestArea : '';
+    const from = area === 'home' || area === 'guide' ? area : '';
     host()?.setTab('journey');
     if (
       !options.forceNew &&
@@ -1951,7 +1982,7 @@ window.LilbirdJourney = {
       viewToolReflection(saved.id);
       return;
     }
-    startTool(toolId, { handoff: options.handoff || '' });
+    startTool(toolId, { handoff: options.handoff || '', from });
   },
   latestReflectionForTool(toolId) {
     return latestReflectionForTool(toolId);
