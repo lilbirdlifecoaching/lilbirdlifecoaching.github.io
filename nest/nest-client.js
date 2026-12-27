@@ -624,8 +624,10 @@
         syncGuideAccess();
       }
       dashboardSettled = true;
+      // Read the tab again: goHome() above closes it, and the old value would mark
+      // the area as Learn & grow and hide the whole Home screen.
       syncNestAreaFromTab(
-        arrival.get('tab') || (journeyBusy ? 'journey' : canvasCheckinBusy() ? 'canvas' : currentTab || null)
+        arrival.get('tab') || (journeyBusy ? 'journey' : canvasCheckinBusy() ? 'canvas' : activeDashTab() || null)
       );
       document.dispatchEvent(new CustomEvent('lilbird-nest-ready', { detail: { user: currentUser } }));
     } catch (err) {
