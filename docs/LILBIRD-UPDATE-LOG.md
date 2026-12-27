@@ -20,6 +20,12 @@ If a change touches pricing, booking, worker logic, or public copy, log it here.
 
 ---
 
+## 2026-12-27 (Cursor) · Direction C Nest and Solo, on for everyone
+
+- `decision (explicit, Luke)` Take the Direction C Nest and Solo look live. Inner Compass and the site wait for the next brief.
+- `built in repo` `INK_FOR_EVERYONE` is `true`. `?look=now` still turns the new look off for that tab. `?look=ink` turns it back on. Asset versions on `lilbird-look.js` and the four `lilbird-ink-*.css` files are `v=2`. Homepage and Inner Compass are unchanged. Undo: set `INK_FOR_EVERYONE` back to `false`.
+- `deployed` Live on `main` as commit `8abb460`. Checked `https://lilbird.life/nest/`, `/solo/`, and Glow Map with no `look` in the address: the new look is on, including Nest at 390. The Nest link on the homepage opens the new look. Glow Map sliders still move. `?look=now` shows the previous Solo page. The homepage is still One valley. Inner Compass is still One valley, Begin opens Star 1 of 7, and a Nest URL keeps its own look. The signed-in Nest Home screen was not checked. The sitting bird on the Journey and Solo progress lines was left as it is.
+
 ## 2026-12-27 (Cursor) · Direction C Nest and Solo, switched off
 
 - `decision (explicit, Luke)` Deploy the Direction C Nest, Tools for the Tangle, and Solo work. The new look stays off until Luke says "go live".
