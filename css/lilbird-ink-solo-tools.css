@@ -1,0 +1,50 @@
+/* lil' bird, Direction C: the fifteen Solo tool pages. Needs lilbird-ink-base.css.
+   They share one skeleton (.page, .nav, .eyebrow, h1, .intro, .save-row), so most of this applies to all of them. */
+html.ink[data-theme] body { --session-col: var(--blue); --session-dim: transparent; --session-border: var(--hair); background: #fff; }
+html.ink .page { max-width: 860px; margin: 0 auto; padding: 1.5rem 1.25rem 7rem; background: none; border: 0; box-shadow: none; filter: none; } html.ink .page::before, html.ink .page::after { display: none; }
+html.ink .particles, html.ink .nav-bird { display: none; } html.ink .nav { padding: 0; margin: 0 0 1rem; background: none; border: 0; } html.ink .nav-left { font: 500 1rem/1.4 var(--sans); letter-spacing: 0; text-transform: none; color: var(--quiet); }
+html.ink .ink-tool-scene { margin: 0 0 2.5rem; } html.ink .ink-tool-scene .ink-scene { width: min(100%, 34rem); margin: 0 0 0 auto; } html.ink .ink-tool-scene .ink-line { margin: -10px 0 0; }
+html.ink .page h1 { font-size: clamp(2.5rem, 6vw, 4.2rem); font-style: normal; line-height: 1.05; margin: .25rem 0 1rem; } html.ink :is(.intro, .tool-desc, .intro-text) { font-size: 1.1875rem; line-height: 1.55; color: var(--ink); max-width: 34em; margin: 0 0 3rem; }
+
+/* no boxes */
+html.ink :is(.vine-card, .truth-card, .stop-card, .mode-card, .compass-card, .brave-card, .why-card, .panel, .prompt-card, .reflection, .reflection-card, .reflection-area, .layer-card, .intention-card, .section, .section-card, .portrait-strip, .preview-card, .preview-section, .chart-wrap, .slider-row, .points-panel, .timeline-wrap, .instructions, .col, .unplaced, .unplaced-area, .deep-profile-card, .saved-card, .return-card, .path-tabs, .speaker-bubble, .prompt-bubble, .opening-prompt, .summary-item, .prev-item, .forest-visual, .compass-visual, .person-entry, .entry, .entry-item, .chapter-nudge) { padding: 0; background: none !important; border: 0; border-radius: 0; box-shadow: none; filter: none; }
+html.ink :is(.vines, .stops, .modes, .layers, .sliders, .compass-grid) { display: grid; gap: 3.5rem; margin: 0 0 3.5rem; } html.ink :is(.truth-card, .brave-card, .reflection, .reflection-card, .intention-card, .section, .section-card) { margin: 0 0 3.5rem; }
+html.ink :is(.vine-glyph, .stop-icon, .mode-emoji, .layer-icon, .section-icon, .col-icon, .chip-icon, .path-tab-icon, .completion-glyph, .speaker-avatar, .prompt-avatar) { display: none; }
+
+/* the question is the biggest thing after the title */
+html.ink :is(.vine-question, .compass-question, .prompt-card, .speaker-bubble, .prompt-bubble, .brave-prompt, .reflection-prompt, .truth-prompt, .intention-prompt, .mode-name, .stop-name, .layer-title, .section-title, .col-title, .slider-name, .quadrant-name) { font: 400 1.6rem/1.3 var(--display) !important; font-style: normal !important; letter-spacing: 0; text-transform: none; color: var(--ink) !important; margin: 0 0 .5rem; }
+html.ink :is(.vine-label, .truth-label, .brave-label, .reflection-label, .intention-label, .compass-dir, .stop-label, .stop-year, .mode-sub, .layer-sub, .section-subtitle, .section-num, .col-sub, .field-label, .response-label, .progress-label, .slider-row-label, .slider-type, .axis-label, .axis-x-label, .axis-y-label, .quadrant-label, .unplaced-label, .bar-label, .portrait-label, .preview-label, .saved-label, .return-label, .summary-label, .birth-hint, .save-info, .legend-item, .instruction-chip, .chip-count, .popover-label, .modal-type-tag, .tl-label, .path-tab-hint) { font: 500 1rem/1.45 var(--sans) !important; font-style: normal; letter-spacing: 0; text-transform: none; color: var(--quiet) !important; background: none; border: 0; padding: 0; }
+html.ink :is(.slider-desc, .mode-desc, .layer-desc, .section-desc, .col-desc, .quadrant-hint, .stop-note, .portrait-note, .portrait-text, .preview-content, .return-desc, .assessment-note, .type-helper-desc, .summary-a, .summary-q, .prev-response, .prev-question, .entry-text, .person-note, .empty-hint, .point-note, #last-saved-note) { font-size: 1.0625rem; line-height: 1.55; font-style: normal; color: var(--ink); }
+html.ink :is(.slider-value, .slider-val, .bar-pct, .point-year) { font: 400 1.75rem/1 var(--display) !important; color: var(--ink) !important; }
+html.ink .cols, html.ink .two-col { gap: 3.5rem; }
+
+/* small actions inside a tool */
+html.ink :is(.btn-add, .btn-add-person, .btn-add-entry, .btn-edit, .btn-edit-answer, .btn-return, .btn-start-over, .btn-cancel, .btn-generate, .btn-do-assessment, .pop-btn, .skip-link) { min-height: 44px; padding: .5rem 0; background: none; border: 0; border-bottom: 1.5px solid var(--blue); border-radius: 0; color: var(--blue); font: 500 1.0625rem/1.4 var(--sans); letter-spacing: 0; text-transform: none; cursor: pointer; }
+html.ink :is(.entry-remove, .person-remove, .chip-remove, .point-remove, .chip-act-btn) { min-width: 44px; min-height: 44px; background: none; border: 0; color: var(--quiet); font-size: 1rem; cursor: pointer; opacity: 1; }
+html.ink :is(.chip, .person-chip, .type-chip, .chapter-chip, .path-tab) { min-height: 44px; padding: .5rem 1rem; background: #fff; border: 1.5px solid var(--ink); border-radius: 6px; color: var(--ink); font: 500 1.0625rem/1.4 var(--sans); letter-spacing: 0; text-transform: none; } html.ink :is(.type-chip, .chapter-chip, .path-tab):is(.active, .selected, [aria-pressed=true], [aria-selected=true]) { background: var(--bird); }
+html.ink .quadrant { padding: 1.25rem; background: #fff !important; border: 1px solid var(--ink); border-radius: 0; min-height: 11rem; } html.ink .matrix-grid { gap: 0; border: 1px solid var(--ink); }
+html.ink .modal { background: #fff; border: 2px solid var(--ink); border-radius: 6px; box-shadow: none; } html.ink .point-popover { background: #fff; border: 1.5px solid var(--ink); border-radius: 6px; box-shadow: none; }
+
+/* drawings made by code: black lines, words you can read */
+html.ink .page svg:not(.ink-line) text { font-family: var(--sans) !important; fill: var(--ink) !important; opacity: 1 !important; }
+html.ink :is(.bar-track, .snap-bar-track) { background: var(--hair); height: 6px; border-radius: 0; } html.ink .bar-fill { border-radius: 0; }
+
+html.ink .save-row, html.ink .save-section { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-start; gap: .75rem 1.75rem; padding: 0; margin: 4rem 0 0; background: none; border: 0; } html.ink .save-actions { display: flex; flex-direction: row-reverse; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: .75rem 1.75rem; } html.ink .save-status { order: 2; color: var(--teal); }
+html.ink .tool-mic-fab { background: #fff; border: 2px solid var(--ink); color: var(--ink); box-shadow: none; }
+@media (max-width: 600px) { html.ink .page { padding-bottom: 5rem; } html.ink :is(.vines, .stops, .modes, .layers, .sliders, .compass-grid) { gap: 2.75rem; } }
+
+html.ink .tool-eyebrow::before { display: none; }
+html.ink .page :is(input:not([type=range]):not([type=checkbox]):not([type=radio]):not([type=file]), select) { min-height: 48px; padding: .4rem 0; border: 0; border-bottom: 1.5px solid var(--ink); border-radius: 0; background: #fff; color: var(--ink); font: 400 1.0625rem/1.4 var(--sans); }
+html.ink .page > .nav .nav-back { margin-left: auto; }
+html.ink .page ::placeholder { font-size: inherit; }
+html.ink .page svg:not(.ink-line) { overflow: visible; }
+html.ink #glow-svg { width: min(100%, 34rem); max-width: none; height: auto; }
+html.ink .points-col :is(h3, h4, .points-title, .col-head) { font: 400 1.4rem/1.3 var(--display) !important; color: var(--ink) !important; letter-spacing: 0; text-transform: none; }
+html.ink .chapter-nudge, html.ink .birth-row label { font: 400 1rem/1.5 var(--sans); color: var(--ink); }
+html.ink :is(.stop-card, .stops)::before, html.ink :is(.stop-card, .stops)::after { display: none !important; }
+html.ink :is(.btn-add, .btn-add-entry, .btn-add-person) { background: none !important; color: var(--blue) !important; }
+html.ink :is(.why-label, .type-helper-title, .commitment-num, .save-indicator, .path-tab-label) { font: 500 1rem/1.45 var(--sans) !important; letter-spacing: 0; text-transform: none; color: var(--ink) !important; }
+html.ink .why-card p, html.ink .why-card { font-size: 1.0625rem; line-height: 1.55; color: var(--ink); } html.ink .actions { display: flex; flex-wrap: wrap; gap: .75rem 1.75rem; align-items: center; } html.ink .actions > * { flex: none; } html.ink .skip-row { text-align: left; }
+html.ink .speaker-bubble :is(strong, em, span) { color: var(--ink) !important; } html.ink .save-section .save-actions { margin: 0; }
+html.ink #forest-svg { width: min(100%, 36rem); max-width: none; height: auto; margin-bottom: 3.5rem; }
+html.ink .chart-legend .legend-item:first-child .legend-dot { background: #6E9B57 !important; }

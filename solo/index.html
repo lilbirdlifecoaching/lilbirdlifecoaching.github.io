@@ -4,6 +4,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <script src="/js/lilbird-look.js?v=1"></script>
   <script>
     (function(){
       var k='lilbird-theme', s=null;
@@ -17,7 +18,7 @@
   <meta name="robots" content="index, follow" />
   <meta name="description" content="Life Change Sessions: Solo. Eight self-paced sessions with an AI coaching guide, interactive tools, and a Full Flight Plan. Included with Nest Plus, $19 a month." />
   <link rel="stylesheet" href="/css/lilbird-tokens.css" />
-  <link rel="stylesheet" href="/css/lilbird-theme-chrome.css" />
+  <link data-look="old" rel="stylesheet" href="/css/lilbird-theme-chrome.css" />
   <title>Life Change Sessions: Solo · lil' bird</title>
   <link rel="icon" type="image/png" href="/bird-logo.png" />
   <link rel="canonical" href="https://lilbird.life/solo/" />
@@ -991,12 +992,15 @@
       .solo-landing-cta-row .btn-purchase { width: 100%; }
     }
   </style>
-  <link rel="stylesheet" href="/css/lilbird-solo-theme.css?v=20260922b" />
-  <link rel="stylesheet" href="/css/lilbird-solo-journal.css?v=20261106s6" />
-  <link rel="stylesheet" href="/css/lilbird-parchment.css?v=20261106p6" />
-  <link rel="stylesheet" href="/css/lilbird-solo-open-book.css?v=20261109a" />
-  <link rel="stylesheet" href="/css/lilbird-solo-home-book.css?v=20261106a" />
-  <link rel="stylesheet" href="/css/lilbird-course-world.css?v=20261130b1" />
+  <link data-look="old" rel="stylesheet" href="/css/lilbird-solo-theme.css?v=20260922b" />
+  <link data-look="old" rel="stylesheet" href="/css/lilbird-solo-journal.css?v=20261106s6" />
+  <link data-look="old" rel="stylesheet" href="/css/lilbird-parchment.css?v=20261106p6" />
+  <link data-look="old" rel="stylesheet" href="/css/lilbird-solo-open-book.css?v=20261109a" />
+  <link data-look="old" rel="stylesheet" href="/css/lilbird-solo-home-book.css?v=20261106a" />
+  <link data-look="old" rel="stylesheet" href="/css/lilbird-course-world.css?v=20261130b1" />
+  <link data-look="ink" media="not all" rel="stylesheet" href="/css/lilbird-ink-base.css?v=1" />
+  <link data-look="ink" media="not all" rel="stylesheet" href="/css/lilbird-ink-solo.css?v=1" />
+  <script>window.LilbirdLook && LilbirdLook.apply();</script>
   <script>document.documentElement.classList.add('solo-journal');</script>
   <!-- Google Tag Manager -->
   <script src="/lilbird-gtm-id.js"></script>
@@ -2071,6 +2075,7 @@
       document.getElementById('view-dashboard').setAttribute('data-course-state', bookState);
       document.getElementById('home-book-title').textContent = bookState === 'complete' ? 'Your full flight.' : bookState === 'start' ? 'Your first step.' : bookState === 'waiting' ? 'Room to reflect.' : 'Your next chapter.';
       renderBookCourseNavigation('dash-book-session-list', 'dash-book-progress', courseFocus.session ? courseFocus.session.number : null);
+      if (window.LilbirdLook && LilbirdLook.ink) document.querySelector('.home-book-illustration').innerHTML = LilbirdLook.scene(LilbirdLook.sessions[isCourseComplete() ? 7 : courseFocus.session ? courseFocus.session.number : 0]) + LilbirdLook.line();
       const name = userProfile?.full_name?.split(' ')[0] || '';
       const hour = new Date().getHours();
       const greeting = hour < 12 ? 'Good morning' : hour < 17 ? 'Good afternoon' : 'Good evening';
@@ -2151,7 +2156,8 @@
       const numColor = status === 'locked' ? 'var(--text-muted)' : session.color;
       const iconColor = status === 'locked' ? 'var(--text-muted)' : status === 'complete' ? '#7a9e7e' : session.color;
       const num = session.number === 0 ? '✦' : String(session.number).padStart(2,'0');
-      return '<div class="session-card ' + status.replace('_','-') + '" data-session="' + session.number + '"><div class="session-num" style="background:' + numBg + ';color:' + numColor + ';">' + num + '</div><div class="session-content"><div class="session-eyebrow" style="color:' + numColor + '">' + session.tag + '</div><div class="session-title">' + session.title + '</div><div class="session-teaser">' + session.teaser + '</div>' + timerHtml + '</div><div class="session-status"><div class="status-icon" style="color:' + iconColor + '">' + s.icon + '</div><div class="status-pill ' + s.pill + '">' + s.label + '</div></div></div>' + bypassHtml;
+      const sceneHtml = window.LilbirdLook && LilbirdLook.ink ? '<div class="ink-session-scene" aria-hidden="true">' + LilbirdLook.scene(LilbirdLook.sessions[session.number]) + '</div>' : '';
+      return '<div class="session-card ' + status.replace('_','-') + '" data-session="' + session.number + '">' + sceneHtml + '<div class="session-num" style="background:' + numBg + ';color:' + numColor + ';">' + num + '</div><div class="session-content"><div class="session-eyebrow" style="color:' + numColor + '">' + session.tag + '</div><div class="session-title">' + session.title + '</div><div class="session-teaser">' + session.teaser + '</div>' + timerHtml + '</div><div class="session-status"><div class="status-icon" style="color:' + iconColor + '">' + s.icon + '</div><div class="status-pill ' + s.pill + '">' + s.label + '</div></div></div>' + bypassHtml;
     }
 
     function renderPurchaseGate() {
@@ -2504,7 +2510,7 @@
           var isDone = openedTools[k] || false;
           var snapHtml = (isDone && snapData) ? ('<div class="tool-item-snap">' + renderToolSnapshot(k, snapData).replace('<div class="tool-snapshot">', '').replace(/<\/div>\s*$/, '') + '</div>') : '';
           var doneStyle = isDone ? ' style="color:var(--session-col);opacity:1"' : '';
-          var iconHtml = k ? '<svg class="tool-icon" aria-hidden="true" focusable="false"><use href="/solo/assets/tool-icons.svg#' + k + '"></use></svg>' : '';
+          var iconHtml = (k && window.LilbirdLook && LilbirdLook.ink && LilbirdLook.scene(LilbirdLook.soloTool(k))) || (k ? '<svg class="tool-icon" aria-hidden="true" focusable="false"><use href="/solo/assets/tool-icons.svg#' + k + '"></use></svg>' : '');
           return '<div role="button" tabindex="0" onkeydown="if(event.key===&quot;Enter&quot;||event.key===&quot; &quot;){event.preventDefault();this.click()}" class="tool-item clickable' + (isDone ? ' tool-done' : '') + '" data-tool-key="' + (k||'') + '" onclick="' + oc + '">' + iconHtml + '<span>' + t.name + '</span><span class="tool-tag"' + doneStyle + '>' + (isDone ? 'Saved' : t.tag) + '</span></div>' + snapHtml;
         }).join('') + '</div></div>' : '';
 
@@ -2517,7 +2523,7 @@
           '<span class="sheet-title">Session info</span>' +
           '<button type="button" class="btn-close-session-info" id="btn-close-session-info">Close</button>' +
         '</div>' +
-        '<div class="book-course-label">The Solo Course</div><div class="session-tag-label">' + (session.number === 0 ? 'Orientation' : 'Session ' + session.number) + '</div><h1>' + session.title + '</h1><p class="session-info-desc">' + session.desc + '</p><div class="book-illustration-space" aria-hidden="true"></div>' + videoHtml +
+        '<div class="book-course-label">The Solo Course</div><div class="session-tag-label">' + (session.number === 0 ? 'Orientation' : 'Session ' + session.number) + '</div><h1>' + session.title + '</h1><p class="session-info-desc">' + session.desc + '</p>' + (window.LilbirdLook && LilbirdLook.ink ? '<div class="ink-session-hero">' + LilbirdLook.scene(LilbirdLook.sessions[session.number]) + LilbirdLook.line() + '</div>' : '') + '<div class="book-illustration-space" aria-hidden="true"></div>' + videoHtml +
         '<div class="session-meta-row"><div class="meta-item"><span class="meta-label">Session</span><span class="meta-value">' + (session.number===0?'Orientation':'0'+session.number+' of 07') + '</span></div><div class="meta-item"><span class="meta-label">Duration</span><span class="meta-value">' + session.duration + '</span></div>' +
         (session.tools.length ? '<div class="meta-item"><span class="meta-label">Tools</span><span class="meta-value">' + session.tools.length + ' tools</span></div>' : '') + '</div>' + toolsHtml;
       document.querySelector('.session-main').classList.remove('book-reflecting');
@@ -2723,9 +2729,18 @@
       return svg;
     }
 
+    // Direction C look: the page scrolls instead of the message box, so bring the newest message into view.
+    function followChat(target) {
+      if (!(window.LilbirdLook && LilbirdLook.ink)) return;
+      if (!document.querySelector('.session-main.book-reflecting')) return;
+      var m = document.getElementById('chat-messages');
+      var el = target || (m && m.lastElementChild);
+      if (el) el.scrollIntoView({ block: 'nearest' });
+    }
     function scrollChatToBottom() {
       var m = document.getElementById('chat-messages');
       if (m) m.scrollTop = m.scrollHeight;
+      followChat();
     }
 
     function scrollChatToToolCard(toolKey) {
@@ -2739,6 +2754,7 @@
       if (target) {
         var cRect = msgs.getBoundingClientRect(), tRect = target.getBoundingClientRect();
         msgs.scrollTop = msgs.scrollTop + (tRect.top - cRect.top) - 80;
+        followChat(target);
       } else {
         scrollChatToBottom();
       }
@@ -3047,7 +3063,7 @@
       }
       if (toolMatch && role==='assistant') { var tk=toolMatch[1], ti=TOOL_MAP[tk]; if (ti) setTimeout(function(){if (!isMessageCurrent()) return; renderToolCard(tk,ti,el);}, cleanContent?400:0); }
       if (/\[COMPLETE\]/.test(msgContent) && role==='assistant') { var _sStatus = activeSession && sessionData.find(function(s){return s.session_number===activeSession.number;})?.status; if (_sStatus !== 'complete') { setTimeout(function(){ if (!isMessageCurrent()) return; var p=document.getElementById('complete-panel'); if(p) p.classList.add('visible'); },600); } }
-      if (scrollMode !== false) el.scrollTop = el.scrollHeight;
+      if (scrollMode !== false) { el.scrollTop = el.scrollHeight; followChat(); }
     }
 
     // ── TOOL SNAPSHOT RENDERER ────────────────────────────────
@@ -3389,7 +3405,7 @@
       var el=document.getElementById('chat-messages'),wrap=document.createElement('div');
       wrap.className='typing-indicator'; wrap.id='typing-indicator';
       wrap.innerHTML='<div class="msg-avatar" style="background:var(--session-col);width:28px;height:28px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:0.8rem;flex-shrink:0;margin-top:2px;">'+(activeSession?.emoji||'🪶')+'</div><div class="typing-dots"><span></span><span></span><span></span></div>';
-      el.appendChild(wrap); el.scrollTop=el.scrollHeight;
+      el.appendChild(wrap); el.scrollTop=el.scrollHeight; followChat();
     }
 
     function hideTyping() { var el=document.getElementById('typing-indicator'); if(el) el.remove(); }
@@ -3697,7 +3713,7 @@
       micBtn.addEventListener('click', () => { active ? stop() : start(); });
     })();
   </script>
-  <script src="/js/lilbird-theme.js"></script>
+  <script src="/js/lilbird-theme.js?v=2"></script>
   <script src="/js/lilbird-theme-nav.js"></script>
 </body>
 </html>

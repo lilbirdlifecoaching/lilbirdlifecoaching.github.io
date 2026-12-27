@@ -15,6 +15,7 @@
   }
 
   function resolveTheme() {
+    if (root.classList.contains('ink')) return 'light';
     var stored = getStored();
     if (stored) return stored;
     // Site default is day; night is an explicit visitor choice.

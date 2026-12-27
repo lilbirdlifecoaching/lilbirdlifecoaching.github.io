@@ -76,6 +76,23 @@ const AREAS = [
   { id: 'work', label: 'Work & Purpose', blurb: 'What the work is asking of you.', icon: 'ti-briefcase', tone: 'violet' },
 ];
 
+/* Direction C look. Returns '' unless the ink look is on. */
+function inkScene(id, className) {
+  const look = window.LilbirdLook;
+  return look && look.ink ? look.scene(id, className) : '';
+}
+function inkLine(className) {
+  const look = window.LilbirdLook;
+  return look && look.ink ? look.line(className) : '';
+}
+/* The bird walks along the line as the person goes. Decorative: the words above it say "2 of 5". */
+function inkWalk(at, total) {
+  const look = window.LilbirdLook;
+  if (!look || !look.ink) return '';
+  const x = total > 1 ? 4 + (at / (total - 1)) * 90 : 50;
+  return '<div class="ink-walk" aria-hidden="true"><img src="/images/ink/bird-sit.webp" alt="" width="343" height="560" style="left:' + x.toFixed(1) + '%">' + look.line() + '</div>';
+}
+
 function host() {
   return window.__nestJourneyHost || null;
 }
@@ -245,6 +262,7 @@ function toolCardHtml(item) {
   if (!saved) {
     return (
       '<article class="journey-tool-card">' +
+        inkScene(item.id) +
         '<p class="journey-kicker">' + escapeHtml(categoryLabel(item.category)) + ' · ' + escapeHtml(item.minutes) + '</p>' +
         '<h3>' + escapeHtml(item.title) + (item.plus ? ' <span class="journey-plus-tag">Nest Plus</span>' : '') + '</h3>' +
         '<p>' + escapeHtml(item.description) + '</p>' +
@@ -261,6 +279,7 @@ function toolCardHtml(item) {
     : '<p class="journey-kicker">Saved</p>';
   return (
     '<article class="journey-tool-card is-saved">' +
+      inkScene(item.id) +
       when +
       '<h3>' + escapeHtml(item.title) + '</h3>' +
       step +
@@ -278,7 +297,7 @@ function areaGridHtml() {
     const count = searchTools('', area.id).length;
     const tools = count === 1 ? '1 tool' : count + ' tools';
     return '<button type="button" class="journey-area tone-' + area.tone + '" data-area="' + escapeHtml(area.id) + '">' +
-      '<i class="ti ' + area.icon + '" aria-hidden="true"></i>' +
+      (inkScene((window.LilbirdLook && window.LilbirdLook.areas[area.id]) || '') || '<i class="ti ' + area.icon + '" aria-hidden="true"></i>') +
       '<span class="journey-area-label">' + escapeHtml(area.label) + '</span>' +
       '<span class="journey-area-blurb">' + escapeHtml(area.blurb) + '</span>' +
       '<span class="journey-area-count">' + tools + '</span>' +
@@ -352,6 +371,7 @@ function toolsSectionHtml() {
       '<p class="journey-lead">Short exercises for when something feels stuck. Saving is optional.</p>' +
       '<div class="journey-featured">' +
         '<p class="journey-kicker">Thinking about a career change?</p>' +
+        inkScene('career-crossroads') +
         '<h4>Career Crossroads <span class="journey-plus-tag">Nest Plus</span></h4>' +
         '<p>See five possibilities shaped by what you have learned about yourself, react to each, and leave with one small experiment. About 15 minutes.</p>' +
         '<button type="button" class="btn btn-gold" data-start-tool="career-crossroads">Start Career Crossroads</button>' +
@@ -1169,8 +1189,9 @@ async function saveCareer() {
 function introHtml(tool) {
   if (isExplorer(tool)) return hasPlus() ? careerIntroHtml(tool) : careerUpsellHtml(tool);
   return (
-    '<div class="journey-exercise">' +
+    '<div class="journey-exercise is-intro">' +
       '<button type="button" class="btn btn-outline journey-back" data-close-exercise>Close without saving</button>' +
+      inkScene(tool.id) + inkLine('is-ground') +
       '<p class="journey-kicker">' + escapeHtml(categoryLabel(tool.category)) + '</p>' +
       '<h2>' + escapeHtml(tool.title) + '</h2>' +
       '<p class="journey-lead">' + escapeHtml(tool.intro) + '</p>' +
@@ -1189,6 +1210,7 @@ function exerciseHtml(tool) {
   return (
     '<div class="journey-exercise">' +
       '<button type="button" class="btn btn-outline journey-back" data-close-exercise>Close without saving</button>' +
+      inkWalk(state.stage, tool.stages.length + 1) +
       '<p class="journey-kicker">' + escapeHtml((state.stage + 1) + ' of ' + tool.stages.length + ' · ' + stage.label) + '</p>' +
       '<h2>' + escapeHtml(stage.title) + '</h2>' +
       '<p class="journey-lead">' + escapeHtml(stage.prompt) + '</p>' +
@@ -1217,7 +1239,8 @@ function completionHtml(tool) {
     : '';
   const reflectLabel = state.insight ? 'Another perspective' : 'Reflect with lil\' bird';
   return (
-    '<div class="journey-exercise">' +
+    '<div class="journey-exercise is-done">' +
+      inkWalk(1, 2) +
       '<p class="journey-kicker">' + escapeHtml(tool.title) + '</p>' +
       '<h2>' + escapeHtml(tool.completionTitle) + '</h2>' +
       '<p class="journey-lead">' + escapeHtml(tool.completionLead) + '</p>' +

@@ -3,6 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no" />
+  <script src="/js/lilbird-look.js?v=1"></script>
   <script>
     (function(){
       var k='lilbird-theme', s=null;
@@ -608,11 +609,14 @@
     .btn-start-over { font-family: 'DM Sans', system-ui, sans-serif; font-size: 0.88rem; padding: 0.55rem 1.1rem; border-radius: 999px; cursor: pointer; background: transparent; border: 1px solid rgba(143, 79, 31, 0.45); color: #8f4f1f; }
     .btn-start-over:hover { background: rgba(176, 101, 42, 0.08); }
   </style>
-  <link rel="stylesheet" href="/css/lilbird-solo-tools-theme.css" />
+  <link data-look="old" rel="stylesheet" href="/css/lilbird-solo-tools-theme.css" />
 <link rel="stylesheet" href="/css/lilbird-tokens.css" />
-<link rel="stylesheet" href="/css/lilbird-theme-chrome.css" />
-  <link rel="stylesheet" href="/css/lilbird-solo-tools-journal.css?v=20261105t2" />
-  <link rel="stylesheet" href="/css/lilbird-parchment.css?v=20261106p6" />
+<link data-look="old" rel="stylesheet" href="/css/lilbird-theme-chrome.css" />
+  <link data-look="old" rel="stylesheet" href="/css/lilbird-solo-tools-journal.css?v=20261105t2" />
+  <link data-look="old" rel="stylesheet" href="/css/lilbird-parchment.css?v=20261106p6" />
+  <link data-look="ink" media="not all" rel="stylesheet" href="/css/lilbird-ink-base.css?v=1" />
+  <link data-look="ink" media="not all" rel="stylesheet" href="/css/lilbird-ink-solo-tools.css?v=1" />
+  <script>window.LilbirdLook && LilbirdLook.apply();</script>
   <script>(function(){var d=document.documentElement;d.classList.add('solo-journal');try{if(window.self!==window.top)d.classList.add('tool-embedded');}catch(e){d.classList.add('tool-embedded');}})();</script>
 </head>
 
@@ -1426,7 +1430,7 @@
 </script>
 
 
-<script src="/js/lilbird-theme.js"></script>
+<script src="/js/lilbird-theme.js?v=2"></script>
 <script src="/js/lilbird-theme-nav.js"></script>
 </body>
 </html>

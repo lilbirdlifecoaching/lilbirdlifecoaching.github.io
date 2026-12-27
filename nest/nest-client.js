@@ -1180,6 +1180,9 @@
     const focus = resolveChapterFocus();
     root.dataset.state = chapterStateFromData();
     root.dataset.focus = focus;
+    const look = window.LilbirdLook;
+    const stage = document.querySelector('.nest-companions-stage');
+    if (look && look.ink && stage) stage.innerHTML = look.scene(look.chapters[focus] || look.chapters.new) + look.line('is-ground');
 
     // Welcome: large title + quieter subline (rotates after early visits).
     renderNestGreeting(name);
@@ -1357,6 +1360,8 @@
   }
 
   function secondaryIcon(kind) {
+    const look = window.LilbirdLook;
+    if (look && look.ink) return '<span class="nest-secondary-art" aria-hidden="true">' + look.scene(look.paths[kind] || 'first-flight') + '</span>';
     // v3 spot art (transparent, from art-masters/nest-v3)
     const kit = './assets/lilbird-kit/v3/';
     let src = kit + 'spot-nest.webp';

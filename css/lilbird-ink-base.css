@@ -1,0 +1,69 @@
+/* lil' bird, Direction C: shared foundations for the Nest, the Tools for the Tangle and Solo.
+   Every rule starts with html.ink. Loaded only when the look is on (js/lilbird-look.js).
+   White page, black ink, one blue. No cards, panels or shadows: space and one drawn line do that work. */
+html.ink, html.ink[data-theme] {
+  color-scheme: light;
+  --ink: #202126; --quiet: #55575F; --paper: #FFFFFF; --hair: #C9CBD1;
+  --blue: #214DBA; --blue-deep: #18398C; --bird: #FFD438; --feet: #EE8027; --lupine: #A99BD8; --teal: #17696F; --alert: #A83A1C;
+  --display: 'Playfair Display', Georgia, serif; --sans: 'DM Sans', system-ui, sans-serif;
+  --edge: clamp(1.25rem, 4.5vw, 4.5rem);
+  /* the names older styles use, pointed at the new colours */
+  --gold: #214DBA; --gold-dim: #214DBA; --gold-faint: transparent; --gold-border: #C9CBD1; --ember: #214DBA; --ember-dim: transparent; --green: #17696F;
+  --dark: #FFFFFF; --dark-mid: #FFFFFF; --dark-card: #FFFFFF; --dark-hover: #FFFFFF; --dark-border: #C9CBD1; --mist: transparent;
+  --text: #202126; --text-main: #202126; --text-dim: #202126; --text-muted: #55575F;
+  --lb-bg: #FFFFFF; --lb-surface: #FFFFFF; --lb-surface-raised: #FFFFFF; --lb-text: #202126; --lb-muted: #55575F; --lb-border: #C9CBD1; --lb-accent: #214DBA; --lb-accent-soft: transparent; --lb-shadow: none; --lb-radius: 0px; --lb-rail: 15rem;
+  --font-display: var(--display); --font-serif: var(--display); --font-body: var(--sans); --font-sans: var(--sans); --font-mono: var(--sans);
+  background: #fff; overflow-x: clip;
+}
+html.ink body { background: #fff; color: var(--ink); font: 400 1.0625rem/1.6 var(--sans); -webkit-font-smoothing: antialiased; overflow-x: clip; }
+html.ink body::before, html.ink body::after { display: none; }
+html.ink #lb-deckle-defs, html.ink .theme-toggle, html.ink .nest-auth-theme-wrap, html.ink .solo-auth-theme-wrap { display: none !important; }
+html.ink :focus-visible { outline: 3px solid var(--blue) !important; outline-offset: 4px; border-radius: 4px; }
+html.ink ::selection { background: var(--bird); color: var(--ink); }
+html.ink img.ink-scene { display: block; max-width: 100%; height: auto; border-radius: 0; box-shadow: none; filter: none; }
+
+/* type */
+html.ink :is(h1, h2, h3, h4) { font-family: var(--display); font-weight: 400; font-style: normal; letter-spacing: -.01em; line-height: 1.14; color: var(--ink); text-wrap: balance; text-transform: none; }
+
+/* the line */
+html.ink .ink-line { display: block; width: 100%; height: 20px; overflow: visible; }
+html.ink .ink-line path { fill: none; stroke: var(--ink); stroke-width: 2; stroke-linecap: round; vector-effect: non-scaling-stroke; }
+
+/* one solid button. Everything else is a word with a drawn underline */
+html.ink :is(.btn-gold, .btn-ember, .btn-primary-nest, .btn-primary, .btn-purchase, .btn-continue-main, .btn-complete, .btn-save, .btn-ready, .book-continue, .btn-next) {
+  display: inline-flex; align-items: center; justify-content: center; width: auto; min-height: 52px; padding: .8rem 1.6rem; margin: 0;
+  background: var(--blue); color: #fff; border: 0; border-radius: 6px; box-shadow: none; filter: none; transform: none;
+  font: 600 1.0625rem/1.25 var(--sans); letter-spacing: 0; text-transform: none; text-decoration: none; text-align: center; cursor: pointer; opacity: 1; transition: background .2s;
+}
+html.ink :is(.btn-gold, .btn-ember, .btn-primary-nest, .btn-primary, .btn-purchase, .btn-continue-main, .btn-complete, .btn-save, .btn-ready, .book-continue, .btn-next):hover { background: var(--blue-deep); color: #fff; }
+html.ink button:disabled { opacity: .5; cursor: default; }
+html.ink :is(.btn-outline, .btn-quiet, .btn-ghost, .btn-back-dash, .btn-back2, .btn-back, .btn-back-session, .journey-text-action, .auth-back, .btn-close-tool, .btn-tool-edit, .btn-tool-redo, .btn-tool-back, .nav-back, .lilbird-nav-nest, .solo-landing-back, .solo-landing-signin, .book-overview-link) {
+  display: inline-block; width: auto; min-height: 44px; padding: .55rem 0 .7rem; margin: 0; color: var(--blue); border: 0; border-radius: 0; box-shadow: none; filter: none;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 8' preserveAspectRatio='none'%3E%3Cpath d='M1 5C40 2 70 6 110 4S170 3 199 5' fill='none' stroke='%23214DBA' stroke-width='1.6' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E") 0 100% / 100% 7px no-repeat;
+  font: 500 1.0625rem/1.35 var(--sans); letter-spacing: 0; text-transform: none; text-decoration: none; text-align: left; cursor: pointer;
+}
+html.ink :is(.btn-outline, .btn-quiet, .btn-ghost, .btn-back-dash, .btn-back2, .btn-back, .btn-back-session, .journey-text-action, .auth-back, .btn-close-tool, .btn-tool-edit, .btn-tool-redo, .btn-tool-back, .nav-back, .lilbird-nav-nest):hover { color: var(--blue-deep); }
+
+/* writing: ruled lines, like a page in a journal */
+html.ink textarea {
+  width: 100%; padding: .2rem 0 .4rem; border: 0; border-radius: 0; box-shadow: none; resize: vertical; color: var(--ink);
+  font: 400 1.1875rem/2.4rem var(--sans); font-style: normal; outline-offset: 8px;
+  background: repeating-linear-gradient(#fff 0 calc(2.4rem - 1px), var(--hair) calc(2.4rem - 1px) 2.4rem) local 0 .2rem;
+}
+html.ink :is(input[type=text], input[type=search], input[type=email], input[type=password], input[type=number], input[type=url], select) {
+  width: 100%; min-height: 52px; padding: .5rem 0; border: 0; border-bottom: 1.5px solid var(--ink); border-radius: 0; background: #fff; box-shadow: none; color: var(--ink); font: 400 1.125rem/1.4 var(--sans);
+}
+html.ink ::placeholder { color: #6B6E78; opacity: 1; font-style: normal; }
+html.ink input[type=range] { -webkit-appearance: none; appearance: none; width: 100%; height: 44px; background: linear-gradient(var(--ink), var(--ink)) 0 50% / 100% 2px no-repeat; border: 0; }
+html.ink input[type=range]::-webkit-slider-thumb { -webkit-appearance: none; width: 28px; height: 28px; border-radius: 50%; background: var(--bird); border: 2.5px solid var(--ink); box-shadow: none; }
+html.ink input[type=range]::-moz-range-thumb { width: 24px; height: 24px; border-radius: 50%; background: var(--bird); border: 2.5px solid var(--ink); }
+
+/* small labels: sentence case, quiet */
+html.ink :is(.eyebrow, .sidebar-eyebrow, .banner-title, .journey-kicker, .next-chapter-kicker, .next-chapter-context-kicker, .nest-secondary-kicker, .lc-kicker, .guide-kicker, .sidebar-meta, .meta-label, .tool-eyebrow, .sessions-overview-label, .continue-panel-eyebrow, .continue-panel-meta, .progress-label, .progress-count, .solo-landing-eyebrow, .save-status) {
+  font: 500 1rem/1.4 var(--sans); letter-spacing: 0; text-transform: none; color: var(--quiet);
+}
+html.ink .eyebrow::before { display: none; }
+
+@media (max-width: 600px) { html.ink textarea { font-size: 1.125rem; } }
+@media (prefers-reduced-motion: reduce) { html.ink *, html.ink *::before, html.ink *::after { animation: none !important; transition: none !important; } }
+html.ink .view { overflow-x: clip; background: #fff; }
