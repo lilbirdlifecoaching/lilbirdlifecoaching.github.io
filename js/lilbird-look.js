@@ -1,7 +1,7 @@
 /* Direction C ("ink") look for the Nest, the Tools for the Tangle and Solo.
  *
- * Off unless asked for:  ?look=ink turns it on for this browser tab, ?look=now turns it off.
- * To make it the default for everyone, set INK_FOR_EVERYONE to true. To go back, set it to false.
+ * On for everyone. ?look=now turns it off for this browser tab. ?look=ink turns it back on.
+ * To go back to today's look for everyone, set INK_FOR_EVERYONE to false.
  *
  * Load this first in <head>, before any stylesheet, then call LilbirdLook.apply() after the last stylesheet.
  *   <link data-look="old">  is used when the look is off
@@ -9,7 +9,7 @@
  * Nothing here reads or writes member data.
  */
 (function (global) {
-  var INK_FOR_EVERYONE = false;
+  var INK_FOR_EVERYONE = true;
   var KEY = 'lilbird-app-look';
   var root = document.documentElement;
   var asked = null;
