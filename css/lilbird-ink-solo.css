@@ -14,7 +14,7 @@ html.ink .book-progress-strip { position: relative; width: 100%; max-width: none
 html.ink .book-progress-strip::after { content: ''; position: absolute; left: 0; right: 0; bottom: 21px; height: 2px; background: var(--ink); border-radius: 2px; }
 html.ink .book-progress-step { position: relative; z-index: 1; display: grid; place-items: center; width: 44px; height: 44px; border: 2px solid var(--ink); border-radius: 50%; background: var(--paper); color: var(--quiet); font: 500 1rem/1 var(--sans); }
 html.ink .book-progress-step.complete { background: var(--ink); color: var(--paper); } html.ink .book-progress-step.current { background: var(--bird); color: #202126; }
-html.ink .book-progress-step.current::before { content: ''; position: absolute; bottom: 34px; left: 50%; width: 44px; height: 72px; transform: translateX(-50%); background: url(/images/ink/bird-sit.webp) center bottom / contain no-repeat; }
+html.ink .book-progress-step.current::before { content: ''; position: absolute; bottom: calc(100% - 5px); left: 50%; width: 52px; height: 71px; transform: translateX(-39.6%); background: url(/images/ink/bird-perch.webp) center top / 100% auto no-repeat; }
 
 /* rail */
 html.ink .home-book-main, html.ink #view-session .session-main { display: grid; grid-template-columns: 12.5rem minmax(0, 1fr); gap: 0 clamp(2rem, 5vw, 5.5rem); max-width: 1440px; margin: 0 auto; padding: 0 var(--edge) 7rem; background: none; border: 0; box-shadow: none; height: auto; min-height: 0; }
@@ -79,7 +79,7 @@ html.ink .auth-tab { font: 500 1.0625rem/1.3 var(--sans); letter-spacing: 0; tex
 @media (max-width: 1000px) { html.ink .home-book-main, html.ink #view-session .session-main { display: block; } html.ink .book-rail { display: none; } html.ink #view-session .session-info:not(.is-open) { display: block !important; } html.ink #btn-session-info { display: none !important; } }
 @media (max-width: 760px) {
   html.ink .home-book-left, html.ink .solo-landing-hero, html.ink .sessions-grid { grid-template-columns: minmax(0, 1fr); } html.ink .home-book-left > *:not(.home-book-illustration) { grid-column: auto; } html.ink .home-book-illustration { grid-column: auto; grid-row: 1; margin-bottom: 2rem; } html.ink .sessions-grid .session-card:nth-child(even) { margin-top: 0; width: 88%; justify-self: end; }
-  html.ink :is(.dash-nav, .session-nav) { padding: 1rem var(--edge); gap: .25rem 1rem; } html.ink :is(.solo-brand-name, .session-nav-label) { display: none; } html.ink .journey-product-nav { gap: 1.1rem; } html.ink .book-progress-strip { height: 84px; padding: 0; } html.ink .book-progress-step { width: 34px; height: 34px; } html.ink .book-progress-strip::after { bottom: 16px; } html.ink .book-progress-step.current::before { width: 34px; height: 56px; bottom: 27px; }
+  html.ink :is(.dash-nav, .session-nav) { padding: 1rem var(--edge); gap: .25rem 1rem; } html.ink :is(.solo-brand-name, .session-nav-label) { display: none; } html.ink .journey-product-nav { gap: 1.1rem; } html.ink .book-progress-strip { height: 84px; padding: 0; } html.ink .book-progress-step { width: 34px; height: 34px; } html.ink .book-progress-strip::after { bottom: 16px; } html.ink .book-progress-step.current::before { width: 40px; height: 54px; }
   html.ink .solo-landing-hero { padding-top: 1rem; } html.ink .chat-container { min-height: 0; }
 }
 

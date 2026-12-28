@@ -116,7 +116,8 @@ html.ink .journey-exercise h2 { font-size: clamp(2.5rem, 4.6vw, 4.2rem); line-he
 html.ink .journey-exercise.is-intro { display: flex; flex-direction: column; align-items: flex-start; }
 html.ink .journey-exercise.is-intro .ink-scene { width: min(100%, 36rem); align-self: flex-end; margin: -1rem 0 0; } html.ink .journey-exercise.is-intro .ink-line { width: 200vw; margin: -10px 0 2.5rem -60vw; flex: none; }
 html.ink .journey-exercise.is-intro .journey-actions [data-close-exercise] { display: none; }
-html.ink .ink-walk { position: relative; height: 104px; margin: 1.5rem 0 2.5rem; } html.ink .ink-walk img { position: absolute; bottom: 9px; width: 56px; height: auto; transform: translateX(-50%); transition: left .8s cubic-bezier(.4,.1,.2,1); } html.ink .ink-walk .ink-line { position: absolute; bottom: 0; left: 0; }
+/* the bird sits on the line itself, legs hanging below it */
+html.ink .ink-walk { position: relative; height: 104px; margin: 1.5rem 0 4rem; } html.ink .ink-walk img { position: absolute; z-index: 1; bottom: 9px; width: 66px; height: auto; transform: translate(-39.6%, 29.6%); transition: left .8s cubic-bezier(.4,.1,.2,1); } html.ink .ink-walk .ink-line { position: absolute; bottom: 0; left: 0; }
 html.ink .journey-exercise .journey-lead { font-size: 1.25rem; } html.ink #journey-stage-input { margin: 1rem 0 0; min-height: 12.2rem; max-width: 46rem; }
 html.ink .journey-actions { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem 1.75rem; margin: 2.5rem 0 0; }
 html.ink .journey-summary { margin: 2rem 0 0; padding: 0; background: none; border: 0; } html.ink .journey-exercise .journey-summary p:last-child { font: 400 clamp(1.7rem, 2.9vw, 2.5rem)/1.3 var(--display); margin-top: 2.5rem; max-width: 22em; }
@@ -146,7 +147,7 @@ html.ink .nest-mobile-bar { display: none; } html.ink .nest-mobile-more { backgr
   html.ink :is(.nest-home-stage, .nest-secondary, .journey-areas, .journey-tool-grid, .journey-featured, .side-col, .guide-stage) { grid-template-columns: minmax(0, 1fr); } html.ink .nest-secondary-card:nth-child(n) { margin-top: 0; } html.ink .nest-secondary-card:nth-child(even) { width: 88%; justify-self: end; } html.ink .nest-secondary, html.ink .nest-career-strip { margin-top: 5rem; }
   html.ink .nest-companions-stage { order: -1; } html.ink .nest-companions-stage .ink-scene { width: 88%; margin: 0 auto; } html.ink .journey-featured .ink-scene { grid-column: 1; grid-row: 1; margin-bottom: 1rem; } html.ink .journey-area:nth-child(even) { width: 86%; justify-self: end; }
   html.ink .nest-chrome { padding: 1rem var(--edge); gap: 1rem; } html.ink .journey-product-nav { gap: 1.1rem; } html.ink .nest-brand-text { display: none; }
-  html.ink .side-col { margin-top: 5rem; } html.ink .ink-walk { height: 84px; margin: 1rem 0 1.75rem; } html.ink .ink-walk img { width: 44px; }
+  html.ink .side-col { margin-top: 5rem; } html.ink .ink-walk { height: 84px; margin: 1rem 0 3.25rem; } html.ink .ink-walk img { width: 54px; }
 }
 html.ink :is(.sidebar-eyebrow, .product-card .eyebrow, .sidebar-meta, .guide-kicker)::first-letter { text-transform: uppercase; }
 html.ink .lc-slider input[type=range] { background-size: 100% 6px !important; background-position: 0 50% !important; background-repeat: no-repeat !important; border-radius: 0; height: 44px; }

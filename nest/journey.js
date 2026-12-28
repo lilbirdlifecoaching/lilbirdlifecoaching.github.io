@@ -91,8 +91,8 @@ function inkLine(className) {
 function inkWalk(at, total) {
   const look = window.LilbirdLook;
   if (!look || !look.ink) return '';
-  const x = total > 1 ? 4 + (at / (total - 1)) * 90 : 50;
-  return '<div class="ink-walk" aria-hidden="true"><img src="/images/ink/bird-sit.webp" alt="" width="343" height="560" style="left:' + x.toFixed(1) + '%">' + look.line() + '</div>';
+  const x = total > 1 ? 8 + (at / (total - 1)) * 86 : 50;
+  return '<div class="ink-walk" aria-hidden="true"><img src="/images/ink/bird-perch.webp" alt="" width="255" height="492" style="left:' + x.toFixed(1) + '%">' + look.line() + '</div>';
 }
 
 /* Direction C hides the booking links during an exercise, so the way back says exactly where it goes. */
