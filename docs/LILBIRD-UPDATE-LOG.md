@@ -20,6 +20,14 @@ If a change touches pricing, booking, worker logic, or public copy, log it here.
 
 ---
 
+## 2026-12-28 (Cursor) · Direction C homepage
+
+- `decision (explicit, Luke)` Put the Direction C homepage live, and seat the bird on the progress line in the Nest and Solo.
+- `built in repo` Root `index.html` is the Direction C homepage. The previous homepage is saved at `docs/backups/index-before-direction-c.html`. Styles are in `css/lilbird-ink-home.css`, movement in `js/lilbird-ink-home.js`, pictures in `images/ink/`. Link preview: `images/ink/share-1200x630.jpg`. There is no night version and no switch. Prices and booking links are unchanged. The bird fix is `images/ink/bird-perch.webp` with the Nest, Solo and tool look files at `v=3`. The private preview page is removed. Undo: put `docs/backups/index-before-direction-c.html` back as `index.html`.
+- `deployed` Live at `https://lilbird.life/` as commit `45c237d` (bird fix `e794947`, preview `98d4e5e`). Checked at 1440 and 390: the page has `index, follow` and the new share image, nothing is missing, Tag Manager, the signup form and the letters load, and chat gives a real reply. On the preview, both booking links opened the right pages and booking clicks registered. `book.html`, `about-luke.html`, articles and Inner Compass keep their current look.
+- `deployment unverified` A real newsletter signup: Beehiiv refused the automated test (403), so it needs a signup by hand. A real iPhone was not checked.
+- Known and left as is: the chat button covers part of "Next drawing" at 1024 and 360 when the page opens, and the "Uncertainty" rock label touches the left edge on phones. Site chat shows raw `**` marks and says "Discovery Call" rather than "Chemistry call".
+
 ## 2026-12-27 (Cursor) · Direction C Nest and Solo, on for everyone
 
 - `decision (explicit, Luke)` Take the Direction C Nest and Solo look live. Inner Compass and the site wait for the next brief.
