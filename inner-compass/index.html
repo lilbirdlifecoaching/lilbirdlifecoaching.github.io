@@ -36,8 +36,25 @@
 </script>
 <meta name="theme-color" content="#1e2028">
 <script>
+  /* Direction C ("ink") look. Off for visitors: ?look=ink turns it on for this tab, ?look=now or ?look=valley turns it off.
+     To put it live, set INK_FOR_EVERYONE to true. */
+  (function () {
+    var INK_FOR_EVERYONE = false, KEY = 'lilbird-compass-ink', asked = null, r = document.documentElement;
+    try {
+      var l = new URLSearchParams(location.search).get('look');
+      if (l === 'ink' || l === 'now' || l === 'valley') sessionStorage.setItem(KEY, l);
+      asked = sessionStorage.getItem(KEY);
+    } catch (e) {}
+    if (!(asked ? asked === 'ink' : INK_FOR_EVERYONE)) return;
+    r.classList.add('ink');
+    var f = document.createElement('link'); f.rel = 'stylesheet';
+    f.href = 'https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Playfair+Display:ital@0;1&display=swap';
+    document.head.appendChild(f);
+    var m = document.querySelector('meta[name="theme-color"]');
+    if (m) m.setAttribute('content', r.getAttribute('data-theme') === 'dark' ? '#171a2b' : '#ffffff');
+  })();
   /* Saved read opened from the Nest: show it in the Nest's painted world (css/lilbird-ic-nest.css). */
-  (function () { try { var q = new URLSearchParams(location.search); if (q.get('from') === 'nest' && q.get('nest')) document.documentElement.classList.add('ic-nest'); } catch (e) {} })();
+  (function () { try { var q = new URLSearchParams(location.search); if (q.get('from') === 'nest' && q.get('nest') && !document.documentElement.classList.contains('ink')) document.documentElement.classList.add('ic-nest'); } catch (e) {} })();
   /* "One valley" look: ?look=valley turns it on for this tab, ?look=now turns it off. Reads opened from the Nest keep their own look. */
   (function () {
     var on = true, r = document.documentElement;
@@ -46,7 +63,7 @@
       if (l === 'valley' || l === 'now') sessionStorage.setItem('lilbird-look', l);
       on = (l || sessionStorage.getItem('lilbird-look')) !== 'now';
     } catch (e) {}
-    if (!on || r.classList.contains('ic-nest')) return;
+    if (!on || r.classList.contains('ic-nest') || r.classList.contains('ink')) return;
     r.classList.add('valley');
     var f = document.createElement('link'); f.rel = 'stylesheet';
     f.href = 'https://fonts.googleapis.com/css2?family=Sorts+Mill+Goudy:ital@0;1&family=DM+Sans:wght@400;500;600&display=swap';
@@ -2478,9 +2495,14 @@
   body.dp-read-locked #result-role { display: none !important; }
 </style>
 <link rel="stylesheet" href="/css/lilbird-deep-profile-theme.css?v=20260917n" />
-<link rel="stylesheet" href="/css/lilbird-ic-nest.css?v=20261105n1" />
-  <link rel="stylesheet" href="/css/lilbird-parchment.css?v=20261106p6" />
-  <link rel="stylesheet" href="/css/lilbird-compass-valley.css?v=1" />
+<link rel="stylesheet" href="/css/lilbird-ic-nest.css?v=20261105n1" data-look="old" />
+  <link rel="stylesheet" href="/css/lilbird-parchment.css?v=20261106p6" data-look="old" />
+  <link rel="stylesheet" href="/css/lilbird-compass-valley.css?v=1" data-look="old" />
+  <link rel="stylesheet" href="/css/lilbird-ink-base.css?v=3" data-look="ink" media="not all" />
+  <link rel="stylesheet" href="/css/lilbird-ink-compass.css?v=1" data-look="ink" media="not all" />
+  <script>
+    if (document.documentElement.classList.contains('ink')) document.querySelectorAll('link[data-look]').forEach(function (l) { l.media = l.getAttribute('data-look') === 'ink' ? 'all' : 'not all'; });
+  </script>
   <!-- Google Tag Manager -->
   <script src="/lilbird-gtm-id.js"></script>
   <script src="/lilbird-gtm.js"></script>
@@ -7154,5 +7176,6 @@ window.addEventListener('DOMContentLoaded', function() {
 </div>
 
 <script src="/js/lilbird-compass-valley.js?v=1"></script>
+<script src="/js/lilbird-ink-compass.js?v=1"></script>
 </body>
 </html>
