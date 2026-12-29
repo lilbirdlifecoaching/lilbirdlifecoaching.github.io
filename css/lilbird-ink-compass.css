@@ -14,7 +14,7 @@ html.ink .nav-bird { width: 46px; height: 46px; object-fit: contain; border-radi
 html.ink[data-theme] .nav-wordmark { font: italic 400 1.6rem/1 var(--display); color: var(--ink); }
 html.ink .nav-actions { flex-wrap: nowrap; gap: 1.5rem; }
 html.ink[data-theme] .nav-back { font: 500 1.0625rem/1.35 var(--sans); letter-spacing: 0; text-transform: none; color: var(--blue) !important; border: 0; border-radius: 0; padding: .55rem 0 .7rem; }
-html.ink .theme-toggle { flex: none; } html.ink[data-theme] .theme-toggle svg:is(.icon-sun, .icon-moon) { opacity: 1; transform: none; }
+html.ink .theme-toggle { flex: none; } html.ink[data-theme] .theme-toggle svg:is(.icon-sun, .icon-moon) { opacity: 1; transform: none; color: inherit; }
 html.ink .nav-back[hidden] { display: none; }
 
 /* type */
