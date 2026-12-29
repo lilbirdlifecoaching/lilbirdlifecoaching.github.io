@@ -20,6 +20,13 @@ If a change touches pricing, booking, worker logic, or public copy, log it here.
 
 ---
 
+## 2026-12-29 (Cursor) · Direction C Inner Compass
+
+- `decision (explicit, Luke)` Turn the Direction C Inner Compass look on for everyone, after fixing the night sun icon and three small layout issues.
+- `built in repo` `INK_FOR_EVERYONE` is `true` in the head of `inner-compass/index.html`, separate from the Nest and Solo switch. Styles are in `css/lilbird-ink-compass.css` (`v=2`), behaviour in `js/lilbird-ink-compass.js`. The script wraps `goTo`, `renderQuizStep`, `quizNext`, `renderResults` and `renderCanvasResults` and replaces `drawReadShareCard`, so update it if those are renamed. Reads opened from the Nest get the new look too. `?look=valley` shows the One valley look for that tab. Questions, scoring, Worker calls, sign-in, Stripe and prices are unchanged. Undo: set `INK_FOR_EVERYONE` back to `false`.
+- `deployed` Added switched off in `e0de09d` and `f08c072`, on for everyone in `659b1c1`. One real test run produced, saved and emailed a read. Copy link, Share, Save as image, Update my Canvas, history, Retake and Try again worked, and Nest Plus reached Stripe without paying. Checked the first screen and the saved read in a private window at 1440 and 390.
+- `deployment unverified` A real iPhone, real VoiceOver, a signed-in Nest account and a real Solo launch token. The signed-in top bar and the Solo link were checked with stand-in data.
+
 ## 2026-12-28 (Cursor) · Direction C homepage
 
 - `decision (explicit, Luke)` Put the Direction C homepage live, and seat the bird on the progress line in the Nest and Solo.
