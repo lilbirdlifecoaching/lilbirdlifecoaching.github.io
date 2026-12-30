@@ -16,7 +16,7 @@
   <link rel="stylesheet" href="/css/lilbird-theme-chrome.css" />
 
   <!-- ═══════════ SEO META TAGS ═══════════ -->
-  <meta name="description" content="Free quiz: is life coaching right for you right now? Seven quick questions from Luke Haythorpe (lil' bird). Bay Area &amp; Melbourne coaching for people in transition." />
+  <meta name="description" content="Free quiz: is life coaching right for you right now? Seven quick questions from Luke Haythorpe (lil' bird). Bay Area and online coaching for people in transition." />
   <meta name="author" content="Luke Haythorpe" />
   <meta name="robots" content="index, follow" />
   <link rel="canonical" href="https://lilbird.life/am-i-ready-for-coaching.html" />
@@ -45,7 +45,7 @@
       "url": "https://lilbird.life/about-luke.html"
     },
     "serviceType": ["Life Coaching", "Leadership Coaching", "Career Transition Coaching"],
-    "areaServed": ["San Francisco Bay Area", "Melbourne", "Worldwide"]
+    "areaServed": ["San Francisco Bay Area", "Worldwide"]
   }
   </script>
   <title>Am I Ready for Coaching? | lil' bird</title>
@@ -570,7 +570,7 @@ const QUESTIONS = [
 const OBJECTION_RESPONSES = {
   cost: {
     label: "💬 On the cost question",
-    text: "Coaching is an investment. The free discovery call is where we talk through what's possible, what it costs, and whether the timing works, with no pressure and no pitch."
+    text: "Coaching is an investment. The free chemistry call is where we talk through what's possible, what it costs, and whether the timing works, with no pressure and no pitch."
   },
   threshold: {
     label: "💬 You don't have to be in crisis",
@@ -735,19 +735,19 @@ function showResult() {
     sections = [
       { label: '🌱 What this means', text: 'There\'s a gap between where you are and where you want to be, and you can close it. You have enough self-awareness to do real work in coaching.' },
       { label: '⚡ What coaching could do for you', text: 'Coaching can help you see yourself again, name what\'s going on so you can move, and stop looping the same argument long enough to pick one next step.' },
-      { label: '◈ What happens next', html: 'A First Flight is a focused 90-minute coaching session. It's <strong>$' + FIRST_FLIGHT_QUIZ_PRICE_USD + '</strong>. You get a full coaching session, with no sales pitch.' }
+      { label: '◈ What happens next', html: 'A First Flight is a focused 90-minute coaching session. It\'s <strong>$' + FIRST_FLIGHT_QUIZ_PRICE_USD + '</strong>. You get a full coaching session, with no sales pitch.' }
     ];
   } else if (pct >= 0.42) {
     badgeClass   = 'badge-maybe';
     badgeText    = '◈ possible fit';
     headline     = name + ', you\'re closer than you think.';
-    tagline      = 'Something brought you here, and a few things are still in the way. That\'s okay. A discovery call is a straight conversation about what\'s going on.';
+    tagline      = 'Something brought you here, and a few things are still in the way. That\'s okay. A chemistry call is a straight conversation about what\'s going on.';
     primaryCta   = FREE_CALL_URL;
-    primaryLabel = 'Book a free discovery call →';
+    primaryLabel = 'Book a free chemistry call →';
     ghostLabel   = 'Retake quiz';
     sections = [
       { label: '🌱 What this means', text: 'You\'re moving in the right direction; something is shifting and you know it. The question is whether now is the moment, and what\'s in the way.' },
-      { label: '⚡ What a discovery call does', text: 'It\'s 30 minutes with no commitment and no pitch, enough time to talk about where you are and whether we\'re the right fit for both of us.' },
+      { label: '⚡ What a chemistry call does', text: 'It\'s 30 minutes with no commitment and no pitch, enough time to talk about where you are and whether we\'re the right fit for both of us.' },
       { label: '◈ Zero pressure', text: 'If it\'s not the right time, I\'ll tell you that. A good coaching relationship only works if both people are in.' }
     ];
   } else {
@@ -814,7 +814,7 @@ function showResult() {
       '<div class="result-cta-alt-wrap">' +
       '<div class="result-cta-alt-label">Want something lighter on budget or time?</div>' +
       '<div class="result-cta-alt-row">' +
-      '<a href="' + FREE_CALL_URL + '" class="btn-cta-alt" target="_blank" rel="noopener">Free discovery call</a>' +
+      '<a href="' + FREE_CALL_URL + '" class="btn-cta-alt" target="_blank" rel="noopener">Free chemistry call</a>' +
       '<a href="' + SOLO_COURSE_URL + '" class="btn-cta-alt" target="_blank" rel="noopener">Solo course (self-paced, with Nest Plus)</a>' +
       '</div></div>';
   } else {

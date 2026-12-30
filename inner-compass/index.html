@@ -99,7 +99,7 @@
     "@type": "ProfessionalService",
     "name": "lil\u2019 bird coaching",
     "url": "https://lilbird.life",
-    "areaServed": ["San Francisco Bay Area", "Melbourne", "Worldwide"]
+    "areaServed": ["San Francisco Bay Area", "Worldwide"]
   },
   "author": {
     "@type": "Person",
@@ -4553,7 +4553,7 @@ function renderResults(profile){
     var tierEl = document.getElementById('nest-next-tier');
     if(tierEl) tierEl.textContent = (ns.tier === 'anchor' ? 'Your next move · talk first' : ns.tier === 'bridge' ? 'Your next move · bridge the gap' : 'Your next move · light touch');
     document.getElementById('nest-next-headline').textContent = ns.headline || 'What to do with this read';
-    document.getElementById('nest-next-body').textContent = ns.body || 'A free discovery call is the easiest way to talk through what landed. There\'s no pitch, just a straight conversation about fit and next steps.';
+    document.getElementById('nest-next-body').textContent = ns.body || 'A free chemistry call is the easiest way to talk through what landed. There\'s no pitch, just a straight conversation about fit and next steps.';
     var act = document.getElementById('nest-next-actions');
     act.innerHTML = '';
     function appendNestCta(cta, isPrimary){
@@ -4570,7 +4570,7 @@ function renderResults(profile){
     appendNestCta(ns.primaryCta, true);
     appendNestCta(ns.secondaryCta, false);
     if(!act.children.length){
-      appendNestCta({ label: 'Free discovery call →', url: 'https://cal.com/luke-haythorpe/30min' }, true);
+      appendNestCta({ label: 'Free chemistry call →', url: 'https://cal.com/luke-haythorpe/30min' }, true);
       appendNestCta({ label: 'First Flight · $149 →', url: '/first-flight/book.html' }, false);
     }
   }
