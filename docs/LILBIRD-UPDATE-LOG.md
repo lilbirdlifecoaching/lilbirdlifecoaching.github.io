@@ -20,6 +20,13 @@ If a change touches pricing, booking, worker logic, or public copy, log it here.
 
 ---
 
+## 2026-12-29 (Cursor) · Urgent fixes: quiz, internal files, wording
+
+- `decision (explicit, Luke)` Put the urgent fixes live.
+- `built in repo` Fixed the unescaped apostrophe that stopped the start button in `am-i-ready-for-coaching.html`. The `exclude` list in `_config.yml` keeps docs, previews, scripts, art masters, SQL, Worker source, tests, fixtures and the old root `chat.js` off the site. The files stay in the repo, and new internal files outside those folders need adding to the list. "Discovery call" is now "chemistry call" (`#discovery` stays in links and ids), Melbourne is removed, and the Intensive enrolment pages say "Life Change Coaching". `lb-chat-safe.js` shows `**text**` as bold. Undo: `git revert -m 1 09d79d4`.
+- `deployed` Live on `main` as merge commit `09d79d4`. The six listed internal addresses show the 404 page. The homepage, Nest, Solo, Inner Compass, booking, desk, `robots.txt`, `llms.txt` and `security.txt` load, and the live quiz starts. All three quiz outcomes were checked locally with outgoing requests blocked.
+- Not changed: the `lilbird-chat` Worker still says "Discovery Call". The iCloud `lilbird-chat-cloudflare-worker.js` is older than the deployed version, whose source is `~/Projects/lilbird-chat-deploy/worker.js`. The Cal.com event title also still says "Discovery Call".
+
 ## 2026-12-29 (Cursor) · Direction C Inner Compass
 
 - `decision (explicit, Luke)` Turn the Direction C Inner Compass look on for everyone, after fixing the night sun icon and three small layout issues.
