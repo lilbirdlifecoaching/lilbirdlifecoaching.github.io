@@ -1,7 +1,53 @@
 include:
   - .well-known
+# Everything listed here stays in the repo but is not published on lilbird.life.
 exclude:
+  - README.md
+  - CONTEXT-SITE-CHANGES.md
+  - docs
   - art-masters
+  - preview
+  - scripts
+  - chat.js
+  - act1-section-v2.html
+  - lilbird-audio.html
+  - lilbird-player-v4.html
+  - js/lilbird-solo-access.test.mjs
   - nest/visual-redesign-audit
-  - docs/lilbird_nest_visual_assets_v2
+  - nest/NEST-SETUP-GUIDE.md
+  - nest/assets/COMPANIONS-README.md
+  - nest/assets/lilbird-kit/README.md
+  - nest/account-closure.test.mjs
+  - nest/canvas-access.test.mjs
+  - nest/career-explore.test.mjs
+  - nest/journey-checkin.test.mjs
+  - nest/journey-focus.test.mjs
+  - nest/journey-reflect.test.mjs
+  - nest/journey-tools.test.mjs
+  - nest/nest-guide.test.mjs
+  - nest/nest-letters.test.mjs
+  - nest/ownership-recovery.test.mjs
+  - nest/desk-and-merge.sql
+  - nest/journey-reflections.sql
+  - nest/nest-letters.sql
+  - nest/release-a-claim.sql
+  - nest/release-a-containment.sql
+  - nest/release-a-hotfix.sql
+  - nest/release-a-links.sql
+  - nest/nest-letters-worker.js
+  - nest/ownership-recovery-worker.js
+  - nest/letters-preview.html
+  - nest/phase1-impl-fixture.html
+  - nest/phase1-preview.html
+  - nest/phase1b-world-fixture.html
+  - nest/phase2a-preview.html
+  - solo/WORKER-SOLO-ACCESS-PATCH.md
+  - solo/solo-media.test.mjs
+  - solo/solo-session-navigation.test.mjs
+  - solo/solo-start-continue.test.mjs
+  - solo/worker-solo-access-align.test.mjs
+  - solo/solo-start-continue-fixture.html
   - solo/solo-start-continue-screenshots
+  - solo/tool-card-review.html
+  - solo/tool-card-review-shots
+  - tools/DEPLOY-GLOW-MAP.md

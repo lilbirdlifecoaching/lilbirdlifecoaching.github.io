@@ -93,6 +93,8 @@
       }
       escaped = escaped.split('\x01' + p.type + j + '\x01').join(rep);
     }
+    // Bold the assistant writes as **text**. Runs after escaping, so no other HTML gets through.
+    escaped = escaped.replace(/\*\*(?=\S)([^*\n]*[^\s*])\*\*/g, '<strong>$1</strong>');
     return escaped.replace(/\n/g, '<br>');
   }
 
