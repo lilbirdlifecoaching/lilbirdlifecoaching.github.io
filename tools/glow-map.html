@@ -1,18 +1,10 @@
 <!DOCTYPE html>
 <!-- lil' bird · Glow Map · public lead-gen pilot (deploy to https://lilbird.life/tools/glow-map.html) -->
-<html lang="en">
+<html lang="en" class="ink">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <script>
-    (function(){
-      var k='lilbird-theme', s=null;
-      try{s=localStorage.getItem(k);}catch(e){}
-      var t=(s==='light'||s==='dark')?s:'light';
-      document.documentElement.setAttribute('data-theme', t);
-      document.documentElement.style.colorScheme=t;
-    })();
-  </script>
+  <script src="/js/lilbird-ink-site.js?v=1"></script>
   <meta name="theme-color" content="#1e2028" />
   <link rel="stylesheet" href="/css/lilbird-tokens.css" />
   <link rel="stylesheet" href="/css/lilbird-theme-chrome.css" />
@@ -494,6 +486,7 @@
   <!-- Google Tag Manager -->
   <script src="/lilbird-gtm-id.js"></script>
   <script src="/lilbird-gtm.js"></script>
+  <link rel="stylesheet" href="/css/lilbird-ink-site.css?v=1" />
 </head>
 <body>
   <!-- Google Tag Manager (noscript) -->
@@ -938,7 +931,5 @@
 </script>
 <script src="/lilbird-auth-bridge.js"></script>
 <script src="/lilbird-nest-nav.js?v=2"></script>
-<script src="/js/lilbird-theme.js"></script>
-<script src="/js/lilbird-theme-nav.js"></script>
 </body>
 </html>

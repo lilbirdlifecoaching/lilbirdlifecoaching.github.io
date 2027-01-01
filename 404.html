@@ -1,17 +1,9 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="ink">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <script>
-    (function(){
-      var k='lilbird-theme', s=null;
-      try{s=localStorage.getItem(k);}catch(e){}
-      var t=(s==='light'||s==='dark')?s:'light';
-      document.documentElement.setAttribute('data-theme', t);
-      document.documentElement.style.colorScheme=t;
-    })();
-  </script>
+  <script src="/js/lilbird-ink-site.js?v=1"></script>
   <link rel="stylesheet" href="/css/lilbird-tokens.css" />
   <link rel="stylesheet" href="/css/lilbird-theme-chrome.css" />
   <link rel="stylesheet" href="/css/lilbird-theme-pages.css" />
@@ -70,6 +62,7 @@
   </style>
   <script src="/lilbird-gtm-id.js"></script>
   <script src="/lilbird-gtm.js"></script>
+  <link rel="stylesheet" href="/css/lilbird-ink-site.css?v=1" />
 </head>
 <body>
 <nav>
@@ -92,7 +85,5 @@
 <footer>
   <p>lil' bird life coaching · <a href="/">lilbird.life</a> · <a href="mailto:hello@lilbird.life">hello@lilbird.life</a></p>
 </footer>
-
-<script src="/js/lilbird-theme.js"></script>
 </body>
 </html>
