@@ -1,0 +1,92 @@
+/* lil' bird, Direction C: remaining public pages.
+   White page, black ink, one blue. Loaded after each page's own styles. */
+html.ink, html.ink[data-theme], html.ink[data-theme="light"], html.ink[data-theme="dark"] {
+  --ink: #202126; --quiet: #55575F; --paper: #FFFFFF; --hair: #C9CBD1;
+  --blue: #214DBA; --blue-deep: #18398C;
+  --gold: #214DBA !important; --gold-dim: #18398C !important; --gold-faint: transparent !important; --gold-line: #C9CBD1 !important; --gold-border: #C9CBD1; --gold-text: #214DBA;
+  --ember: #214DBA; --ember-dim: transparent; --green: #17696F;
+  --dark: #FFFFFF !important; --dark-mid: #FFFFFF !important; --dark-card: #FFFFFF !important; --dark-hover: #FFFFFF; --dark-border: #C9CBD1 !important;
+  --text: #202126 !important; --text-main: #202126 !important; --text-dim: #202126; --text-muted: #55575F !important;
+  --border: #C9CBD1 !important; --muted: #55575F; --body: #202126; --card: #FFFFFF; --line: #C9CBD1; --sand: #FFFFFF;
+  --teal: #214DBA; --teal-dark: #18398C; --teal-deep: #18398C; --teal-mist: #FFFFFF; --teal-tint: #FFFFFF;
+  --accent-hot: #214DBA; --c-magenta: #214DBA;
+  --display: 'Playfair Display', Georgia, serif; --sans: 'DM Sans', system-ui, sans-serif;
+  color-scheme: light;
+  background: #fff;
+}
+html.ink body, html.ink[data-theme] body, html.ink[data-theme="light"] body, html.ink[data-theme="dark"] body {
+  background: #fff !important; color: #202126 !important;
+  font-family: 'DM Sans', system-ui, sans-serif;
+}
+html.ink body::before, html.ink body::after, html.ink[data-theme] body::before, html.ink[data-theme] body::after { display: none !important; }
+html.ink .embers, html.ink .cmyk-stripe, html.ink .theme-wipe, html.ink .theme-toggle { display: none !important; }
+html.ink :focus-visible { outline: 3px solid #214DBA !important; outline-offset: 4px; }
+html.ink ::selection { background: #FFD438; color: #202126; }
+
+html.ink :is(h1, h2, h3, h4) { font-family: 'Playfair Display', Georgia, serif; font-weight: 400; letter-spacing: -.01em; color: #202126; }
+html.ink h1 em, html.ink h2 em, html.ink .headline em, html.ink .page-headline em, html.ink .cta-headline em, html.ink .intro-headline em, html.ink .hero h1 em, html.ink .story-headline em {
+  color: #202126 !important; font-style: italic;
+}
+html.ink a:hover { color: #18398C; }
+
+/* top bar */
+html.ink nav, html.ink .nav, html.ink .top-bar, html.ink .lci-header {
+  background: #fff !important; border-bottom: 1px solid #C9CBD1 !important; box-shadow: none !important; backdrop-filter: none !important;
+}
+html.ink :is(.nav-logo, .nav-wordmark, .nav-brand, .lci-brand-name, .wordmark) { color: #202126 !important; }
+html.ink .nav-bird, html.ink .lci-brand-bird, html.ink .brand-mark-bird, html.ink .nav-logo img { border: 0 !important; border-radius: 0 !important; width: 42px; height: 42px; object-fit: contain; background: none !important; }
+html.ink :is(.nav-back, .nav-nest, .back-link, .lilbird-nav-nest, .lci-nav a) {
+  color: #214DBA !important; background: none !important; border: 0 !important; box-shadow: none !important;
+  text-transform: none !important; letter-spacing: 0 !important; font-family: 'DM Sans', system-ui, sans-serif !important; font-weight: 500;
+}
+html.ink .nav-cta, html.ink[data-theme="light"] .nav-cta {
+  color: #214DBA !important; background: none !important; border: 0 !important; border-bottom: 2px solid #214DBA !important;
+  border-radius: 0 !important; box-shadow: none !important; text-transform: none !important; letter-spacing: 0 !important;
+  font-family: 'DM Sans', system-ui, sans-serif !important; font-weight: 600; padding: .35rem 0 !important;
+}
+
+/* type and surfaces */
+html.ink :is(.section-label, .hero-eyebrow, .eyebrow, .kicker, .opt-tag, .result-section-label, .rc-label, .intro-tag) {
+  color: #55575F !important; letter-spacing: 0 !important; text-transform: none !important; font-family: 'DM Sans', system-ui, sans-serif !important; font-weight: 500;
+}
+html.ink .hero, html.ink[data-theme="light"] .hero, html.ink .lci-hero, html.ink .article-cta {
+  background: #fff !important;
+}
+html.ink .hero::before, html.ink .hero::after, html.ink .lci-hero::before, html.ink .article-cta::before { display: none !important; }
+html.ink :is(.card, .session-card, .format-card, .faq-item, .session-option, .pricing-mini, .pricing-card, .post-card, .result-card, .result-section, .objection-card, .choice-btn, .quiz-offer-highlight, .reassurance-item, .checkout-panel, .retreat-pillar, .who-card, .approach-block, .cta-inner, .intensive-enrol-panel, .curriculum-item) {
+  background: #fff !important; border-color: #C9CBD1 !important; box-shadow: none !important;
+}
+html.ink .session-option.active, html.ink[data-theme="light"] .session-option.active, html.ink .choice-btn.selected, html.ink[data-theme="light"] .choice-btn.selected {
+  border-color: #214DBA !important; background: #fff !important;
+}
+html.ink .cal-embed-wrap, html.ink[data-theme="light"] .cal-embed-wrap, html.ink .calendly-loading { background: #fff !important; }
+html.ink .step-pill.active { color: #214DBA !important; border-color: #214DBA !important; background: #fff !important; }
+
+/* one solid button */
+html.ink .btn-primary, html.ink .btn-gold, html.ink .btn-cta, html.ink #btn-next, html.ink .intensive-cta, html.ink .lb-btn-teal, html.ink button.primary,
+html.ink[data-theme="light"] .btn-primary, html.ink[data-theme="light"] #btn-next, html.ink[data-theme="light"] .btn-cta, html.ink[data-theme="light"] .intensive-cta {
+  background: #214DBA !important; color: #fff !important; border-color: #214DBA !important; border-radius: 6px !important;
+  box-shadow: none !important; text-transform: none !important; letter-spacing: 0 !important;
+  font-family: 'DM Sans', system-ui, sans-serif !important; font-weight: 600;
+}
+html.ink .btn-primary:hover, html.ink #btn-next:hover, html.ink .btn-cta:hover, html.ink .intensive-cta:hover,
+html.ink[data-theme="light"] .btn-primary:hover, html.ink[data-theme="light"] #btn-next:hover, html.ink[data-theme="light"] .btn-cta:hover {
+  background: #18398C !important; color: #fff !important;
+}
+html.ink :is(.btn-cta-ghost, .btn-ghost, .btn-outline, .btn-secondary, #btn-back) {
+  background: none !important; color: #214DBA !important; border: 0 !important; box-shadow: none !important;
+  text-decoration: underline; text-underline-offset: 5px;
+}
+
+html.ink :is(input[type=text], input[type=email], input[type=tel], input[type=search], input[type=password], textarea, select) {
+  background: #fff !important; color: #202126 !important; border-color: #202126 !important; box-shadow: none !important;
+}
+html.ink ::placeholder { color: #6B6E78 !important; opacity: 1; }
+
+html.ink #q-text, html.ink .choice-btn, html.ink .intro-headline, html.ink .intro-body, html.ink #screen-capture, html.ink .capture-field input { color: #202126 !important; }
+html.ink .choice-btn.selected .choice-letter { background: #214DBA !important; border-color: #214DBA !important; color: #fff !important; }
+html.ink #progress-fill, html.ink .dim-fill { background: #214DBA !important; }
+html.ink .result-badge-pill { background: #fff !important; color: #202126 !important; border: 1px solid #C9CBD1 !important; }
+
+html.ink body.lci-page, html.ink .lci-page { background: #fff !important; color: #202126 !important; }
+html.ink footer { background: #fff !important; color: #55575F !important; border-top-color: #C9CBD1 !important; }
