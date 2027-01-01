@@ -20,6 +20,13 @@ If a change touches pricing, booking, worker logic, or public copy, log it here.
 
 ---
 
+## 2026-12-31 (Cursor) · Direction C on the remaining public pages
+
+- `decision (explicit, Luke)` Put the new look on the rest of the public pages and take it live.
+- `built in repo` Booking, About Luke, Our process, the journal, the quiz, Intensive, Retreat, First Flight, coaching, enrolment, privacy, the 404 page, Relationship Dynamic, Glow Map and the workbook pages now use the Direction C look: white page, black ink, one blue, and the ink bird. Styles are in `css/lilbird-ink-site.css`, the boot is `js/lilbird-ink-site.js`. These pages stay in day mode, like the homepage. Copy, prices, booking links, payments and assessment logic are unchanged. The homepage, Nest, Solo, tools and Inner Compass keep their own look. Undo: `git revert -m 1 6b8232a`.
+- `deployed` Live on `main` as merge commit `6b8232a`. Checked booking, About, process, an article, the quiz start, Intensive, Retreat, First Flight, coaching, Nest, Solo and Inner Compass. `/book.html#discovery` still opens the free call. The quiz questions are readable. Tests are unchanged at 145 pass and 10 known failures.
+- `deployment unverified` A real iPhone, and a finished payment or enrolment.
+
 ## 2026-12-29 (Cursor) · Urgent fixes: quiz, internal files, wording
 
 - `decision (explicit, Luke)` Put the urgent fixes live.
